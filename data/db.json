@@ -21,7 +21,7 @@
         "3XL"
       ],
       "stock": {
-        "M": 19,
+        "M": 20,
         "L": 34,
         "XL": 25,
         "XXL": 15,
@@ -1718,7 +1718,7 @@
       "totalAmount": 300000,
       "paymentMethod": "cod",
       "paymentStatus": "unpaid",
-      "status": "pending",
+      "status": "cancelled",
       "shippingNote": "Giao hỏa tốc 2H tại Ninh Bình",
       "createdAt": "2026-10-21T19:20:14.625Z",
       "timeline": [
@@ -1736,8 +1736,15 @@
           "status": "pending",
           "time": "2026-10-26T06:54:56.060Z",
           "note": "Đơn hàng đang chờ xác nhận"
+        },
+        {
+          "status": "cancelled",
+          "time": "2026-11-23T08:34:27.585Z",
+          "note": "Khách hàng hủy đơn: Muốn thay đổi kích cỡ (Size) hoặc màu sắc"
         }
-      ]
+      ],
+      "cancelledAt": "2026-11-23T08:34:27.585Z",
+      "cancelReason": "Muốn thay đổi kích cỡ (Size) hoặc màu sắc"
     },
     {
       "id": "NT-NB8978",
