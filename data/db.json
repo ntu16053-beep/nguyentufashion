@@ -2120,15 +2120,14 @@
     "address": "Khánh Nhạc-Ninh Bình",
     "adminPin": "nguyentu978",
     "vietqr": {
-      "bankId": "970422",
-      "bankName": "MB Bank",
+      "bankId": "970436",
+      "bankName": "Vietcombank",
       "accountNo": "0988888888",
       "accountName": "NGUYEN TU FASHION",
       "template": "compact2"
     },
     "telegram": {
       "enabled": true,
-      "botToken": "",
       "chatId": ""
     },
     "email": "ntu16053@gmail.com",
