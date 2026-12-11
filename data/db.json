@@ -2070,7 +2070,7 @@
       "totalAmount": 358000,
       "paymentMethod": "cod",
       "paymentStatus": "paid",
-      "status": "confirmed",
+      "status": "cancelled",
       "shippingNote": "Khách đã nhận hàng và khen chất vải tốt",
       "createdAt": "2026-10-13T15:20:00Z",
       "timeline": [
@@ -2098,6 +2098,11 @@
           "status": "confirmed",
           "time": "2026-10-21T19:15:35.504Z",
           "note": "Shop đã duyệt đơn & đang tiến hành đóng gói"
+        },
+        {
+          "status": "cancelled",
+          "time": "2026-12-11T09:16:05.274Z",
+          "note": "Đơn hàng đã bị hủy (Đã hoàn lại số lượng tồn kho)"
         }
       ]
     }
