@@ -22,7 +22,7 @@
       ],
       "stock": {
         "M": 20,
-        "L": 34,
+        "L": 35,
         "XL": 25,
         "XXL": 15,
         "3XL": 20
@@ -86,7 +86,7 @@
       ],
       "stock": {
         "M": 15,
-        "L": 25
+        "L": 26
       },
       "colors": [
         "#f4f1ea",
@@ -1961,7 +1961,7 @@
       "totalAmount": 824500,
       "paymentMethod": "vietqr",
       "paymentStatus": "paid",
-      "status": "confirmed",
+      "status": "cancelled",
       "shippingNote": "Giao hỏa tốc 2H trước 17h chiều tại Lương Văn Tụy",
       "createdAt": "2026-10-18T09:15:00Z",
       "timeline": [
@@ -1984,6 +1984,11 @@
           "status": "confirmed",
           "time": "2026-10-21T19:15:30.652Z",
           "note": "Shop đã duyệt đơn & đang tiến hành đóng gói"
+        },
+        {
+          "status": "cancelled",
+          "time": "2026-12-11T09:15:57.046Z",
+          "note": "Đơn hàng đã bị hủy (Đã hoàn lại số lượng tồn kho)"
         }
       ]
     },
