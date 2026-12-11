@@ -13,9 +13,9 @@
       categoryLabel: 'Áo Khoác Denim',
       price: 490000,
       oldPrice: 620000,
-      cutout: 'assets/images/rack/ao-khoac-denim-lv-den.png',
-      backCutout: 'assets/images/rack/ao-khoac-denim-lv-den-back.png',
-      fallbackSrc: 'assets/images/products/ao-khoac-denim-lv-den.png',
+      cutout: 'assets/images/rack/ao-khoac-denim-lv-den.webp',
+      backCutout: 'assets/images/rack/ao-khoac-denim-lv-den-back.webp',
+      fallbackSrc: 'assets/images/products/ao-khoac-denim-lv-den.webp',
       tol: 22,
       tags: [
         { name: 'BLACK', bg: '#18181b', text: '#ffffff', filter: 'none' },
@@ -30,9 +30,9 @@
       categoryLabel: 'Áo Khoác Retro',
       price: 470000,
       oldPrice: 580000,
-      cutout: 'assets/images/rack/ao-khoac-adidas-beckenbauer-kem.png',
-      backCutout: 'assets/images/rack/ao-khoac-adidas-beckenbauer-kem-back.png',
-      fallbackSrc: 'assets/images/products/ao-khoac-adidas-beckenbauer-kem.png',
+      cutout: 'assets/images/rack/ao-khoac-adidas-beckenbauer-kem.webp',
+      backCutout: 'assets/images/rack/ao-khoac-adidas-beckenbauer-kem-back.webp',
+      fallbackSrc: 'assets/images/products/ao-khoac-adidas-beckenbauer-kem.webp',
       tol: 7,
       tags: [
         { name: 'CREAM', bg: '#f5f0e6', text: '#27272a', filter: 'none' },
@@ -47,9 +47,9 @@
       categoryLabel: 'Sơ Mi Denim',
       price: 420000,
       oldPrice: 520000,
-      cutout: 'assets/images/rack/ao-so-mi-lv-damier-denim.png',
-      backCutout: 'assets/images/rack/ao-so-mi-lv-damier-denim-back.png',
-      fallbackSrc: 'assets/images/products/ao-so-mi-lv-damier-denim.png',
+      cutout: 'assets/images/rack/ao-so-mi-lv-damier-denim.webp',
+      backCutout: 'assets/images/rack/ao-so-mi-lv-damier-denim-back.webp',
+      fallbackSrc: 'assets/images/products/ao-so-mi-lv-damier-denim.webp',
       tol: 22,
       tags: [
         { name: 'DENIM', bg: '#476a8a', text: '#ffffff', filter: 'none' },
@@ -64,9 +64,9 @@
       categoryLabel: 'Áo Thun Luxury',
       price: 420000,
       oldPrice: 510000,
-      cutout: 'assets/images/rack/ao-thun-lv-chim-va-ruy-bang-kem.png',
-      backCutout: 'assets/images/rack/ao-thun-lv-chim-va-ruy-bang-kem-back.png',
-      fallbackSrc: 'assets/images/products/ao-thun-lv-chim-va-ruy-bang-kem.png',
+      cutout: 'assets/images/rack/ao-thun-lv-chim-va-ruy-bang-kem.webp',
+      backCutout: 'assets/images/rack/ao-thun-lv-chim-va-ruy-bang-kem-back.webp',
+      fallbackSrc: 'assets/images/products/ao-thun-lv-chim-va-ruy-bang-kem.webp',
       tol: 14,
       tags: [
         { name: 'IVORY', bg: '#f5f5f0', text: '#18181b', filter: 'none' },
@@ -81,9 +81,9 @@
       categoryLabel: 'Sơ Mi Cao Cấp',
       price: 480000,
       oldPrice: 590000,
-      cutout: 'assets/images/rack/ao-so-mi-denim-lv-cuc-ngoc-trai-theu-cameo.png',
-      backCutout: 'assets/images/rack/ao-so-mi-denim-lv-cuc-ngoc-trai-theu-cameo-back.png',
-      fallbackSrc: 'assets/images/products/ao-so-mi-denim-lv-cuc-ngoc-trai-theu-cameo.png',
+      cutout: 'assets/images/rack/ao-so-mi-denim-lv-cuc-ngoc-trai-theu-cameo.webp',
+      backCutout: 'assets/images/rack/ao-so-mi-denim-lv-cuc-ngoc-trai-theu-cameo-back.webp',
+      fallbackSrc: 'assets/images/products/ao-so-mi-denim-lv-cuc-ngoc-trai-theu-cameo.webp',
       tol: 22,
       tags: [
         { name: 'NAVY', bg: '#1e293b', text: '#ffffff', filter: 'none' },
@@ -98,9 +98,9 @@
       categoryLabel: 'Áo Khoác Thể Thao',
       price: 480000,
       oldPrice: 580000,
-      cutout: 'assets/images/rack/ao-khoac-argentina-trang.png',
-      backCutout: 'assets/images/rack/ao-khoac-argentina-trang-back.png',
-      fallbackSrc: 'assets/images/products/ao-khoac-argentina-trang.png',
+      cutout: 'assets/images/rack/ao-khoac-argentina-trang.webp',
+      backCutout: 'assets/images/rack/ao-khoac-argentina-trang-back.webp',
+      fallbackSrc: 'assets/images/products/ao-khoac-argentina-trang.webp',
       tol: 4,
       tags: [
         { name: 'WHITE', bg: '#ffffff', text: '#0f172a', filter: 'none' },
@@ -115,9 +115,9 @@
       categoryLabel: 'Áo Thun Monogram',
       price: 380000,
       oldPrice: 460000,
-      cutout: 'assets/images/rack/ao-thun-lv-monogram-nau-coffee.png',
-      backCutout: 'assets/images/rack/ao-thun-lv-monogram-nau-coffee-back.png',
-      fallbackSrc: 'assets/images/products/ao-thun-lv-monogram-nau-coffee.png',
+      cutout: 'assets/images/rack/ao-thun-lv-monogram-nau-coffee.webp',
+      backCutout: 'assets/images/rack/ao-thun-lv-monogram-nau-coffee-back.webp',
+      fallbackSrc: 'assets/images/products/ao-thun-lv-monogram-nau-coffee.webp',
       tol: 22,
       tags: [
         { name: 'COFFEE', bg: '#451a03', text: '#fef3c7', filter: 'none' },
@@ -132,9 +132,9 @@
       categoryLabel: 'Sơ Mi Resort',
       price: 420000,
       oldPrice: 520000,
-      cutout: 'assets/images/rack/ao-so-mi-lv-monogram-hoa-ren-hawaii.png',
-      backCutout: 'assets/images/rack/ao-so-mi-lv-monogram-hoa-ren-hawaii-back.png',
-      fallbackSrc: 'assets/images/products/ao-so-mi-lv-monogram-hoa-ren-hawaii.png',
+      cutout: 'assets/images/rack/ao-so-mi-lv-monogram-hoa-ren-hawaii.webp',
+      backCutout: 'assets/images/rack/ao-so-mi-lv-monogram-hoa-ren-hawaii-back.webp',
+      fallbackSrc: 'assets/images/products/ao-so-mi-lv-monogram-hoa-ren-hawaii.webp',
       tol: 22,
       tags: [
         { name: 'OCEAN', bg: '#1e3a5f', text: '#ffffff', filter: 'none' },
@@ -149,9 +149,9 @@
       categoryLabel: 'Áo Thun Streetwear',
       price: 380000,
       oldPrice: 460000,
-      cutout: 'assets/images/rack/ao-thun-lv-xep-hinh-building-blocks-trang.png',
-      backCutout: 'assets/images/rack/ao-thun-lv-xep-hinh-building-blocks-trang-back.png',
-      fallbackSrc: 'assets/images/products/ao-thun-lv-xep-hinh-building-blocks-trang.png',
+      cutout: 'assets/images/rack/ao-thun-lv-xep-hinh-building-blocks-trang.webp',
+      backCutout: 'assets/images/rack/ao-thun-lv-xep-hinh-building-blocks-trang-back.webp',
+      fallbackSrc: 'assets/images/products/ao-thun-lv-xep-hinh-building-blocks-trang.webp',
       tol: 22,
       tags: [
         { name: 'WHITE', bg: '#ffffff', text: '#18181b', filter: 'none' },
@@ -165,9 +165,9 @@
       categoryLabel: 'Sơ Mi Dài Tay',
       price: 430000,
       oldPrice: 530000,
-      cutout: 'assets/images/rack/ao-so-mi-lv-ke-soc-safari-day-rut-eo.png',
-      backCutout: 'assets/images/rack/ao-so-mi-lv-ke-soc-safari-day-rut-eo-back.png',
-      fallbackSrc: 'assets/images/products/ao-so-mi-lv-ke-soc-safari-day-rut-eo.png',
+      cutout: 'assets/images/rack/ao-so-mi-lv-ke-soc-safari-day-rut-eo.webp',
+      backCutout: 'assets/images/rack/ao-so-mi-lv-ke-soc-safari-day-rut-eo-back.webp',
+      fallbackSrc: 'assets/images/products/ao-so-mi-lv-ke-soc-safari-day-rut-eo.webp',
       tol: 22,
       tags: [
         { name: 'STRIPE', bg: '#e2e8f0', text: '#1e293b', filter: 'none' },
@@ -181,9 +181,9 @@
       categoryLabel: 'Sơ Mi Công Sở',
       price: 390000,
       oldPrice: 490000,
-      cutout: 'assets/images/rack/ao-so-mi-lv-trang-dai-tay-logo-pixel.png',
-      backCutout: 'assets/images/rack/ao-so-mi-lv-trang-dai-tay-logo-pixel-back.png',
-      fallbackSrc: 'assets/images/products/ao-so-mi-lv-trang-dai-tay-logo-pixel.png',
+      cutout: 'assets/images/rack/ao-so-mi-lv-trang-dai-tay-logo-pixel.webp',
+      backCutout: 'assets/images/rack/ao-so-mi-lv-trang-dai-tay-logo-pixel-back.webp',
+      fallbackSrc: 'assets/images/products/ao-so-mi-lv-trang-dai-tay-logo-pixel.webp',
       tol: 6,
       tags: [
         { name: 'PURE', bg: '#ffffff', text: '#0f172a', filter: 'none' },
@@ -197,9 +197,9 @@
       categoryLabel: 'Áo Thun Minimal',
       price: 340000,
       oldPrice: 420000,
-      cutout: 'assets/images/rack/ao-thun-lv-trang-classic-minimal.png',
-      backCutout: 'assets/images/rack/ao-thun-lv-trang-classic-minimal-back.png',
-      fallbackSrc: 'assets/images/products/ao-thun-lv-trang-classic-minimal.png',
+      cutout: 'assets/images/rack/ao-thun-lv-trang-classic-minimal.webp',
+      backCutout: 'assets/images/rack/ao-thun-lv-trang-classic-minimal-back.webp',
+      fallbackSrc: 'assets/images/products/ao-thun-lv-trang-classic-minimal.webp',
       tol: 22,
       tags: [
         { name: 'WHITE', bg: '#ffffff', text: '#18181b', filter: 'none' },
@@ -310,10 +310,10 @@
           <div class="nt-hanging-tags">${tagsHtml}</div>
           <div class="nt-garment-body">
             <div class="nt-garment-face front">
-              <img class="nt-garment-img front-img" src="${item.cutout}${ASSET_VER}" alt="${item.title}" draggable="false" />
+              <img class="nt-garment-img front-img" src="${item.cutout}${ASSET_VER}" alt="${item.title}" width="320" height="380" loading="lazy" decoding="async" draggable="false" />
             </div>
             <div class="nt-garment-face back">
-              <img class="nt-garment-img back-img" src="${item.backCutout}${ASSET_VER}" alt="${item.title} - Mặt sau" draggable="false" />
+              <img class="nt-garment-img back-img" src="${item.backCutout}${ASSET_VER}" alt="${item.title} - Mặt sau" width="320" height="380" loading="lazy" decoding="async" draggable="false" />
             </div>
           </div>
         `;
@@ -587,7 +587,7 @@
         if (typeof window.openQuickView === 'function') {
           window.openQuickView(activeItem.id);
         } else {
-          window.location.href = `product-detail.html?id=${encodeURIComponent(activeItem.id)}`;
+          window.location.href = window.getProductUrl ? window.getProductUrl(activeItem.id) : `/san-pham/${encodeURIComponent(activeItem.id)}`;
         }
       });
     }

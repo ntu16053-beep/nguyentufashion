@@ -1316,6 +1316,50 @@
             <button class="btn btn-primary" style="width:100%;" onclick="window.saveAdminPinSetting()">💾 Lưu Mật Mã Quản Trị Mới</button>
             <div id="pin-save-result" style="margin-top:12px; font-size:0.8125rem;"></div>
           </div>
+
+          <div style="margin-top:24px; padding-top:20px; border-top:1px solid var(--border-light);">
+            <h4 style="font-size:1rem; font-weight:800; margin-bottom:8px; color:#38bdf8;">🚀 Cấu Hình SEO On-Page &amp; Đo Lường (GSC / GA4 / GTM / Pixel)</h4>
+            <p style="font-size:0.8125rem; color:var(--text-secondary); margin-bottom:14px;">Quản lý thẻ Meta trang chủ và gắn mã xác minh Google Search Console, GA4, GTM, Facebook Pixel trực tiếp không cần sửa code.</p>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+              <a href="/robots.txt" target="_blank" rel="noopener noreferrer" class="btn btn-outline-white" style="font-size:0.75rem; padding:6px 12px;">🤖 Xem /robots.txt</a>
+              <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" class="btn btn-outline-white" style="font-size:0.75rem; padding:6px 12px;">🗺️ Xem /sitemap.xml</a>
+            </div>
+
+            <div class="form-control-wrap">
+              <label>Meta Title Trang Chủ (khuyến nghị 50–60 ký tự):</label>
+              <input type="text" id="seo-home-title" class="custom-input" placeholder="Nguyen Tu Fashion | Thời Trang Streetwear Giới Trẻ Ninh Bình">
+            </div>
+
+            <div class="form-control-wrap">
+              <label>Meta Description Trang Chủ (khuyến nghị 140–155 ký tự):</label>
+              <textarea id="seo-home-desc" class="custom-input" rows="2" placeholder="Local Brand streetwear dẫn đầu giới trẻ Ninh Bình..."></textarea>
+            </div>
+
+            <div class="form-control-wrap">
+              <label>Google Search Console Verification Code (chỉ nhập giá trị <code>content</code>):</label>
+              <input type="text" id="seo-gsc-code" class="custom-input" placeholder="VD: abc123XYZ...">
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="form-control-wrap">
+                <label>Google Analytics 4 ID:</label>
+                <input type="text" id="seo-ga4-id" class="custom-input" placeholder="VD: G-XXXXXXXXXX">
+              </div>
+              <div class="form-control-wrap">
+                <label>Google Tag Manager ID:</label>
+                <input type="text" id="seo-gtm-id" class="custom-input" placeholder="VD: GTM-XXXXXXX">
+              </div>
+            </div>
+
+            <div class="form-control-wrap">
+              <label>Meta / Facebook Pixel ID:</label>
+              <input type="text" id="seo-fb-pixel" class="custom-input" placeholder="VD: 123456789012345">
+            </div>
+
+            <button class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="window.saveSeoSettings()">💾 Lưu Cấu Hình SEO &amp; Tracking</button>
+            <div id="seo-save-result" style="margin-top:10px; font-size:0.8125rem;"></div>
+          </div>
         </div>
       </section>
 
@@ -1416,9 +1460,25 @@
         <textarea id="art-excerpt-input" class="custom-input" rows="2" placeholder="Tóm tắt nội dung 1-2 câu..."></textarea>
       </div>
 
-      <div class="form-control-wrap" style="margin-bottom:20px;">
+      <div class="form-control-wrap" style="margin-bottom:14px;">
         <label style="font-size:0.8125rem; font-weight:700; color:#fff; display:block; margin-bottom:4px;">Nội Dung Bài Viết *</label>
         <textarea id="art-content-input" class="custom-input" rows="5" placeholder="Nhập nội dung bài viết chi tiết..." required></textarea>
+      </div>
+
+      <div style="background:rgba(56,189,248,0.06); border:1px solid rgba(56,189,248,0.25); border-radius:8px; padding:12px; margin-bottom:18px;">
+        <div style="font-size:0.78rem; font-weight:800; color:#38bdf8; margin-bottom:10px;">🔎 Tối Ưu SEO Bài Viết (Tùy chọn)</div>
+        <div class="form-control-wrap" style="margin-bottom:8px;">
+          <label style="font-size:0.75rem; color:var(--text-secondary); display:block; margin-bottom:3px;">URL Slug (tự động tạo từ tiêu đề nếu để trống):</label>
+          <input type="text" id="art-slug-input" class="custom-input" placeholder="vd: xu-huong-streetwear-ninh-binh-2026">
+        </div>
+        <div class="form-control-wrap" style="margin-bottom:8px;">
+          <label style="font-size:0.75rem; color:var(--text-secondary); display:block; margin-bottom:3px;">Meta Title (≤ 60 ký tự):</label>
+          <input type="text" id="art-meta-title-input" class="custom-input" placeholder="Để trống sẽ tự lấy theo Tiêu đề bài viết">
+        </div>
+        <div class="form-control-wrap" style="margin-bottom:0;">
+          <label style="font-size:0.75rem; color:var(--text-secondary); display:block; margin-bottom:3px;">Meta Description (≤ 155 ký tự):</label>
+          <textarea id="art-meta-desc-input" class="custom-input" rows="2" placeholder="Để trống sẽ tự lấy theo Tóm tắt ngắn"></textarea>
+        </div>
       </div>
 
       <div style="display:flex; gap:12px;">
@@ -1528,6 +1588,27 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- SEO ON-PAGE PRODUCT SETTINGS -->
+      <div style="background:rgba(56,189,248,0.06); border:1px solid rgba(56,189,248,0.25); border-radius:8px; padding:14px; margin-bottom:16px;">
+        <div style="font-size:0.82rem; font-weight:800; color:#38bdf8; margin-bottom:10px;">🔎 Tối Ưu SEO Sản Phẩm (Đổi Slug tự tạo 301 Redirect)</div>
+        <div style="margin-bottom:10px;">
+          <label style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:4px; color:var(--text-secondary);">URL Slug (/san-pham/...)</label>
+          <input type="text" id="edit-p-slug" class="custom-input" placeholder="vd: ao-khoac-gio-adidas-argentina-trang" style="width:100%; padding:8px 10px; border-radius:6px; background:#190206; color:#fff; border:1px solid var(--border-light); font-size:0.85rem;">
+        </div>
+        <div style="margin-bottom:10px;">
+          <label style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:4px; color:var(--text-secondary);">Meta Title tùy chỉnh (≤ 60 ký tự)</label>
+          <input type="text" id="edit-p-meta-title" class="custom-input" placeholder="Để trống hệ thống tự tạo từ tên sản phẩm" style="width:100%; padding:8px 10px; border-radius:6px; background:#190206; color:#fff; border:1px solid var(--border-light); font-size:0.85rem;">
+        </div>
+        <div style="margin-bottom:10px;">
+          <label style="display:block; font-size:0.75rem; font-weight:700; margin-bottom:4px; color:var(--text-secondary);">Meta Description tùy chỉnh (≤ 155 ký tự)</label>
+          <textarea id="edit-p-meta-desc" class="custom-input" rows="2" placeholder="Mô tả hấp dẫn chứa từ khóa &amp; ưu đãi..." style="width:100%; padding:8px 10px; border-radius:6px; background:#190206; color:#fff; border:1px solid var(--border-light); font-size:0.85rem;"></textarea>
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.78rem; color:#ccc;">
+          <input type="checkbox" id="edit-p-noindex" style="width:15px; height:15px; accent-color:var(--accent-red);">
+          <span>Ẩn sản phẩm này khỏi kết quả tìm kiếm Google (noindex)</span>
+        </label>
       </div>
 
       </div><!-- /.modal-body-scrollable -->
@@ -2581,6 +2662,11 @@
       const input = document.getElementById('edit-new-size-input');
       if (input) input.value = '';
 
+      if (document.getElementById('edit-p-slug')) document.getElementById('edit-p-slug').value = p.slug || '';
+      if (document.getElementById('edit-p-meta-title')) document.getElementById('edit-p-meta-title').value = p.metaTitle || '';
+      if (document.getElementById('edit-p-meta-desc')) document.getElementById('edit-p-meta-desc').value = p.metaDescription || '';
+      if (document.getElementById('edit-p-noindex')) document.getElementById('edit-p-noindex').checked = Boolean(p.isNoindex);
+
       window.renderEditModalSizes();
       window.renderEditQuickSizesChips();
       const mBody = modal.querySelector('.modal-body-scrollable');
@@ -2749,6 +2835,10 @@
       const oldPriceVal = document.getElementById('edit-p-oldprice').value;
       const oldPrice = oldPriceVal ? Number(oldPriceVal) : null;
       const badge = document.getElementById('edit-p-badge').value;
+      const slug = document.getElementById('edit-p-slug') ? document.getElementById('edit-p-slug').value.trim() : '';
+      const metaTitle = document.getElementById('edit-p-meta-title') ? document.getElementById('edit-p-meta-title').value.trim() : '';
+      const metaDescription = document.getElementById('edit-p-meta-desc') ? document.getElementById('edit-p-meta-desc').value.trim() : '';
+      const isNoindex = document.getElementById('edit-p-noindex') ? document.getElementById('edit-p-noindex').checked : false;
 
       if (!price || price <= 0) {
         alert('Vui lòng nhập giá bán hợp lệ!');
@@ -2776,6 +2866,10 @@
         found.badge = badge;
         found.sizes = [...sizes];
         found.stock = { ...stock };
+        if (slug) found.slug = slug;
+        found.metaTitle = metaTitle;
+        found.metaDescription = metaDescription;
+        found.isNoindex = isNoindex;
       }
 
       // 2. Lưu vào localStorage để ghi nhớ trên toàn bộ trình duyệt
@@ -2792,7 +2886,7 @@
         const res = await fetch(`/api/products/${id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ price, oldPrice, badge, sizes, stock })
+          body: JSON.stringify({ price, oldPrice, badge, sizes, stock, slug, metaTitle, metaDescription, isNoindex })
         });
         if (res.status === 401) {
           alert('Phiên làm việc quản trị đã hết hạn. Vui lòng đăng nhập lại!');
@@ -3063,6 +3157,43 @@
         if (settings.hasGithubToken && document.getElementById('gh-token-input')) {
           document.getElementById('gh-token-input').placeholder = '✓ Đã cấu hình GitHub Token (để trống nếu giữ nguyên)';
         }
+        if (settings.seo) {
+          const seo = settings.seo;
+          if (document.getElementById('seo-home-title')) document.getElementById('seo-home-title').value = seo.homeTitle || '';
+          if (document.getElementById('seo-home-desc')) document.getElementById('seo-home-desc').value = seo.homeDescription || '';
+          if (document.getElementById('seo-gsc-code')) document.getElementById('seo-gsc-code').value = seo.gscVerification || '';
+          if (document.getElementById('seo-ga4-id')) document.getElementById('seo-ga4-id').value = seo.ga4Id || '';
+          if (document.getElementById('seo-gtm-id')) document.getElementById('seo-gtm-id').value = seo.gtmId || '';
+          if (document.getElementById('seo-fb-pixel')) document.getElementById('seo-fb-pixel').value = seo.fbPixelId || '';
+        }
+      }
+    };
+
+    window.saveSeoSettings = async function () {
+      const seoPayload = {
+        homeTitle: (document.getElementById('seo-home-title')?.value || '').trim(),
+        homeDescription: (document.getElementById('seo-home-desc')?.value || '').trim(),
+        gscVerification: (document.getElementById('seo-gsc-code')?.value || '').trim(),
+        ga4Id: (document.getElementById('seo-ga4-id')?.value || '').trim(),
+        gtmId: (document.getElementById('seo-gtm-id')?.value || '').trim(),
+        fbPixelId: (document.getElementById('seo-fb-pixel')?.value || '').trim()
+      };
+      const resultEl = document.getElementById('seo-save-result');
+      try {
+        const res = await fetch('/api/settings', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ seo: seoPayload })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          if (resultEl) resultEl.innerHTML = '<span style="color:var(--accent-green); font-weight:700;">✓ Đã lưu cấu hình SEO &amp; mã theo dõi! Các thẻ Meta/GA4/GSC đã có hiệu lực ngay trên toàn site.</span>';
+          window.showToast('Lưu cấu hình SEO thành công!', 'success');
+        } else {
+          if (resultEl) resultEl.innerHTML = `<span style="color:var(--accent-red);">${data.message || 'Lỗi lưu cấu hình SEO'}</span>`;
+        }
+      } catch (e) {
+        if (resultEl) resultEl.innerHTML = '<span style="color:var(--accent-red);">Lỗi kết nối máy chủ!</span>';
       }
     };
 
@@ -3306,6 +3437,9 @@
       const thumbnail = document.getElementById('art-thumb-input').value.trim();
       const excerpt = document.getElementById('art-excerpt-input').value.trim();
       const content = document.getElementById('art-content-input').value.trim();
+      const slug = document.getElementById('art-slug-input') ? document.getElementById('art-slug-input').value.trim() : '';
+      const metaTitle = document.getElementById('art-meta-title-input') ? document.getElementById('art-meta-title-input').value.trim() : '';
+      const metaDescription = document.getElementById('art-meta-desc-input') ? document.getElementById('art-meta-desc-input').value.trim() : '';
 
       const catNames = {
         trends: 'Xu Hướng (Trends)',
@@ -3325,10 +3459,13 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             title,
+            slug,
+            metaTitle,
+            metaDescription,
             category,
             categoryName: catNames[category] || 'Thời Trang',
             author,
-            thumbnail: thumbnail || 'assets/images/hero-banner.png',
+            thumbnail: thumbnail || 'assets/images/hero-banner.webp',
             excerpt,
             content: [{ type: 'paragraph', text: content }]
           })

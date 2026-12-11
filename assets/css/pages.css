@@ -2310,9 +2310,30 @@ select.custom-input option:hover,
     width: 20px;
   }
   .floating-chat-container {
-    bottom: 74px;
-    right: 16px;
+    bottom: 78px !important;
+    right: 12px !important;
+    z-index: 950 !important;
   }
+  .chat-callout-pill {
+    display: none !important;
+  }
+}
+
+.category-seo-block h2 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 12px;
+}
+
+.category-seo-block p {
+  margin: 0 0 10px;
+}
+
+.category-seo-block a {
+  color: var(--accent-gold);
+  text-decoration: underline;
 }
 
 /* --------------------------------------------------------------------------

@@ -31,8 +31,8 @@
           <div class="chat-header-user">
             <div class="chat-avatar-mini">NT</div>
             <div class="chat-title-group">
-              <h4>Nguyen Tu Fashion</h4>
-              <span><span style="width:7px; height:7px; background:var(--accent-green); border-radius:50%; display:inline-block;"></span> Stylist & CSKH Trực Tuyến</span>
+              <div style="font-size:0.9375rem; font-weight:800; color:#fff; line-height:1.2;">Nguyen Tu Fashion</div>
+              <span><span style="width:7px; height:7px; background:var(--accent-green); border-radius:50%; display:inline-block;"></span> Stylist &amp; CSKH Trực Tuyến</span>
             </div>
           </div>
           <button class="chat-close-btn" id="chat-close-btn" title="Đóng">&times;</button>
@@ -111,7 +111,7 @@
         appendChatBubble(`
           📦 <strong>Để tra cứu đơn hàng, bạn có thể:</strong><br><br>
           • Nhập <strong>Số điện thoại</strong> hoặc <strong>Mã đơn (VD: NT-NB1024)</strong> ngay vào ô chat.<br>
-          • Hoặc <a href="javascript:void(0)" onclick="window.openOrderTrackingModal()" style="color:var(--accent-gold); font-weight:800; text-decoration:underline;">👉 Bấm vào đây để mở bảng tra cứu trực quan</a>
+          • Hoặc <a href="/orders" onclick="if(window.openOrderTrackingModal){event.preventDefault();window.openOrderTrackingModal();}" style="color:var(--accent-gold); font-weight:800; text-decoration:underline;">👉 Bấm vào đây để mở bảng tra cứu trực quan</a>
         `, 'bot');
       }, 500);
     } else if (action === 'shipping') {

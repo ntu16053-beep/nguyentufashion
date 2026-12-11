@@ -12,6 +12,7 @@ const path = require('path');
 const https = require('https');
 const crypto = require('crypto');
 const os = require('os');
+const seo = require('./lib/seo');
 
 // ==========================================
 // 0. AUTO-LOAD .ENV CONFIGURATION
@@ -111,9 +112,14 @@ app.use('/api', (req, res, next) => {
   next();
 });
 
-// Serve static frontend assets
-app.use(express.static(path.join(__dirname, 'public')));
-app.use(express.static(__dirname));
+// Serve static frontend assets only under /assets (all HTML pages go through SSR routes below)
+const staticAssetOptions = {
+  maxAge: '7d',
+  etag: true,
+  lastModified: true
+};
+app.use('/assets', express.static(path.join(__dirname, 'public', 'assets'), staticAssetOptions));
+app.use('/assets', express.static(path.join(__dirname, 'assets'), staticAssetOptions));
 
 // ==========================================
 // HMAC ADMIN AUTHENTICATION SECURITY
@@ -592,6 +598,7 @@ async function sendTelegramContactAlert(contact, settings) {
 // GET /api/products
 app.get('/api/products', asyncHandler(async (req, res) => {
   const db = await readDB();
+  seo.ensureDatabaseSlugs(db);
   let list = db.products || [];
 
   const { category, search, badge, isLocal, sort } = req.query;
@@ -633,8 +640,8 @@ app.get('/api/products', asyncHandler(async (req, res) => {
 // GET /api/products/:id
 app.get('/api/products/:id', asyncHandler(async (req, res) => {
   const db = await readDB();
-  const searchId = (req.params.id || '').toLowerCase();
-  const product = (db.products || []).find(p => (p.id || '').toLowerCase() === searchId);
+  seo.ensureDatabaseSlugs(db);
+  const product = seo.findProductByParam(db, req.params.id);
   if (!product) {
     return res.status(404).json({ success: false, message: 'Sản phẩm không tồn tại' });
   }
@@ -644,26 +651,36 @@ app.get('/api/products/:id', asyncHandler(async (req, res) => {
 // POST /api/products (Admin create)
 app.post('/api/products', requireAdminAuth, asyncHandler(async (req, res) => {
   const db = await readDB({ forceFresh: true, bypassShortCache: true });
-  const { title, category, categoryName, price, oldPrice, description, image, imageHover, sizes, stock, colors, badge, isLocal } = req.body;
+  seo.ensureDatabaseSlugs(db);
+  const { title, slug, metaTitle, metaDescription, ogImage, isNoindex, category, categoryName, price, oldPrice, description, image, imageHover, sizes, stock, colors, badge, isLocal } = req.body;
 
   if (!title || !price || !category) {
     return res.status(400).json({ success: false, message: 'Vui lòng điền đủ Tên, Giá và Danh mục!' });
   }
 
   const id = req.body.id || 'nt-' + Date.now().toString().slice(-4);
+  const baseSlug = seo.slugifyVi(slug || title) || id;
+  const slugTaken = (db.products || []).some(p => p.slug === baseSlug);
+  const finalSlug = slugTaken ? `${baseSlug}-${seo.slugifyVi(id)}` : baseSlug;
+
   const newProduct = {
     id,
+    slug: finalSlug,
     title: title.trim(),
+    metaTitle: (metaTitle || '').trim(),
+    metaDescription: (metaDescription || '').trim(),
+    ogImage: (ogImage || '').trim(),
+    isNoindex: Boolean(isNoindex),
     category,
-    categoryName: categoryName || (category === 'tee' ? 'Áo Phông / Tee' : category === 'hoodie' ? 'Hoodie & Jacket' : category === 'pants' ? 'Quần Streetwear' : 'Phụ Kiện'),
+    categoryName: categoryName || (seo.CATEGORY_BY_KEY[category]?.name) || (category === 'tee' ? 'Áo Phông / Tee' : category === 'hoodie' ? 'Hoodie & Jacket' : category === 'pants' ? 'Quần Streetwear' : 'Phụ Kiện'),
     price: Number(price),
     oldPrice: Number(oldPrice) || Math.round(Number(price) * 1.25),
     rating: 5.0,
     reviews: 0,
     badge: badge || 'new',
     isLocal: isLocal === true || isLocal === 'true',
-    image: image || 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&auto=format&fit=crop&q=80',
-    imageHover: imageHover || image || 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800&auto=format&fit=crop&q=80',
+    image: image || 'assets/images/logo.png',
+    imageHover: imageHover || image || 'assets/images/logo.png',
     sizes: Array.isArray(sizes) ? sizes : (sizes ? sizes.split(',').map(s => s.trim()) : ['M', 'L', 'XL']),
     stock: stock || { M: 20, L: 20, XL: 10 },
     colors: Array.isArray(colors) ? colors : ['#111111', '#f5f5f0'],
@@ -690,6 +707,7 @@ app.post('/api/products', requireAdminAuth, asyncHandler(async (req, res) => {
 // PUT /api/products/:id (Admin update)
 app.put('/api/products/:id', requireAdminAuth, asyncHandler(async (req, res) => {
   const db = await readDB({ forceFresh: true, bypassShortCache: true });
+  seo.ensureDatabaseSlugs(db);
   const searchId = (req.params.id || '').toLowerCase();
   const idx = (db.products || []).findIndex(p => (p.id || '').toLowerCase() === searchId);
   if (idx === -1) {
@@ -712,9 +730,24 @@ app.put('/api/products/:id', requireAdminAuth, asyncHandler(async (req, res) => 
     }
   }
 
+  let nextSlug = current.slug || seo.slugifyVi(current.title || current.id);
+  if (req.body.slug !== undefined && String(req.body.slug).trim()) {
+    const cleaned = seo.slugifyVi(req.body.slug);
+    if (cleaned) nextSlug = cleaned;
+  }
+  if (current.slug && nextSlug && current.slug !== nextSlug) {
+    db.redirects = db.redirects || {};
+    db.redirects[`/san-pham/${current.slug}`] = `/san-pham/${nextSlug}`;
+  }
+
   const updated = {
     ...current,
     ...req.body,
+    slug: nextSlug,
+    metaTitle: req.body.metaTitle !== undefined ? String(req.body.metaTitle).trim() : (current.metaTitle || ''),
+    metaDescription: req.body.metaDescription !== undefined ? String(req.body.metaDescription).trim() : (current.metaDescription || ''),
+    ogImage: req.body.ogImage !== undefined ? String(req.body.ogImage).trim() : (current.ogImage || ''),
+    isNoindex: req.body.isNoindex !== undefined ? Boolean(req.body.isNoindex) : Boolean(current.isNoindex),
     price: newPrice,
     oldPrice: newOldPrice,
     sizes: newSizes,
@@ -728,6 +761,7 @@ app.put('/api/products/:id', requireAdminAuth, asyncHandler(async (req, res) => 
     onConflict: (freshDb) => {
       const fIdx = (freshDb.products || []).findIndex(p => (p.id || '').toLowerCase() === searchId);
       if (fIdx > -1) freshDb.products[fIdx] = updated;
+      if (db.redirects) freshDb.redirects = { ...(freshDb.redirects || {}), ...db.redirects };
       return freshDb;
     }
   });
@@ -1549,11 +1583,17 @@ app.put('/api/settings', requireAdminAuth, asyncHandler(async (req, res) => {
     mergedVietQR = { ...mergedVietQR, ...body.vietqr };
   }
 
+  let mergedSeo = existing.seo || {};
+  if (body.seo && typeof body.seo === 'object') {
+    mergedSeo = { ...mergedSeo, ...body.seo };
+  }
+
   db.settings = {
     ...existing,
     ...body,
     telegram: mergedTelegram,
-    vietqr: mergedVietQR
+    vietqr: mergedVietQR,
+    seo: mergedSeo
   };
 
   await writeDB(db, 'config: update store settings', {
@@ -1649,22 +1689,31 @@ app.get('/api/articles/:id', asyncHandler(async (req, res) => {
 // POST /api/articles (Admin create - Protected)
 app.post('/api/articles', requireAdminAuth, asyncHandler(async (req, res) => {
   const db = await readDB({ forceFresh: true, bypassShortCache: true });
-  const { title, category, categoryName, excerpt, thumbnail, content, author, readTime } = req.body;
+  seo.ensureDatabaseSlugs(db);
+  const { title, slug, metaTitle, metaDescription, ogImage, isNoindex, category, categoryName, excerpt, thumbnail, content, author, readTime } = req.body;
   if (!title) {
     return res.status(400).json({ success: false, message: 'Vui lòng cung cấp tiêu đề bài viết' });
   }
   const id = 'art-' + Date.now().toString().slice(-4);
+  const baseSlug = seo.slugifyVi(slug || title) || id;
+  const slugTaken = (db.articles || []).some(a => a.slug === baseSlug);
+  const finalSlug = slugTaken ? `${baseSlug}-${seo.slugifyVi(id)}` : baseSlug;
+
   const newArticle = {
     id,
     title: title.trim(),
-    slug: title.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-'),
+    slug: finalSlug,
+    metaTitle: (metaTitle || '').trim(),
+    metaDescription: (metaDescription || '').trim(),
+    ogImage: (ogImage || '').trim(),
+    isNoindex: Boolean(isNoindex),
     category: category || 'trends',
     categoryName: categoryName || 'Xu Hướng Thời Trang',
     author: author || 'Nguyen Tu Fashion',
     publishDate: new Date().toLocaleDateString('vi-VN'),
     readTime: readTime || '4 phút đọc',
     views: 1,
-    thumbnail: thumbnail || 'assets/images/hero-banner.png',
+    thumbnail: thumbnail || 'assets/images/hero-banner.webp',
     excerpt: excerpt || '',
     content: Array.isArray(content) ? content : [{ type: 'paragraph', text: content || '' }],
     createdAt: new Date().toISOString()
@@ -1684,15 +1733,31 @@ app.post('/api/articles', requireAdminAuth, asyncHandler(async (req, res) => {
 // PUT /api/articles/:id (Admin update article - Protected)
 app.put('/api/articles/:id', requireAdminAuth, asyncHandler(async (req, res) => {
   const db = await readDB({ forceFresh: true, bypassShortCache: true });
+  seo.ensureDatabaseSlugs(db);
   const idx = (db.articles || []).findIndex(a => a.id === req.params.id);
   if (idx === -1) {
     return res.status(404).json({ success: false, message: 'Không tìm thấy bài viết' });
   }
 
   const current = db.articles[idx];
+  let nextSlug = current.slug || seo.slugifyVi(current.title || current.id);
+  if (req.body.slug !== undefined && String(req.body.slug).trim()) {
+    const cleaned = seo.slugifyVi(req.body.slug);
+    if (cleaned) nextSlug = cleaned;
+  }
+  if (current.slug && nextSlug && current.slug !== nextSlug) {
+    db.redirects = db.redirects || {};
+    db.redirects[`/bai-viet/${current.slug}`] = `/bai-viet/${nextSlug}`;
+  }
+
   const updated = {
     ...current,
     ...req.body,
+    slug: nextSlug,
+    metaTitle: req.body.metaTitle !== undefined ? String(req.body.metaTitle).trim() : (current.metaTitle || ''),
+    metaDescription: req.body.metaDescription !== undefined ? String(req.body.metaDescription).trim() : (current.metaDescription || ''),
+    ogImage: req.body.ogImage !== undefined ? String(req.body.ogImage).trim() : (current.ogImage || ''),
+    isNoindex: req.body.isNoindex !== undefined ? Boolean(req.body.isNoindex) : Boolean(current.isNoindex),
     updatedAt: new Date().toISOString()
   };
 
@@ -1701,6 +1766,7 @@ app.put('/api/articles/:id', requireAdminAuth, asyncHandler(async (req, res) => 
     onConflict: (freshDb) => {
       const fIdx = (freshDb.articles || []).findIndex(a => a.id === req.params.id);
       if (fIdx > -1) freshDb.articles[fIdx] = updated;
+      if (db.redirects) freshDb.redirects = { ...(freshDb.redirects || {}), ...db.redirects };
       return freshDb;
     }
   });
@@ -1771,25 +1837,228 @@ app.get('/api/contacts', requireAdminAuth, asyncHandler(async (req, res) => {
   res.json({ success: true, count: (db.contacts || []).length, contacts: db.contacts || [] });
 }));
 
-// Clean Page Routes
-app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
-app.get('/products', (req, res) => res.sendFile(path.join(__dirname, 'products.html')));
-app.get('/product/:id', (req, res) => res.sendFile(path.join(__dirname, 'product-detail.html')));
-app.get('/cart', (req, res) => res.sendFile(path.join(__dirname, 'cart.html')));
-app.get('/checkout', (req, res) => res.sendFile(path.join(__dirname, 'checkout.html')));
-app.get('/blog', (req, res) => res.sendFile(path.join(__dirname, 'blog.html')));
-app.get('/blog/:id', (req, res) => res.sendFile(path.join(__dirname, 'blog-detail.html')));
-app.get('/contact', (req, res) => res.sendFile(path.join(__dirname, 'contact.html')));
+// ==========================================
+// 8. SEO INFRASTRUCTURE, 301 REDIRECTS & SSR ROUTES
+// ==========================================
 
-// Route /orders to orders.html
-app.get('/orders', (req, res) => {
-  res.sendFile(path.join(__dirname, 'orders.html'));
+// robots.txt & dynamic sitemap.xml
+app.get('/robots.txt', (req, res) => {
+  res.set('Content-Type', 'text/plain; charset=utf-8');
+  res.set('Cache-Control', 'public, max-age=3600');
+  res.send(seo.generateRobotsTxt());
 });
 
-// Route /admin to admin.html
-app.get('/admin', (req, res) => {
-  res.sendFile(path.join(__dirname, 'admin.html'));
+app.get('/sitemap.xml', asyncHandler(async (req, res) => {
+  const db = await readDB();
+  res.set('Content-Type', 'application/xml; charset=utf-8');
+  res.set('Cache-Control', 'public, max-age=1800, s-maxage=1800');
+  res.send(seo.generateSitemapXml(db));
+}));
+
+app.get('/favicon.ico', (req, res) => {
+  res.sendFile(path.join(__dirname, 'assets', 'images', 'logo.png'));
 });
+
+// Check custom 301 redirects recorded on slug changes
+app.use(asyncHandler(async (req, res, next) => {
+  if (req.method !== 'GET' || req.path.startsWith('/api/') || req.path.startsWith('/assets/')) {
+    return next();
+  }
+  const db = await readDB();
+  const cleanPath = req.path.length > 1 ? req.path.replace(/\/+$/, '') : req.path;
+  if (db.redirects && db.redirects[cleanPath]) {
+    return res.redirect(301, db.redirects[cleanPath]);
+  }
+  return next();
+}));
+
+// Legacy .html & old URL 301 redirects (single-hop to canonical Vietnamese slugs)
+app.get('/index.html', (req, res) => res.redirect(301, '/'));
+app.get('/blog.html', (req, res) => res.redirect(301, '/blog'));
+app.get('/contact.html', (req, res) => res.redirect(301, '/contact'));
+app.get('/orders.html', (req, res) => res.redirect(301, '/orders'));
+app.get('/cart.html', (req, res) => res.redirect(301, '/cart'));
+app.get('/checkout.html', (req, res) => res.redirect(301, '/checkout'));
+app.get('/admin.html', (req, res) => res.redirect(301, '/admin'));
+
+app.get('/products.html', (req, res) => {
+  const cat = req.query.category;
+  const hasOther = req.query.sort || req.query.filter || req.query.search || req.query.price;
+  if (cat && !hasOther && seo.CATEGORY_BY_KEY[cat]) {
+    return res.redirect(301, seo.getCategoryUrl(cat));
+  }
+  const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+  return res.redirect(301, `/products${qs}`);
+});
+
+app.get(['/product-detail', '/product-detail.html', '/product/:id'], asyncHandler(async (req, res) => {
+  const db = await readDB();
+  seo.ensureDatabaseSlugs(db);
+  const param = req.params.id || req.query.id;
+  const product = seo.findProductByParam(db, param);
+  if (product) {
+    return res.redirect(301, seo.getProductUrl(product));
+  }
+  return res.status(404).send(seo.render404Page(db));
+}));
+
+app.get(['/blog-detail', '/blog-detail.html', '/blog/:id'], asyncHandler(async (req, res) => {
+  const db = await readDB();
+  seo.ensureDatabaseSlugs(db);
+  const param = req.params.id || req.query.id;
+  const article = seo.findArticleByParam(db, param);
+  if (article) {
+    return res.redirect(301, seo.getArticleUrl(article));
+  }
+  return res.status(404).send(seo.render404Page(db));
+}));
+
+// SSR Storefront Pages
+app.get('/', asyncHandler(async (req, res) => {
+  const db = await readDB();
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.send(seo.renderHomePage(db));
+}));
+
+app.get('/products', asyncHandler(async (req, res) => {
+  const cat = req.query.category;
+  const hasOther = req.query.sort || req.query.filter || req.query.search || req.query.price;
+  if (cat && cat !== 'all' && !hasOther && seo.CATEGORY_BY_KEY[cat]) {
+    return res.redirect(301, seo.getCategoryUrl(cat));
+  }
+  const db = await readDB();
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.send(seo.renderProductsPage(db, {
+    categoryKey: (cat && seo.CATEGORY_BY_KEY[cat]) ? cat : 'all',
+    query: req.query
+  }));
+}));
+
+app.get('/danh-muc/:slug', asyncHandler(async (req, res) => {
+  const slug = String(req.params.slug || '').toLowerCase();
+  if (seo.CATEGORY_BY_KEY[slug]) {
+    return res.redirect(301, `/danh-muc/${seo.CATEGORY_BY_KEY[slug].slug}`);
+  }
+  const catMeta = seo.CATEGORY_BY_SLUG[slug];
+  const db = await readDB();
+  if (!catMeta) {
+    res.set('Content-Type', 'text/html; charset=utf-8');
+    return res.status(404).send(seo.render404Page(db));
+  }
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.send(seo.renderProductsPage(db, { categoryKey: catMeta.key, query: req.query }));
+}));
+
+app.get('/san-pham/:slug', asyncHandler(async (req, res) => {
+  const db = await readDB();
+  seo.ensureDatabaseSlugs(db);
+  const param = req.params.slug;
+  const product = seo.findProductByParam(db, param);
+  if (!product) {
+    res.set('Content-Type', 'text/html; charset=utf-8');
+    return res.status(404).send(seo.render404Page(db));
+  }
+  // If accessed by product ID instead of canonical slug, 301 redirect to canonical slug
+  if (product.slug && param !== product.slug) {
+    return res.redirect(301, seo.getProductUrl(product));
+  }
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.send(seo.renderProductDetailPage(db, product));
+}));
+
+app.get('/blog', asyncHandler(async (req, res) => {
+  const db = await readDB();
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.send(seo.renderBlogListPage(db));
+}));
+
+app.get('/bai-viet/:slug', asyncHandler(async (req, res) => {
+  const db = await readDB();
+  seo.ensureDatabaseSlugs(db);
+  const param = req.params.slug;
+  const article = seo.findArticleByParam(db, param);
+  if (!article) {
+    res.set('Content-Type', 'text/html; charset=utf-8');
+    return res.status(404).send(seo.render404Page(db));
+  }
+  if (article.slug && param !== article.slug) {
+    return res.redirect(301, seo.getArticleUrl(article));
+  }
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.send(seo.renderBlogDetailPage(db, article));
+}));
+
+app.get('/contact', asyncHandler(async (req, res) => {
+  const db = await readDB();
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.send(seo.renderContactPage(db));
+}));
+
+app.get('/gioi-thieu', asyncHandler(async (req, res) => {
+  const db = await readDB();
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.send(seo.renderPolicyPage(db, 'gioi-thieu'));
+}));
+
+app.get('/chinh-sach/:slug', asyncHandler(async (req, res) => {
+  const db = await readDB();
+  const html = seo.renderPolicyPage(db, req.params.slug);
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  if (!html) return res.status(404).send(seo.render404Page(db));
+  res.send(html);
+}));
+
+// Utility / Transactional Pages (noindex, follow)
+app.get('/cart', asyncHandler(async (req, res) => {
+  const db = await readDB();
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.send(seo.renderUtilityPage(db, 'cart.html', {
+    title: 'Giỏ Hàng Của Bạn | Nguyen Tu Fashion',
+    description: 'Kiểm tra giỏ hàng và áp dụng mã giảm giá tại Nguyen Tu Fashion Ninh Bình.',
+    canonicalPath: '/cart'
+  }));
+}));
+
+app.get('/checkout', asyncHandler(async (req, res) => {
+  const db = await readDB();
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.send(seo.renderUtilityPage(db, 'checkout.html', {
+    title: 'Thanh Toán Đơn Hàng | Nguyen Tu Fashion',
+    description: 'Hoàn tất đặt hàng COD hoặc chuyển khoản VietQR tại Nguyen Tu Fashion Ninh Bình.',
+    canonicalPath: '/checkout'
+  }));
+}));
+
+app.get('/orders', asyncHandler(async (req, res) => {
+  const db = await readDB();
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.send(seo.renderUtilityPage(db, 'orders.html', {
+    title: 'Tra Cứu Đơn Hàng | Nguyen Tu Fashion',
+    description: 'Theo dõi trạng thái đơn hàng trực tuyến tại Nguyen Tu Fashion Ninh Bình.',
+    canonicalPath: '/orders'
+  }));
+}));
+
+app.get('/admin', asyncHandler(async (req, res) => {
+  const db = await readDB();
+  res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.send(seo.renderUtilityPage(db, 'admin.html', {
+    title: 'Quản Trị Hệ Thống | Nguyen Tu Fashion',
+    description: 'Trang quản trị nội bộ Nguyen Tu Fashion.',
+    canonicalPath: '/admin'
+  }));
+}));
+
+// Custom 404 Handler for unmatched routes
+app.use(asyncHandler(async (req, res) => {
+  if (req.path.startsWith('/api/')) {
+    return res.status(404).json({ success: false, message: 'API endpoint không tồn tại' });
+  }
+  const db = await readDB();
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.status(404).send(seo.render404Page(db));
+}));
 
 // Global error handler (prevents uncaught async errors from crashing requests)
 app.use((err, req, res, next) => {

@@ -530,6 +530,7 @@ a.announcement-item:hover {
   color: #fff;
   font-size: 0.65rem;
   font-weight: 700;
+  line-height: 1;
   width: 17px;
   height: 17px;
   border-radius: 50%;
@@ -1960,20 +1961,26 @@ input[type=range]::-webkit-slider-thumb:active {
 .cart-drawer {
   position: fixed;
   top: 0;
-  right: -480px;
+  right: 0;
   width: 100%;
   max-width: 440px;
   height: 100%;
   background: var(--bg-card);
   z-index: 1001;
-  box-shadow: -10px 0 30px rgba(0,0,0,0.15);
-  transition: right var(--transition-smooth);
+  box-shadow: none;
+  transform: translateX(100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform var(--transition-smooth), visibility var(--transition-smooth), box-shadow var(--transition-smooth);
   display: flex;
   flex-direction: column;
 }
 
 .cart-drawer.active {
-  right: 0;
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.15);
 }
 
 .drawer-header {
@@ -2694,7 +2701,7 @@ input[type=range]::-webkit-slider-thumb:active {
     padding: 24px;
   }
   .cart-drawer {
-    max-width: 100%;
+    max-width: min(440px, 100vw);
   }
   .announcement-group:not(.center) {
     display: none;
