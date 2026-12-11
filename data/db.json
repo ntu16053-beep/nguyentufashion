@@ -55,7 +55,7 @@
         "3XL"
       ],
       "stock": {
-        "XXL": 12,
+        "XXL": 11,
         "3XL": 20
       },
       "colors": [
@@ -1614,6 +1614,41 @@
     }
   ],
   "orders": [
+    {
+      "id": "NT-NB1868",
+      "customerName": "nguen van tu",
+      "customerPhone": "0987653333",
+      "district": "Huyện Yên Khánh (Showroom Khánh Nhạc - Ship 2H), Ninh Bình",
+      "address": "ynyunyjrmhj",
+      "items": [
+        {
+          "productId": "nt-02",
+          "title": "Bộ Quần Áo Thể Thao Tracksuit Adidas Argentina \"AFA 3 Sao\" Đen",
+          "size": "XXL",
+          "color": "#111111",
+          "price": 400000,
+          "quantity": 1,
+          "image": "assets/images/products/bo-the-thao-argentina-den.png"
+        }
+      ],
+      "subtotal": 400000,
+      "discountAmount": 0,
+      "couponCode": null,
+      "shippingFee": 0,
+      "totalAmount": 400000,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "status": "pending",
+      "shippingNote": "Giao hỏa tốc 2H tại Ninh Bình",
+      "createdAt": "2026-12-11T08:46:44.001Z",
+      "timeline": [
+        {
+          "status": "pending",
+          "time": "2026-12-11T08:46:44.001Z",
+          "note": "Đơn hàng mới tạo - Chờ shop gọi xác nhận"
+        }
+      ]
+    },
     {
       "id": "NT-NB2214",
       "customerName": "nguyên văn tú",
