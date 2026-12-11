@@ -2016,7 +2016,7 @@
       "totalAmount": 650000,
       "paymentMethod": "cod",
       "paymentStatus": "unpaid",
-      "status": "confirmed",
+      "status": "cancelled",
       "shippingNote": "Giao vào buổi tối sau 18h",
       "createdAt": "2026-10-14T13:40:00Z",
       "timeline": [
@@ -2029,6 +2029,11 @@
           "status": "confirmed",
           "time": "2026-10-21T14:00:30.974Z",
           "note": "Shop đã duyệt đơn & đang tiến hành đóng gói"
+        },
+        {
+          "status": "cancelled",
+          "time": "2026-12-11T09:15:58.783Z",
+          "note": "Đơn hàng đã bị hủy (Đã hoàn lại số lượng tồn kho)"
         }
       ]
     },
