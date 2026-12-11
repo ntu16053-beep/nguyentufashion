@@ -2336,6 +2336,30 @@ select.custom-input option:hover,
   text-decoration: underline;
 }
 
+.article-body-content a {
+  color: var(--accent-gold);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.article-body-content h3 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 22px 0 10px;
+}
+
+.article-body-content ul.article-list {
+  margin: 0 0 18px 22px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.article-body-content ul.article-list li {
+  margin-bottom: 8px;
+}
+
 /* --------------------------------------------------------------------------
    MOBILE STICKY ACTION BAR & MOBILE POLISH (PRODUCT DETAIL)
    -------------------------------------------------------------------------- */

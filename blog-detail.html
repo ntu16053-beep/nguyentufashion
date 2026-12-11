@@ -344,7 +344,7 @@
     function renderArticle(art) {
       if (!art) return;
 
-      document.title = `${art.title} | NGUYEN TU FASHION`;
+      document.title = art.metaTitle || `${art.title} | Nguyen Tu Fashion`;
       document.getElementById('article-breadcrumb-title').textContent = art.title;
       document.getElementById('article-title').textContent = art.title;
       document.getElementById('article-cat-name').textContent = art.categoryName || 'Xu Hướng';
@@ -355,7 +355,7 @@
       document.getElementById('article-views').textContent = `${art.views || 950} lượt xem`;
 
       const featImg = document.getElementById('article-featured-image');
-      featImg.src = art.thumbnail || 'assets/images/hero-banner.webp';
+      featImg.src = art.thumbnail || '/assets/images/hero-banner.webp';
       featImg.alt = art.title;
 
       const bodyContainer = document.getElementById('article-body-container');
@@ -365,14 +365,18 @@
         bodyContainer.innerHTML = content.map(item => {
           if (item.type === 'heading') {
             return `<h2>${item.text}</h2>`;
+          } else if (item.type === 'subheading') {
+            return `<h3>${item.text}</h3>`;
           } else if (item.type === 'paragraph') {
-            return `<p>${item.text}</p>`;
+            return `<p>${item.html || item.text}</p>`;
+          } else if (item.type === 'list' && Array.isArray(item.items)) {
+            return `<ul class="article-list">${item.items.map(li => `<li>${li}</li>`).join('')}</ul>`;
           } else if (item.type === 'image') {
             return `
-              <div style="margin:28px 0; text-align:center;">
-                <img src="${item.src}" alt="${item.caption || ''}" style="max-height:420px; width:auto; margin:0 auto; border-radius:8px; border:1px solid var(--border-light);" width="300" height="300" loading="lazy" decoding="async">
-                ${item.caption ? `<span style="display:block; font-size:0.8125rem; color:var(--text-muted); margin-top:8px; font-style:italic;">${item.caption}</span>` : ''}
-              </div>
+              <figure style="margin:28px 0; text-align:center;">
+                <img src="${item.src}" alt="${item.caption || art.title}" style="max-height:420px; width:auto; margin:0 auto; border-radius:8px; border:1px solid var(--border-light);" width="720" height="420" loading="lazy" decoding="async">
+                ${item.caption ? `<figcaption style="display:block; font-size:0.8125rem; color:var(--text-muted); margin-top:8px; font-style:italic;">${item.caption}</figcaption>` : ''}
+              </figure>
             `;
           }
           return '';
