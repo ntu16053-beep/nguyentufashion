@@ -1100,9 +1100,12 @@
 
       <!-- 2. TAB ORDERS -->
       <section class="admin-tab-pane" id="pane-orders">
-        <div class="admin-pane-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
-          <h2 class="admin-pane-title" style="font-family:var(--font-heading); font-size:1.6rem; font-weight:800; text-transform:uppercase;">QUẢN LÝ ĐƠN HÀNG</h2>
-          <div class="admin-header-actions" style="display:flex; gap:10px; flex-wrap:wrap;">
+        <div class="admin-pane-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 class="admin-pane-title" style="font-family:var(--font-heading); font-size:1.6rem; font-weight:800; text-transform:uppercase;">QUẢN LÝ ĐƠN HÀNG</h2>
+            <div id="orders-live-sync-status" style="font-size:0.75rem; color:#4ade80; margin-top:4px; font-weight:600;">🟢 Tự động đồng bộ mỗi 15 giây</div>
+          </div>
+          <div class="admin-header-actions" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
             <input type="text" id="order-search-input" class="custom-input" placeholder="🔍 Tìm SĐT / Mã đơn..." style="width:200px; height:38px; font-size:0.8125rem;" oninput="window.loadOrders()">
             <select class="custom-select" id="order-filter-status" onchange="window.loadOrders()" style="height:38px; font-size:0.8125rem;">
               <option value="all">Tất cả trạng thái</option>
@@ -1112,8 +1115,10 @@
               <option value="completed">Đã hoàn tất (completed)</option>
               <option value="cancelled">Đã hủy (cancelled)</option>
             </select>
+            <button type="button" id="btn-refresh-orders" class="btn btn-outline-white" style="height:38px; padding:0 14px; font-size:0.8125rem; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;" onclick="window.manualRefreshOrders()">🔄 Làm mới</button>
           </div>
         </div>
+        <div id="admin-api-error-banner" style="display:none; background:rgba(239,68,68,0.14); border:1px solid rgba(239,68,68,0.5); color:#fecaca; padding:12px 16px; border-radius:8px; margin-bottom:16px; font-size:0.85rem; line-height:1.5;"></div>
 
         <div class="table-responsive-wrapper">
           <div class="mobile-scroll-hint">👉 Vuốt sang ngang để xem đầy đủ chi tiết đơn & thao tác ↔️</div>
@@ -1667,17 +1672,30 @@
 
   <script>
     // ==========================================
-    // AUTOMATIC ADMIN AUTHENTICATION INTERCEPTOR
-    // Automatically attaches HMAC Bearer Token to all /api/ calls
+    // AUTOMATIC ADMIN AUTHENTICATION & NO-CACHE INTERCEPTOR
+    // Automatically attaches HMAC Bearer Token, disables caching, and routes static hosts to Vercel API
     // ==========================================
     (function () {
       const origFetch = window.fetch;
+      const isStaticHost = window.location.protocol === 'file:' || window.location.hostname.endsWith('github.io');
+      const API_BASE = isStaticHost ? 'https://nguyentufashion.vercel.app' : '';
+
       window.fetch = async function (input, init) {
         init = init || {};
         init.headers = init.headers || {};
-        const token = sessionStorage.getItem('nt_admin_token') || localStorage.getItem('nt_admin_token') || 'nt_admin_local_secret';
+        const token = sessionStorage.getItem('nt_admin_token') || localStorage.getItem('nt_admin_token') || '';
+        const isApiCall = typeof input === 'string' && input.startsWith('/api/');
 
-        if (token) {
+        if (isApiCall) {
+          if (API_BASE) {
+            input = API_BASE + input;
+          }
+          if (!init.cache) {
+            init.cache = 'no-store';
+          }
+        }
+
+        if (token && isApiCall) {
           if (init.headers instanceof Headers) {
             if (!init.headers.has('Authorization')) init.headers.set('Authorization', 'Bearer ' + token);
             if (!init.headers.has('x-admin-token')) init.headers.set('x-admin-token', token);
@@ -1691,8 +1709,12 @@
         }
 
         const response = await origFetch.call(this, input, init);
-        if (response.status === 401 && typeof input === 'string' && input.startsWith('/api/') && !input.includes('/admin/login')) {
+        if (response.status === 401 && isApiCall && !String(input).includes('/admin/login')) {
           console.warn('API 401 Unauthorized:', input);
+          if (window._adminPollTimer) {
+            clearInterval(window._adminPollTimer);
+            window._adminPollTimer = null;
+          }
           sessionStorage.removeItem('nt_admin_token');
           localStorage.removeItem('nt_admin_token');
           sessionStorage.removeItem('admin_logged_in');
@@ -1785,12 +1807,17 @@
         window.loadAnalyticsData();
         window.loadOrders();
         window.loadAdminProducts();
+        window.startAdminAutoRefresh();
         window.showToast('Đăng nhập Quản Trị thành công!', 'success');
       }
     };
 
     window.adminLogout = function () {
       if (confirm('Bạn có chắc chắn muốn đăng xuất tài khoản Quản trị?')) {
+        if (window._adminPollTimer) {
+          clearInterval(window._adminPollTimer);
+          window._adminPollTimer = null;
+        }
         sessionStorage.removeItem('nt_admin_token');
         localStorage.removeItem('nt_admin_token');
         sessionStorage.removeItem('admin_logged_in');
@@ -1891,9 +1918,37 @@
       }).join('');
     };
 
-    window.loadAnalyticsData = async function () {
+    window._knownOrderIds = new Set();
+    window._ordersInitialized = false;
+    window._adminPollTimer = null;
+    window._origDocTitle = document.title;
+
+    window.playNewOrderBeep = function () {
       try {
-        const res = await fetch('/api/analytics');
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [880, 1174.66].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.26);
+        });
+      } catch (e) {}
+    };
+
+    window.loadAnalyticsData = async function (opts = {}) {
+      try {
+        const qs = opts.forceFresh ? `?fresh=1&_t=${Date.now()}` : `?_t=${Date.now()}`;
+        const res = await fetch('/api/analytics' + qs, { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
           document.getElementById('stat-total-revenue').textContent = window.formatVND(data.stats.totalRevenue);
@@ -1912,73 +1967,104 @@
           }
 
           window.renderTopProductsList(data.topProducts || []);
-          return;
-        }
-      } catch (e) {}
-
-      // Fallback calculation for offline / file:// mode
-      const products = window.ALL_PRODUCTS || window.DEFAULT_PRODUCTS || [];
-      const orders = window.DEFAULT_ORDERS || [];
-      let totalRev = orders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
-      document.getElementById('stat-total-revenue').textContent = window.formatVND(totalRev || 28450000);
-      document.getElementById('stat-today-revenue').textContent = window.formatVND(1850000);
-      document.getElementById('stat-total-orders').textContent = orders.length || 48;
-      document.getElementById('stat-pending-orders').textContent = orders.filter(o => o.status === 'pending').length || 2;
-
-      const fallbackTop = (products.slice(0, 5)).map((p, idx) => ({
-        productId: p.id,
-        title: p.title,
-        image: p.image,
-        totalQuantity: 35 - idx * 6,
-        totalAmount: p.price * (35 - idx * 6)
-      }));
-      window.renderTopProductsList(fallbackTop);
-    };
-
-    window.loadOrders = async function () {
-      const status = document.getElementById('order-filter-status').value;
-      const search = (document.getElementById('order-search-input')?.value || '').trim();
-      let ordersList = [];
-      try {
-        let url = `/api/orders?status=${status}`;
-        if (search) url += `&search=${encodeURIComponent(search)}`;
-        const res = await fetch(url);
-        if (res.ok) {
-          const data = await res.json();
-          ordersList = data.orders || [];
-          try { localStorage.setItem('nguyentu_cached_orders', JSON.stringify(ordersList)); } catch (err) {}
+          return true;
         }
       } catch (e) {
+        console.error('[Analytics Load Error]', e);
+      }
+      return false;
+    };
+
+    window.loadOrders = async function (opts = {}) {
+      const statusEl = document.getElementById('order-filter-status');
+      const searchEl = document.getElementById('order-search-input');
+      const status = statusEl ? statusEl.value : 'all';
+      const search = (searchEl?.value || '').trim();
+      const errorBanner = document.getElementById('admin-api-error-banner');
+      const syncStatusEl = document.getElementById('orders-live-sync-status');
+
+      let ordersList = [];
+      let apiSuccess = false;
+
+      try {
+        let url = `/api/orders?status=${encodeURIComponent(status)}&_t=${Date.now()}`;
+        if (search) url += `&search=${encodeURIComponent(search)}`;
+        if (opts.forceFresh) url += '&fresh=1';
+
+        const res = await fetch(url, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && Array.isArray(data.orders)) {
+            ordersList = data.orders;
+            apiSuccess = true;
+            if (status === 'all' && !search) {
+              try { localStorage.setItem('nguyentu_cached_orders', JSON.stringify(ordersList)); } catch (err) {}
+            }
+          }
+        } else {
+          throw new Error(`HTTP ${res.status}`);
+        }
+      } catch (e) {
+        console.error('[Load Orders Error]', e);
+        if (errorBanner) {
+          errorBanner.innerHTML = `⚠️ <strong>Không thể đồng bộ đơn hàng từ máy chủ</strong> (${e.message || 'Lỗi kết nối'}). Đang hiển thị dữ liệu gần nhất trên trình duyệt — vui lòng bấm <strong>🔄 Làm mới</strong> để thử lại.`;
+          errorBanner.style.display = 'block';
+        }
+        if (syncStatusEl) {
+          syncStatusEl.innerHTML = '🔴 Mất kết nối máy chủ — đang chờ kết nối lại...';
+          syncStatusEl.style.color = '#f87171';
+        }
         try {
           const cached = localStorage.getItem('nguyentu_cached_orders');
           if (cached) ordersList = JSON.parse(cached);
-          else ordersList = (window.DEFAULT_ORDERS || []).slice();
-        } catch (err) {
-          ordersList = (window.DEFAULT_ORDERS || []).slice();
+        } catch (err) {}
+      }
+
+      if (apiSuccess) {
+        if (errorBanner) errorBanner.style.display = 'none';
+        if (syncStatusEl) {
+          const nowTime = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+          syncStatusEl.innerHTML = `🟢 Tự động đồng bộ mỗi 15s • Cập nhật lúc ${nowTime}`;
+          syncStatusEl.style.color = '#4ade80';
         }
-      }
 
-      if (ordersList.length === 0 && window.DEFAULT_ORDERS) {
-        ordersList = window.DEFAULT_ORDERS.slice();
-      }
-
-      if (status && status !== 'all') {
-        ordersList = ordersList.filter(o => o.status === status);
-      }
-      if (search) {
-        const q = search.toLowerCase();
-        ordersList = ordersList.filter(o =>
-          (o.id && o.id.toLowerCase().includes(q)) ||
-          (o.customerName && o.customerName.toLowerCase().includes(q)) ||
-          (o.customerPhone && o.customerPhone.includes(q))
-        );
+        // Detect brand-new incoming orders (when unfiltered or on initial sync)
+        if (status === 'all' && !search) {
+          if (window._ordersInitialized) {
+            const incomingNew = ordersList.filter(o => o && o.id && !window._knownOrderIds.has(o.id));
+            if (incomingNew.length > 0) {
+              const latest = incomingNew[0];
+              window.playNewOrderBeep();
+              window.showToast(
+                `🔔 CÓ ${incomingNew.length} ĐƠN HÀNG MỚI! #${latest.id} — ${latest.customerName} (${window.formatVND(latest.totalAmount)})`,
+                'success'
+              );
+              document.title = `(${incomingNew.length}) 🔔 ĐƠN MỚI! - ${window._origDocTitle}`;
+              setTimeout(() => { document.title = window._origDocTitle; }, 12000);
+            }
+          }
+          ordersList.forEach(o => { if (o && o.id) window._knownOrderIds.add(o.id); });
+          window._ordersInitialized = true;
+        }
+      } else {
+        if (status && status !== 'all') {
+          ordersList = ordersList.filter(o => o.status === status);
+        }
+        if (search) {
+          const q = search.toLowerCase();
+          ordersList = ordersList.filter(o =>
+            (o.id && o.id.toLowerCase().includes(q)) ||
+            (o.customerName && o.customerName.toLowerCase().includes(q)) ||
+            (o.customerPhone && o.customerPhone.includes(q))
+          );
+        }
       }
 
       const allPending = ordersList.filter(o => o.status === 'pending').length;
       const statPending = document.getElementById('stat-pending-orders');
-      if (statPending && status === 'all') statPending.textContent = allPending;
+      if (statPending && status === 'all' && !search) statPending.textContent = allPending;
       const mobileBadge = document.getElementById('mobile-orders-badge');
-      if (mobileBadge) {
+      if (mobileBadge && status === 'all' && !search) {
         if (allPending > 0) {
           mobileBadge.textContent = allPending;
           mobileBadge.style.display = 'inline-flex';
@@ -1996,15 +2082,31 @@
       };
 
       const tbody = document.getElementById('orders-tbody');
+      if (!tbody) return;
+
+      if (ordersList.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align:center; padding:32px 16px; color:#94a3b8;">
+              📦 Không có đơn hàng nào${status !== 'all' ? ' ở trạng thái này' : ''}${search ? ` khớp "${search}"` : ''}.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
       tbody.innerHTML = ordersList.map(o => `
         <tr>
-          <td><code style="font-weight:700; color:#fff;">${o.id}</code></td>
+          <td>
+            <code style="font-weight:700; color:#fff;">${o.id}</code>
+            ${o.createdAt ? `<br><span style="font-size:0.7rem; color:#94a3b8;">${new Date(o.createdAt).toLocaleString('vi-VN')}</span>` : ''}
+          </td>
           <td><strong>${o.customerName || 'Khách vãng lai'}</strong></td>
           <td>
             <a href="tel:${o.customerPhone}" style="color:var(--accent-red); font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">
               <span>📞</span> ${o.customerPhone || 'N/A'}
             </a>
-            <br><span style="font-size:0.75rem; color:#aaa; line-height:1.3; display:inline-block; margin-top:2px;">${o.address || ''}</span>
+            <br><span style="font-size:0.75rem; color:#aaa; line-height:1.3; display:inline-block; margin-top:2px;">${o.address || ''}${o.district ? ', ' + o.district : ''}</span>
           </td>
           <td><strong style="color:var(--accent-red); font-size:0.95rem;">${window.formatVND(o.totalAmount)}</strong></td>
           <td><span style="font-size:0.8rem; font-weight:700; background:rgba(255,255,255,0.08); padding:3px 8px; border-radius:4px;">${(o.paymentMethod || 'cod').toUpperCase()}</span></td>
@@ -2025,6 +2127,47 @@
       `).join('');
     };
 
+    window.manualRefreshOrders = async function () {
+      const btn = document.getElementById('btn-refresh-orders');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ Đang tải...';
+      }
+      try {
+        await Promise.all([
+          window.loadOrders({ forceFresh: true }),
+          window.loadAnalyticsData({ forceFresh: true })
+        ]);
+        window.showToast('Đã đồng bộ danh sách đơn hàng mới nhất!', 'success');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '🔄 Làm mới';
+        }
+      }
+    };
+
+    window.startAdminAutoRefresh = function () {
+      if (window._adminPollTimer) clearInterval(window._adminPollTimer);
+      window._adminPollTimer = setInterval(async () => {
+        if (document.visibilityState !== 'visible') return;
+        const token = sessionStorage.getItem('nt_admin_token') || localStorage.getItem('nt_admin_token');
+        if (!token) return;
+        await window.loadOrders({ silent: true });
+        await window.loadAnalyticsData({ silent: true });
+      }, 15000);
+    };
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        const token = sessionStorage.getItem('nt_admin_token') || localStorage.getItem('nt_admin_token');
+        if (token) {
+          window.loadOrders({ silent: true });
+          window.loadAnalyticsData({ silent: true });
+        }
+      }
+    });
+
     window.updateOrderStatus = async function (id, newStatus) {
       try {
         const res = await fetch(`/api/orders/${id}/status`, {
@@ -2033,11 +2176,18 @@
           body: JSON.stringify({ status: newStatus })
         });
         const data = await res.json();
-        if (data.success) {
+        if (res.ok && data.success) {
           window.showToast(`Đã cập nhật đơn ${id} thành ${newStatus}`, 'success');
-          window.loadOrders();
+          await Promise.all([
+            window.loadOrders({ forceFresh: true }),
+            window.loadAnalyticsData({ forceFresh: true })
+          ]);
+        } else {
+          window.showToast(data.message || 'Không thể cập nhật trạng thái đơn hàng!', 'error');
         }
-      } catch (e) {}
+      } catch (e) {
+        window.showToast('Lỗi kết nối khi cập nhật trạng thái đơn hàng!', 'error');
+      }
     };
 
     window.selectedProductIds = new Set();
@@ -2900,13 +3050,18 @@
         }
         if (settings.telegram) {
           if (document.getElementById('tg-enable-checkbox')) document.getElementById('tg-enable-checkbox').checked = !!settings.telegram.enabled;
-          if (document.getElementById('tg-chat-id')) document.getElementById('tg-chat-id').value = settings.telegram.chatId || '';
+          if (document.getElementById('tg-chat-id')) {
+            document.getElementById('tg-chat-id').value = settings.telegram.chatId || '';
+            if (settings.telegram.hasChatId) {
+              document.getElementById('tg-chat-id').placeholder = '✓ Đã cấu hình Chat ID (để trống nếu giữ nguyên)';
+            }
+          }
           if (settings.telegram.hasToken && document.getElementById('tg-bot-token')) {
-            document.getElementById('tg-bot-token').placeholder = 'Đã lưu Token: ' + (settings.telegram.botToken || '***');
+            document.getElementById('tg-bot-token').placeholder = '✓ Đã cấu hình Bot Token (để trống nếu giữ nguyên)';
           }
         }
         if (settings.hasGithubToken && document.getElementById('gh-token-input')) {
-          document.getElementById('gh-token-input').placeholder = 'Đã lưu Token: ' + (settings.githubToken || '***');
+          document.getElementById('gh-token-input').placeholder = '✓ Đã cấu hình GitHub Token (để trống nếu giữ nguyên)';
         }
       }
     };
@@ -2955,12 +3110,14 @@
 
       const payload = {
         telegram: {
-          enabled: enabled,
-          chatId: chatId
+          enabled: enabled
         }
       };
       if (botToken) {
         payload.telegram.botToken = botToken;
+      }
+      if (chatId) {
+        payload.telegram.chatId = chatId;
       }
 
       try {
@@ -2970,8 +3127,11 @@
           body: JSON.stringify(payload)
         });
         const data = await res.json();
-        if (data.success) {
+        if (res.ok && data.success) {
           window.showToast('Lưu cấu hình Telegram thành công!', 'success');
+          window.loadAdminSettings();
+        } else {
+          window.showToast(data.message || 'Không thể lưu cấu hình Telegram', 'error');
         }
       } catch (e) {
         window.showToast('Lỗi lưu cấu hình', 'error');
@@ -3325,6 +3485,7 @@
         window.loadAnalyticsData();
         window.loadOrders();
         window.loadAdminProducts();
+        window.startAdminAutoRefresh();
       } else {
         const modal = document.getElementById('admin-login-modal');
         if (modal) modal.style.display = 'flex';

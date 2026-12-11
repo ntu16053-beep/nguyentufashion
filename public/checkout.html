@@ -1376,6 +1376,11 @@
       return { subtotal, shippingFee, finalTotal };
     }
 
+    function getCheckoutApiUrl(path) {
+      const isStaticHost = window.location.protocol === 'file:' || window.location.hostname.endsWith('github.io');
+      return (isStaticHost ? 'https://nguyentufashion.vercel.app' : '') + path;
+    }
+
     window.applyCheckoutVoucher = async function () {
       const input = document.getElementById('checkout-voucher-input');
       const code = input.value.trim().toUpperCase();
@@ -1384,7 +1389,7 @@
       const subtotal = window.getCartSubtotal();
 
       try {
-        const res = await fetch('/api/coupons/validate', {
+        const res = await fetch(getCheckoutApiUrl('/api/coupons/validate'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ code, subtotal })
@@ -1457,8 +1462,9 @@
         return;
       }
       const btn = document.getElementById('btn-submit-order');
+      const originalBtnText = btn.textContent;
       btn.disabled = true;
-      btn.textContent = 'Đang xử lý đơn hàng...';
+      btn.textContent = 'Đang gửi đơn hàng...';
 
       const payload = {
         customerName: name,
@@ -1472,33 +1478,33 @@
       };
 
       try {
-        const res = await fetch('/api/orders', {
+        const res = await fetch(getCheckoutApiUrl('/api/orders'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          cache: 'no-store'
         });
-        const data = await res.json();
 
-        if (data.success && data.order) {
+        let data = {};
+        try {
+          data = await res.json();
+        } catch (parseErr) {
+          throw new Error('Máy chủ không phản hồi đúng định dạng JSON (HTTP ' + res.status + ')');
+        }
+
+        if (res.ok && data.success && data.order) {
           showOrderSuccessScreen(data.order);
           window.clearCart();
         } else {
-          window.showToast(data.message || 'Không thể tạo đơn hàng', 'error');
+          window.showToast(data.message || 'Không thể tạo đơn hàng. Vui lòng thử lại!', 'error');
           btn.disabled = false;
-          btn.textContent = '⚡ Đặt Hàng Ngay';
+          btn.textContent = originalBtnText || '⚡ Đặt Hàng Ngay';
         }
       } catch (err) {
-        // Fallback local order generation
-        const mockOrder = {
-          id: 'NT-NB' + Math.floor(1000 + Math.random() * 9000),
-          customerName: name,
-          customerPhone: phone,
-          address: `${address}, ${district}, ${city}`,
-          paymentMethod: checkoutPaymentMethod,
-          totalAmount: updateCheckoutTotals().finalTotal
-        };
-        showOrderSuccessScreen(mockOrder);
-        window.clearCart();
+        console.error('[Checkout Submit Error]', err);
+        window.showToast('⚠️ Không thể kết nối máy chủ đặt hàng! Vui lòng kiểm tra mạng và thử lại, hoặc gọi Hotline 0342.767.002.', 'error');
+        btn.disabled = false;
+        btn.textContent = originalBtnText || '⚡ Đặt Hàng Ngay';
       }
     };
 

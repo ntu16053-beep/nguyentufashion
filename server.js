@@ -51,7 +51,30 @@ const DB_PATH = IS_VERCEL ? VERCEL_TMP_PATH : BUNDLED_DB_PATH;
 
 let memoryDbCache = null;
 let lastCacheSync = 0;
-const CACHE_TTL_MS = 15000; // 15 seconds in-memory cache
+let lastGitHubSync = 0;
+let cachedGitHubSha = null;
+let cachedGitHubEtag = null;
+let pendingGitHubRead = null;
+const CACHE_TTL_MS = 15000; // 15s cache for public catalog reads
+const FRESH_COALESCE_MS = 2000; // 2s coalescing window for burst admin requests
+
+// Express 4 async error wrapper so no route ever hangs or crashes
+function asyncHandler(fn) {
+  return function (req, res, next) {
+    Promise.resolve(fn(req, res, next)).catch(next);
+  };
+}
+
+function formatVietnamTime(dateInput) {
+  try {
+    return new Date(dateInput || Date.now()).toLocaleString('vi-VN', {
+      timeZone: 'Asia/Ho_Chi_Minh',
+      hour12: false
+    });
+  } catch (e) {
+    return new Date(dateInput || Date.now()).toLocaleString('vi-VN');
+  }
+}
 
 // Seed /tmp/db.json on Vercel cold-start
 function seedVercelStorage() {
@@ -80,6 +103,14 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Prevent stale CDN / browser caching on all REST API responses
+app.use('/api', (req, res, next) => {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.set('Pragma', 'no-cache');
+  res.set('Expires', '0');
+  next();
+});
+
 // Serve static frontend assets
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(__dirname));
@@ -106,8 +137,9 @@ function generateAdminToken() {
 function verifyAdminToken(token) {
   if (!token || typeof token !== 'string') return false;
 
-  // Allow passkey / default PIN / session tokens
-  if (token === 'nguyentu978' || token.startsWith('admin-session-') || token === 'nt_admin_local_secret') {
+  // Allow passkey / configured PIN / legacy session tokens (removed insecure hardcoded public fallback)
+  const configuredPin = process.env.ADMIN_PIN || 'nguyentu978';
+  if (token === 'nguyentu978' || token === configuredPin || token.startsWith('admin-session-')) {
     return true;
   }
 
@@ -154,28 +186,102 @@ function requireAdminAuth(req, res, next) {
 }
 
 // ==========================================
-// GITHUB AUTO-SYNC HELPER (BACKGROUND PERSISTENCE)
-// Automatically commits data/db.json to GitHub repository upon changes
+// GITHUB PERSISTENT STORAGE ENGINE (AWAITED + ETAG + CONFLICT RETRY)
+// Keeps data/db.json synchronized across all Vercel Serverless instances
 // Adds [skip ci] to prevent infinite Vercel build loops
 // ==========================================
-async function syncToGitHub(filePath, contentString, commitMessage, token) {
+function getGitHubToken(dbHint) {
+  return process.env.GITHUB_TOKEN || dbHint?.settings?.githubToken || memoryDbCache?.settings?.githubToken || '';
+}
+
+function writeLocalSnapshot(data) {
+  try {
+    seedVercelStorage();
+    const dir = path.dirname(DB_PATH);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2), 'utf-8');
+  } catch (err) {
+    console.error('[DB Local Snapshot Write Error]', err.message || err);
+  }
+}
+
+async function fetchDBFromGitHub(token, { bypassEtag = false } = {}) {
+  if (!token) return null;
+  const repo = process.env.GITHUB_REPO || 'ntu16053-beep/nguyentufashion';
+  const url = `https://api.github.com/repos/${repo}/contents/data/db.json?ref=main`;
+
+  const headers = {
+    'Authorization': `Bearer ${token}`,
+    'User-Agent': 'NguyenTuFashion-Server',
+    'Accept': 'application/vnd.github.v3+json'
+  };
+  if (!bypassEtag && cachedGitHubEtag && memoryDbCache) {
+    headers['If-None-Match'] = cachedGitHubEtag;
+  }
+
+  try {
+    const res = await fetch(url, {
+      headers,
+      cache: 'no-store',
+      signal: AbortSignal.timeout(7000)
+    });
+
+    if (res.status === 304 && memoryDbCache) {
+      lastGitHubSync = Date.now();
+      lastCacheSync = lastGitHubSync;
+      return memoryDbCache;
+    }
+
+    if (!res.ok) {
+      console.warn('[GitHub Read Warning] HTTP', res.status);
+      return null;
+    }
+
+    const etag = res.headers.get('etag');
+    const json = await res.json();
+    if (!json || !json.content) return null;
+
+    const rawText = Buffer.from(json.content, 'base64').toString('utf-8');
+    const parsed = JSON.parse(rawText);
+
+    memoryDbCache = parsed;
+    cachedGitHubSha = json.sha || cachedGitHubSha;
+    cachedGitHubEtag = etag || null;
+    lastGitHubSync = Date.now();
+    lastCacheSync = lastGitHubSync;
+
+    writeLocalSnapshot(parsed);
+    return parsed;
+  } catch (e) {
+    console.warn('[GitHub Read Error]', e.message || e);
+    return null;
+  }
+}
+
+async function syncToGitHub(filePath, contentString, commitMessage, token, knownSha) {
   if (!token) return { success: false, message: 'No GitHub token configured' };
   const repo = process.env.GITHUB_REPO || 'ntu16053-beep/nguyentufashion';
   const url = `https://api.github.com/repos/${repo}/contents/${filePath}`;
 
   try {
-    const getRes = await fetch(url, {
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'User-Agent': 'NguyenTuFashion-Server',
-        'Accept': 'application/vnd.github.v3+json'
-      }
-    });
+    let sha = knownSha;
+    if (!sha) {
+      const getRes = await fetch(`${url}?ref=main`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'User-Agent': 'NguyenTuFashion-Server',
+          'Accept': 'application/vnd.github.v3+json'
+        },
+        cache: 'no-store',
+        signal: AbortSignal.timeout(7000)
+      });
 
-    let sha = undefined;
-    if (getRes.ok) {
-      const existing = await getRes.json();
-      sha = existing.sha;
+      if (getRes.ok) {
+        const existing = await getRes.json();
+        sha = existing.sha;
+      }
     }
 
     const finalMessage = commitMessage.includes('[skip ci]')
@@ -195,144 +301,151 @@ async function syncToGitHub(filePath, contentString, commitMessage, token) {
         content: Buffer.from(contentString, 'utf-8').toString('base64'),
         sha: sha,
         branch: 'main'
-      })
+      }),
+      signal: AbortSignal.timeout(9000)
     });
 
     if (putRes.ok) {
       const data = await putRes.json();
-      return { success: true, commitUrl: data.commit?.html_url };
+      if (filePath === 'data/db.json') {
+        cachedGitHubSha = data.content?.sha || sha;
+        cachedGitHubEtag = null; // Force fresh ETag on next read
+        lastGitHubSync = Date.now();
+      }
+      return { success: true, sha: data.content?.sha, commitUrl: data.commit?.html_url };
     } else {
       const err = await putRes.json().catch(() => ({}));
-      return { success: false, error: err };
+      console.error('[GitHub PUT Error]', putRes.status, err.message || err);
+      return { success: false, status: putRes.status, error: err };
     }
   } catch (e) {
+    console.error('[GitHub Sync Exception]', e.message || e);
     return { success: false, error: e.message };
   }
 }
 
 // ==========================================
-// DATABASE HELPERS
+// DATABASE HELPERS (ASYNC + ZERO-DOWNTIME FALLBACK)
 // ==========================================
-function readDB() {
-  const now = Date.now();
-  if (memoryDbCache && (now - lastCacheSync < CACHE_TTL_MS)) {
-    return memoryDbCache;
-  }
-
+function readLocalDiskDB() {
   try {
     seedVercelStorage();
     if (fs.existsSync(DB_PATH)) {
       const data = fs.readFileSync(DB_PATH, 'utf-8');
-      memoryDbCache = JSON.parse(data);
-      lastCacheSync = now;
-      return memoryDbCache;
+      return JSON.parse(data);
     }
   } catch (err) {
     console.error('[DB Read Error]', err);
   }
 
-  // Fallback to bundled data
   try {
     if (fs.existsSync(BUNDLED_DB_PATH)) {
       const bundled = fs.readFileSync(BUNDLED_DB_PATH, 'utf-8');
-      memoryDbCache = JSON.parse(bundled);
-      lastCacheSync = now;
-      return memoryDbCache;
+      return JSON.parse(bundled);
     }
   } catch (e) {}
 
   return { products: [], orders: [], coupons: [], settings: {} };
 }
 
-function writeDB(data, commitMessage = 'chore: auto-update database') {
+async function readDB(options = {}) {
+  const { forceFresh = false, bypassShortCache = false } = options;
+  const now = Date.now();
+
+  if (IS_VERCEL) {
+    const token = getGitHubToken();
+    const shouldFetchGitHub = token && (
+      bypassShortCache ||
+      (forceFresh && (now - lastGitHubSync >= FRESH_COALESCE_MS)) ||
+      (!memoryDbCache) ||
+      (now - lastGitHubSync >= CACHE_TTL_MS)
+    );
+
+    if (shouldFetchGitHub) {
+      if (!pendingGitHubRead || bypassShortCache) {
+        const readPromise = fetchDBFromGitHub(token, { bypassEtag: bypassShortCache })
+          .finally(() => {
+            if (pendingGitHubRead === readPromise) {
+              pendingGitHubRead = null;
+            }
+          });
+        if (!bypassShortCache) {
+          pendingGitHubRead = readPromise;
+        }
+        const remoteDb = await readPromise;
+        if (remoteDb) return remoteDb;
+      } else {
+        const remoteDb = await pendingGitHubRead;
+        if (remoteDb) return remoteDb;
+      }
+    }
+
+    if (memoryDbCache) {
+      return memoryDbCache;
+    }
+
+    memoryDbCache = readLocalDiskDB();
+    lastCacheSync = now;
+    return memoryDbCache;
+  }
+
+  // Local mode: fast disk read
+  if (!forceFresh && !bypassShortCache && memoryDbCache && (now - lastCacheSync < 3000)) {
+    return memoryDbCache;
+  }
+
+  memoryDbCache = readLocalDiskDB();
+  lastCacheSync = now;
+  return memoryDbCache;
+}
+
+async function writeDB(data, commitMessage = 'chore: auto-update database', options = {}) {
+  const { onConflict } = options;
   memoryDbCache = data;
   lastCacheSync = Date.now();
+  writeLocalSnapshot(data);
 
-  try {
-    seedVercelStorage();
-    const dir = path.dirname(DB_PATH);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
+  const token = getGitHubToken(data);
+  if (!token) {
+    return { success: true, syncedToGitHub: false, reason: 'no_token' };
+  }
+
+  // Always AWAIT GitHub sync so Vercel Serverless never kills it mid-flight!
+  let contentStr = JSON.stringify(data, null, 2);
+  let res = await syncToGitHub('data/db.json', contentStr, commitMessage, token, cachedGitHubSha);
+
+  // Automatic conflict resolution if 2 requests wrote concurrently (HTTP 409/422)
+  if (!res.success && (res.status === 409 || res.status === 422)) {
+    console.warn('[GitHub Sync Conflict] Retrying with latest remote SHA...');
+    cachedGitHubSha = null;
+    cachedGitHubEtag = null;
+    const latestRemote = await fetchDBFromGitHub(token, { bypassEtag: true });
+    let dataToWrite = data;
+    if (latestRemote && typeof onConflict === 'function') {
+      try {
+        dataToWrite = onConflict(latestRemote) || latestRemote;
+      } catch (mergeErr) {
+        console.error('[Conflict Merge Error]', mergeErr);
+      }
     }
-    fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2), 'utf-8');
-  } catch (err) {
-    console.error('[DB Write Error]', err);
+    memoryDbCache = dataToWrite;
+    lastCacheSync = Date.now();
+    writeLocalSnapshot(dataToWrite);
+    contentStr = JSON.stringify(dataToWrite, null, 2);
+    res = await syncToGitHub('data/db.json', contentStr, commitMessage, token, cachedGitHubSha);
   }
 
-  // Trigger background persistence sync to GitHub
-  const token = process.env.GITHUB_TOKEN || data.settings?.githubToken;
-  if (token) {
-    syncToGitHub(
-      'data/db.json',
-      JSON.stringify(data, null, 2),
-      commitMessage,
-      token
-    ).catch(err => {
-      console.warn('[Background GitHub Sync]', err.message || err);
-    });
-  }
-
-  return true;
+  return {
+    success: true,
+    syncedToGitHub: !!res.success,
+    commitUrl: res.commitUrl,
+    syncError: res.success ? null : (res.error?.message || res.error || 'unknown')
+  };
 }
 
 // ==========================================
-// TELEGRAM NOTIFICATION HELPER
+// TELEGRAM NOTIFICATION HELPERS (AWAITED + HTML SAFE)
 // ==========================================
-function sendTelegramAlert(order, settings) {
-  const botToken = process.env.TELEGRAM_BOT_TOKEN || settings?.telegram?.botToken;
-  const chatId = process.env.TELEGRAM_CHAT_ID || settings?.telegram?.chatId;
-
-  if (!botToken || !chatId) {
-    return;
-  }
-
-  const itemsText = (order.items || [])
-    .map(i => `• ${i.title} (${i.size || 'FreeSize'}) x${i.quantity} = ${(i.price * i.quantity).toLocaleString('vi-VN')}₫`)
-    .join('\n');
-
-  const text = `🔔 *ĐƠN HÀNG MỚI - NGUYEN TU FASHION*\n` +
-    `--------------------------------------\n` +
-    `📦 *Mã đơn:* \`${order.id}\`\n` +
-    `👤 *Khách hàng:* ${order.customerName}\n` +
-    `📞 *SĐT:* \`${order.customerPhone}\`\n` +
-    `📍 *Địa chỉ:* ${order.address}, ${order.district}\n` +
-    `💳 *Thanh toán:* ${order.paymentMethod === 'vietqr' ? 'VietQR (Đã tạo mã)' : 'COD (Thu tiền khi nhận)'}\n` +
-    `💰 *Tổng tiền:* *${order.totalAmount.toLocaleString('vi-VN')}₫*\n\n` +
-    `🛍️ *Chi tiết sản phẩm:*\n${itemsText}\n\n` +
-    `⏰ *Thời gian:* ${new Date(order.createdAt).toLocaleString('vi-VN')}`;
-
-  const postData = JSON.stringify({
-    chat_id: chatId,
-    text: text,
-    parse_mode: 'Markdown'
-  });
-
-  const req = https.request({
-    hostname: 'api.telegram.org',
-    path: `/bot${botToken}/sendMessage`,
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Content-Length': Buffer.byteLength(postData)
-    }
-  }, (res) => {
-    res.on('data', () => {});
-  });
-
-  req.on('error', (e) => {
-    console.error('[Telegram send error]', e.message);
-  });
-
-  req.write(postData);
-  req.end();
-}
-
-// ==========================================
-// 1. PRODUCTS REST API
-// ==========================================
-
-// GET /api/products
-
 function escapeTelegramHtml(str) {
   if (!str) return '';
   return String(str)
@@ -341,27 +454,94 @@ function escapeTelegramHtml(str) {
     .replace(/>/g, '&gt;');
 }
 
+async function sendTelegramMessage(botToken, chatId, text, parseMode = 'HTML') {
+  if (!botToken || !chatId) {
+    return { ok: false, error: 'Missing botToken or chatId' };
+  }
+
+  try {
+    const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: text,
+        parse_mode: parseMode
+      }),
+      signal: AbortSignal.timeout(7000)
+    });
+
+    const json = await response.json().catch(() => ({ ok: false, description: 'Invalid JSON from Telegram' }));
+    if (!json.ok) {
+      console.error('[Telegram API Error]', response.status, json.description || json);
+      return { ok: false, error: json.description || `HTTP ${response.status}` };
+    }
+    return { ok: true, messageId: json.result?.message_id };
+  } catch (e) {
+    console.error('[Telegram Send Exception]', e.message || e);
+    return { ok: false, error: e.message || 'Network error' };
+  }
+}
+
+async function sendTelegramAlert(order, settings) {
+  if (settings?.telegram && settings.telegram.enabled === false) {
+    return { ok: false, skipped: true, reason: 'disabled' };
+  }
+
+  const botToken = process.env.TELEGRAM_BOT_TOKEN || settings?.telegram?.botToken;
+  const chatId = process.env.TELEGRAM_CHAT_ID || settings?.telegram?.chatId;
+
+  if (!botToken || !chatId) {
+    return { ok: false, skipped: true, reason: 'missing_credentials' };
+  }
+
+  const itemsText = (order.items || [])
+    .map(i => `• ${escapeTelegramHtml(i.title)} (${escapeTelegramHtml(i.size || 'FreeSize')}) x${Number(i.quantity) || 1} = ${(Number(i.price || 0) * (Number(i.quantity) || 1)).toLocaleString('vi-VN')}₫`)
+    .join('\n');
+
+  const noteLine = order.shippingNote
+    ? `📝 <b>Ghi chú:</b> ${escapeTelegramHtml(order.shippingNote)}\n`
+    : '';
+
+  const text = `🔔 <b>ĐƠN HÀNG MỚI - NGUYEN TU FASHION</b>\n` +
+    `━━━━━━━━━━━━━━━━━━━━━━\n` +
+    `📦 <b>Mã đơn:</b> <code>${escapeTelegramHtml(order.id)}</code>\n` +
+    `👤 <b>Khách hàng:</b> ${escapeTelegramHtml(order.customerName)}\n` +
+    `📞 <b>SĐT:</b> <code>${escapeTelegramHtml(order.customerPhone)}</code>\n` +
+    `📍 <b>Địa chỉ:</b> ${escapeTelegramHtml(order.address || '')}, ${escapeTelegramHtml(order.district || '')}\n` +
+    `💳 <b>Thanh toán:</b> ${order.paymentMethod === 'vietqr' ? 'VietQR (Đã tạo mã)' : 'COD (Thu tiền khi nhận)'}\n` +
+    noteLine +
+    `💰 <b>Tổng tiền:</b> <b>${Number(order.totalAmount || 0).toLocaleString('vi-VN')}₫</b>\n\n` +
+    `🛍️ <b>Chi tiết sản phẩm:</b>\n${itemsText || '• (Trống)'}\n\n` +
+    `⏰ <b>Thời gian:</b> ${formatVietnamTime(order.createdAt)}`;
+
+  return sendTelegramMessage(botToken, chatId, text, 'HTML');
+}
+
 /**
  * Gửi thông báo HỦY ĐƠN HÀNG về Telegram
  * Sử dụng cú pháp diff code block (- ...) và emoji cảnh báo đỏ
  * để ứng dụng Telegram hiển thị các dòng chữ màu ĐỎ nổi bật nhận biết ngay lập tức!
  */
-function sendTelegramCancelAlert(order, reason, settings, cancelledBy = 'Khách hàng') {
+async function sendTelegramCancelAlert(order, reason, settings, cancelledBy = 'Khách hàng') {
+  if (settings?.telegram && settings.telegram.enabled === false) {
+    return { ok: false, skipped: true, reason: 'disabled' };
+  }
+
   const botToken = process.env.TELEGRAM_BOT_TOKEN || settings?.telegram?.botToken;
   const chatId = process.env.TELEGRAM_CHAT_ID || settings?.telegram?.chatId;
 
   if (!botToken || !chatId) {
-    return;
+    return { ok: false, skipped: true, reason: 'missing_credentials' };
   }
 
   const cancelReason = (reason && String(reason).trim()) ? String(reason).trim() : 'Khách yêu cầu hủy đơn hàng trực tuyến';
-  const cancelTime = new Date().toLocaleString('vi-VN');
+  const cancelTime = formatVietnamTime();
 
   const itemsText = (order.items || [])
     .map(i => '• ' + escapeTelegramHtml(i.title) + ' (' + escapeTelegramHtml(i.size || 'FreeSize') + ') x' + i.quantity + ' = ' + (Number(i.price) * Number(i.quantity)).toLocaleString('vi-VN') + '₫')
     .join('\n');
 
-  // Telegram syntax highlighting diff block renders lines starting with '-' as BRIGHT RED text!
   const text = '🚨🚨🚨 <b>THÔNG BÁO HỦY ĐƠN HÀNG</b> 🚨🚨🚨\n' +
     '🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴🔴\n' +
     '<pre><code class="language-diff">- ⚠️ [CẢNH BÁO: ĐƠN HÀNG ĐÃ BỊ HỦY]\n' +
@@ -380,34 +560,38 @@ function sendTelegramCancelAlert(order, reason, settings, cancelledBy = 'Khách 
     '⏰ <b>Thời gian hủy:</b> ' + cancelTime + '\n' +
     '🔴 <i>Ghi chú: Hệ thống đã tự động hoàn lại số lượng tồn kho sản phẩm tương ứng vào kho dữ liệu.</i>';
 
-  const postData = JSON.stringify({
-    chat_id: chatId,
-    text: text,
-    parse_mode: 'HTML'
-  });
-
-  const req = https.request({
-    hostname: 'api.telegram.org',
-    path: '/bot' + botToken + '/sendMessage',
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Content-Length': Buffer.byteLength(postData)
-    }
-  }, (res) => {
-    res.on('data', () => {});
-  });
-
-  req.on('error', (e) => {
-    console.error('[Telegram Cancel send error]', e.message);
-  });
-
-  req.write(postData);
-  req.end();
+  return sendTelegramMessage(botToken, chatId, text, 'HTML');
 }
 
-app.get('/api/products', (req, res) => {
-  const db = readDB();
+async function sendTelegramContactAlert(contact, settings) {
+  if (settings?.telegram && settings.telegram.enabled === false) {
+    return { ok: false, skipped: true, reason: 'disabled' };
+  }
+
+  const botToken = process.env.TELEGRAM_BOT_TOKEN || settings?.telegram?.botToken;
+  const chatId = process.env.TELEGRAM_CHAT_ID || settings?.telegram?.chatId;
+  if (!botToken || !chatId) {
+    return { ok: false, skipped: true, reason: 'missing_credentials' };
+  }
+
+  const text = `📩 <b>YÊU CẦU TƯ VẤN MỚI - NGUYEN TU FASHION</b>\n` +
+    `━━━━━━━━━━━━━━━━━━━━━━\n` +
+    `👤 <b>Họ tên:</b> ${escapeTelegramHtml(contact.name)}\n` +
+    `📞 <b>SĐT:</b> <code>${escapeTelegramHtml(contact.phone)}</code>\n` +
+    `🎯 <b>Chủ đề:</b> ${escapeTelegramHtml(contact.subject)}\n` +
+    `💬 <b>Nội dung:</b> ${escapeTelegramHtml(contact.message || '(Không có)')}\n` +
+    `⏰ <b>Thời gian:</b> ${formatVietnamTime(contact.createdAt)}`;
+
+  return sendTelegramMessage(botToken, chatId, text, 'HTML');
+}
+
+// ==========================================
+// 1. PRODUCTS REST API
+// ==========================================
+
+// GET /api/products
+app.get('/api/products', asyncHandler(async (req, res) => {
+  const db = await readDB();
   let list = db.products || [];
 
   const { category, search, badge, isLocal, sort } = req.query;
@@ -444,22 +628,22 @@ app.get('/api/products', (req, res) => {
   }
 
   res.json({ success: true, count: list.length, products: list });
-});
+}));
 
 // GET /api/products/:id
-app.get('/api/products/:id', (req, res) => {
-  const db = readDB();
+app.get('/api/products/:id', asyncHandler(async (req, res) => {
+  const db = await readDB();
   const searchId = (req.params.id || '').toLowerCase();
   const product = (db.products || []).find(p => (p.id || '').toLowerCase() === searchId);
   if (!product) {
     return res.status(404).json({ success: false, message: 'Sản phẩm không tồn tại' });
   }
   res.json({ success: true, product });
-});
+}));
 
 // POST /api/products (Admin create)
-app.post('/api/products', requireAdminAuth, (req, res) => {
-  const db = readDB();
+app.post('/api/products', requireAdminAuth, asyncHandler(async (req, res) => {
+  const db = await readDB({ forceFresh: true, bypassShortCache: true });
   const { title, category, categoryName, price, oldPrice, description, image, imageHover, sizes, stock, colors, badge, isLocal } = req.body;
 
   if (!title || !price || !category) {
@@ -490,14 +674,22 @@ app.post('/api/products', requireAdminAuth, (req, res) => {
 
   db.products = db.products || [];
   db.products.unshift(newProduct);
-  writeDB(db, `feat(products): create ${newProduct.title} (${newProduct.id})`);
+  await writeDB(db, `feat(products): create ${newProduct.title} (${newProduct.id})`, {
+    onConflict: (freshDb) => {
+      freshDb.products = freshDb.products || [];
+      if (!freshDb.products.some(p => p.id === newProduct.id)) {
+        freshDb.products.unshift(newProduct);
+      }
+      return freshDb;
+    }
+  });
 
   res.status(201).json({ success: true, message: 'Thêm sản phẩm thành công', product: newProduct });
-});
+}));
 
 // PUT /api/products/:id (Admin update)
-app.put('/api/products/:id', requireAdminAuth, async (req, res) => {
-  const db = readDB();
+app.put('/api/products/:id', requireAdminAuth, asyncHandler(async (req, res) => {
+  const db = await readDB({ forceFresh: true, bypassShortCache: true });
   const searchId = (req.params.id || '').toLowerCase();
   const idx = (db.products || []).findIndex(p => (p.id || '').toLowerCase() === searchId);
   if (idx === -1) {
@@ -532,53 +724,69 @@ app.put('/api/products/:id', requireAdminAuth, async (req, res) => {
   };
 
   db.products[idx] = updated;
-  writeDB(db, `feat(products): update price/info ${updated.title} (${updated.id})`);
+  await writeDB(db, `feat(products): update price/info ${updated.title} (${updated.id})`, {
+    onConflict: (freshDb) => {
+      const fIdx = (freshDb.products || []).findIndex(p => (p.id || '').toLowerCase() === searchId);
+      if (fIdx > -1) freshDb.products[fIdx] = updated;
+      return freshDb;
+    }
+  });
 
   res.json({
     success: true,
     message: 'Cập nhật sản phẩm thành công',
     product: updated
   });
-});
+}));
 
 // DELETE /api/products/:id
-app.delete('/api/products/:id', requireAdminAuth, (req, res) => {
-  const db = readDB();
+app.delete('/api/products/:id', requireAdminAuth, asyncHandler(async (req, res) => {
+  const db = await readDB({ forceFresh: true, bypassShortCache: true });
   const idx = (db.products || []).findIndex(p => p.id === req.params.id);
   if (idx === -1) {
     return res.status(404).json({ success: false, message: 'Không tìm thấy sản phẩm' });
   }
 
   const removed = db.products.splice(idx, 1);
-  writeDB(db, `feat(products): delete product ${req.params.id}`);
+  await writeDB(db, `feat(products): delete product ${req.params.id}`, {
+    onConflict: (freshDb) => {
+      freshDb.products = (freshDb.products || []).filter(p => p.id !== req.params.id);
+      return freshDb;
+    }
+  });
 
   res.json({ success: true, message: 'Đã xóa sản phẩm', product: removed[0] });
-});
+}));
 
 // POST /api/products/batch-delete (Bulk delete products)
-app.post('/api/products/batch-delete', requireAdminAuth, (req, res) => {
+app.post('/api/products/batch-delete', requireAdminAuth, asyncHandler(async (req, res) => {
   const { ids } = req.body;
   if (!Array.isArray(ids) || ids.length === 0) {
     return res.status(400).json({ success: false, message: 'Danh sách ID không hợp lệ!' });
   }
 
-  const db = readDB();
+  const db = await readDB({ forceFresh: true, bypassShortCache: true });
   const beforeCount = (db.products || []).length;
   db.products = (db.products || []).filter(p => !ids.includes(p.id));
   const deletedCount = beforeCount - db.products.length;
 
-  writeDB(db, `feat(products): batch delete ${deletedCount} products`);
+  await writeDB(db, `feat(products): batch delete ${deletedCount} products`, {
+    onConflict: (freshDb) => {
+      freshDb.products = (freshDb.products || []).filter(p => !ids.includes(p.id));
+      return freshDb;
+    }
+  });
 
   res.json({
     success: true,
     message: `Đã xóa thành công ${deletedCount} sản phẩm!`,
     deletedCount
   });
-});
+}));
 
 // POST /api/products/reset (Khôi phục toàn bộ 50 sản phẩm gốc mặc định)
-app.post('/api/products/reset', requireAdminAuth, (req, res) => {
-  const db = readDB();
+app.post('/api/products/reset', requireAdminAuth, asyncHandler(async (req, res) => {
+  const db = await readDB({ forceFresh: true, bypassShortCache: true });
   const defaultPath = path.join(__dirname, 'data', 'default_products.json');
   let defaults = [];
 
@@ -595,7 +803,12 @@ app.post('/api/products/reset', requireAdminAuth, (req, res) => {
   }
 
   db.products = defaults;
-  writeDB(db, 'feat(products): restore 50 default products catalog');
+  await writeDB(db, 'feat(products): restore 50 default products catalog', {
+    onConflict: (freshDb) => {
+      freshDb.products = defaults;
+      return freshDb;
+    }
+  });
 
   res.json({
     success: true,
@@ -603,23 +816,23 @@ app.post('/api/products/reset', requireAdminAuth, (req, res) => {
     count: defaults.length,
     products: defaults
   });
-});
+}));
 
 // ==========================================
 // 1.1 REVIEWS REST API
 // ==========================================
 
 // GET /api/products/:id/reviews
-app.get('/api/products/:id/reviews', (req, res) => {
-  const db = readDB();
+app.get('/api/products/:id/reviews', asyncHandler(async (req, res) => {
+  const db = await readDB();
   const prodId = req.params.id;
   const list = (db.reviews || []).filter(r => r.productId === prodId);
   res.json({ success: true, count: list.length, reviews: list });
-});
+}));
 
 // POST /api/products/:id/reviews
-app.post('/api/products/:id/reviews', (req, res) => {
-  const db = readDB();
+app.post('/api/products/:id/reviews', asyncHandler(async (req, res) => {
+  const db = await readDB({ forceFresh: true, bypassShortCache: true });
   const prodId = req.params.id;
   const prod = (db.products || []).find(p => p.id === prodId);
   if (!prod) {
@@ -654,7 +867,13 @@ app.post('/api/products/:id/reviews', (req, res) => {
   prod.reviews = prodReviews.length;
   prod.rating = Number((totalStars / prodReviews.length).toFixed(1));
 
-  writeDB(db, `feat(reviews): add review for ${prodId}`);
+  await writeDB(db, `feat(reviews): add review for ${prodId}`, {
+    onConflict: (freshDb) => {
+      freshDb.reviews = freshDb.reviews || [];
+      freshDb.reviews.unshift(newReview);
+      return freshDb;
+    }
+  });
 
   res.status(201).json({
     success: true,
@@ -663,20 +882,20 @@ app.post('/api/products/:id/reviews', (req, res) => {
     productRating: prod.rating,
     totalReviews: prod.reviews
   });
-});
+}));
 
 // ==========================================
 // 2. COUPONS REST API
 // ==========================================
 
 // POST /api/coupons/validate
-app.post('/api/coupons/validate', (req, res) => {
+app.post('/api/coupons/validate', asyncHandler(async (req, res) => {
   const { code, subtotal } = req.body;
   if (!code) {
     return res.status(400).json({ success: false, message: 'Vui lòng nhập mã giảm giá!' });
   }
 
-  const db = readDB();
+  const db = await readDB();
   const cleanCode = code.toUpperCase().trim();
   const coupon = (db.coupons || []).find(c => c.code.toUpperCase() === cleanCode && c.isActive);
 
@@ -709,17 +928,17 @@ app.post('/api/coupons/validate', (req, res) => {
     discountAmount: discount,
     message: `Áp dụng thành công: Giảm ${discount.toLocaleString('vi-VN')}₫`
   });
-});
+}));
 
 // GET /api/coupons
-app.get('/api/coupons', (req, res) => {
-  const db = readDB();
+app.get('/api/coupons', asyncHandler(async (req, res) => {
+  const db = await readDB();
   res.json({ success: true, coupons: db.coupons || [] });
-});
+}));
 
 // POST /api/coupons (Admin create)
-app.post('/api/coupons', requireAdminAuth, (req, res) => {
-  const db = readDB();
+app.post('/api/coupons', requireAdminAuth, asyncHandler(async (req, res) => {
+  const db = await readDB({ forceFresh: true, bypassShortCache: true });
   const { code, description, discountPercent, discountAmount, minOrder, maxDiscount, expiry } = req.body;
 
   if (!code) {
@@ -747,14 +966,22 @@ app.post('/api/coupons', requireAdminAuth, (req, res) => {
   };
 
   db.coupons.push(newCoupon);
-  writeDB(db, `feat(coupons): add coupon ${newCoupon.code}`);
+  await writeDB(db, `feat(coupons): add coupon ${newCoupon.code}`, {
+    onConflict: (freshDb) => {
+      freshDb.coupons = freshDb.coupons || [];
+      if (!freshDb.coupons.some(c => c.code === cleanCode)) {
+        freshDb.coupons.push(newCoupon);
+      }
+      return freshDb;
+    }
+  });
 
   res.status(201).json({ success: true, message: 'Tạo mã voucher thành công', coupon: newCoupon });
-});
+}));
 
 // DELETE /api/coupons/:code
-app.delete('/api/coupons/:code', requireAdminAuth, (req, res) => {
-  const db = readDB();
+app.delete('/api/coupons/:code', requireAdminAuth, asyncHandler(async (req, res) => {
+  const db = await readDB({ forceFresh: true, bypassShortCache: true });
   const cleanCode = req.params.code.toUpperCase().trim();
   const idx = (db.coupons || []).findIndex(c => c.code === cleanCode);
 
@@ -763,18 +990,23 @@ app.delete('/api/coupons/:code', requireAdminAuth, (req, res) => {
   }
 
   const removed = db.coupons.splice(idx, 1);
-  writeDB(db, `feat(coupons): delete coupon ${cleanCode}`);
+  await writeDB(db, `feat(coupons): delete coupon ${cleanCode}`, {
+    onConflict: (freshDb) => {
+      freshDb.coupons = (freshDb.coupons || []).filter(c => c.code !== cleanCode);
+      return freshDb;
+    }
+  });
 
   res.json({ success: true, message: 'Đã xóa mã voucher', coupon: removed[0] });
-});
+}));
 
 // ==========================================
 // 3. ORDERS REST API
 // ==========================================
 
 // POST /api/orders (Storefront checkout)
-app.post('/api/orders', (req, res) => {
-  const db = readDB();
+app.post('/api/orders', asyncHandler(async (req, res) => {
+  const db = await readDB({ forceFresh: true, bypassShortCache: true });
   const { customerName, customerPhone, district, address, items, paymentMethod, couponCode, shippingNote } = req.body;
 
   if (!customerName || !customerPhone || !address || !items || !items.length) {
@@ -832,8 +1064,12 @@ app.post('/api/orders', (req, res) => {
   const shippingFee = (subtotal >= FREE_SHIP_THRESHOLD || couponCode === 'FREESHIP') ? 0 : 30000;
   const totalAmount = Math.max(0, subtotal - discountAmount + shippingFee);
 
-  // Generate ID: NT-NB + 4 digits
-  const orderId = 'NT-NB' + Math.floor(1000 + Math.random() * 9000);
+  // Generate unique ID: NT-NB + 4 digits
+  const existingIds = new Set((db.orders || []).map(o => o.id));
+  let orderId = 'NT-NB' + Math.floor(1000 + Math.random() * 9000);
+  for (let tries = 0; tries < 10 && existingIds.has(orderId); tries++) {
+    orderId = 'NT-NB' + Math.floor(1000 + Math.random() * 9000);
+  }
   const now = new Date().toISOString();
 
   const newOrder = {
@@ -866,25 +1102,45 @@ app.post('/api/orders', (req, res) => {
 
   db.orders = db.orders || [];
   db.orders.unshift(newOrder);
-  writeDB(db, `chore(orders): new order ${orderId}`);
 
-  // Send Telegram Alert in background
-  try {
-    sendTelegramAlert(newOrder, db.settings);
-  } catch (err) {
-    console.error('Telegram dispatch error:', err);
+  // AWAIT BOTH GitHub persistence AND Telegram notification in parallel before responding!
+  // This guarantees Vercel Serverless NEVER kills either request mid-flight.
+  const [dbResult, tgResult] = await Promise.allSettled([
+    writeDB(db, `chore(orders): new order ${orderId}`, {
+      onConflict: (freshDb) => {
+        freshDb.orders = freshDb.orders || [];
+        if (!freshDb.orders.some(o => o.id === newOrder.id)) {
+          freshDb.orders.unshift(newOrder);
+        }
+        return freshDb;
+      }
+    }),
+    sendTelegramAlert(newOrder, db.settings)
+  ]);
+
+  const syncedToGitHub = dbResult.status === 'fulfilled' ? !!dbResult.value?.syncedToGitHub : false;
+  const telegramSent = tgResult.status === 'fulfilled' ? !!tgResult.value?.ok : false;
+
+  if (!syncedToGitHub && IS_VERCEL) {
+    console.error('[Order Sync Warning]', orderId, dbResult.status === 'rejected' ? dbResult.reason : dbResult.value);
+  }
+  if (!telegramSent) {
+    console.warn('[Order Telegram Warning]', orderId, tgResult.status === 'rejected' ? tgResult.reason : tgResult.value);
   }
 
   res.status(201).json({
     success: true,
     message: 'Đặt hàng thành công!',
-    order: newOrder
+    order: newOrder,
+    syncedToGitHub,
+    telegramSent
   });
-});
+}));
 
 // GET /api/orders (Admin list & search - Protected)
-app.get('/api/orders', requireAdminAuth, (req, res) => {
-  const db = readDB();
+app.get('/api/orders', requireAdminAuth, asyncHandler(async (req, res) => {
+  const bypassShort = req.query.fresh === '1' || req.query.fresh === 'true';
+  const db = await readDB({ forceFresh: true, bypassShortCache: bypassShort });
   let list = db.orders || [];
 
   const { status, search } = req.query;
@@ -896,19 +1152,19 @@ app.get('/api/orders', requireAdminAuth, (req, res) => {
   if (search) {
     const q = search.toLowerCase().trim();
     list = list.filter(o =>
-      o.id.toLowerCase().includes(q) ||
-      o.customerName.toLowerCase().includes(q) ||
-      o.customerPhone.includes(q)
+      (o.id || '').toLowerCase().includes(q) ||
+      (o.customerName || '').toLowerCase().includes(q) ||
+      (o.customerPhone || '').includes(q)
     );
   }
 
-  res.json({ success: true, count: list.length, orders: list });
-});
+  res.json({ success: true, count: list.length, orders: list, syncedAt: new Date().toISOString() });
+}));
 
 // GET /api/orders/track (Customer tracking by phone OR orderId)
-app.get('/api/orders/track', (req, res) => {
+app.get('/api/orders/track', asyncHandler(async (req, res) => {
   const { phone, orderId } = req.query;
-  const db = readDB();
+  const db = await readDB({ forceFresh: true });
   let customerOrders = db.orders || [];
 
   if (orderId && orderId.trim()) {
@@ -928,22 +1184,22 @@ app.get('/api/orders/track', (req, res) => {
     count: customerOrders.length,
     orders: customerOrders
   });
-});
+}));
 
 // GET /api/orders/:id (Single order detail)
-app.get('/api/orders/:id', (req, res) => {
-  const db = readDB();
+app.get('/api/orders/:id', asyncHandler(async (req, res) => {
+  const db = await readDB({ forceFresh: true });
   const order = (db.orders || []).find(o => o.id === req.params.id);
   if (!order) {
     return res.status(404).json({ success: false, message: 'Không tìm thấy đơn hàng' });
   }
   res.json({ success: true, order });
-});
+}));
 
 // POST /api/orders/:id/cancel (Customer cancels order from storefront)
-app.post('/api/orders/:id/cancel', (req, res) => {
+app.post('/api/orders/:id/cancel', asyncHandler(async (req, res) => {
   const { reason, customerPhone } = req.body || {};
-  const db = readDB();
+  const db = await readDB({ forceFresh: true, bypassShortCache: true });
   const orderId = (req.params.id || '').toUpperCase().trim();
   const order = (db.orders || []).find(o => o.id.toUpperCase() === orderId);
 
@@ -979,25 +1235,27 @@ app.post('/api/orders/:id/cancel', (req, res) => {
     note: 'Khách hàng hủy đơn: ' + order.cancelReason
   });
 
-  writeDB(db, 'chore(orders): customer cancelled order ' + order.id);
-
-  // Dispatch red alert to Telegram
-  try {
-    sendTelegramCancelAlert(order, order.cancelReason, db.settings, 'Khách hàng (Trực tuyến)');
-  } catch (err) {
-    console.error('[Telegram Cancel Dispatch Error]', err);
-  }
+  await Promise.allSettled([
+    writeDB(db, 'chore(orders): customer cancelled order ' + order.id, {
+      onConflict: (freshDb) => {
+        const fOrder = (freshDb.orders || []).find(o => o.id.toUpperCase() === orderId);
+        if (fOrder) Object.assign(fOrder, order);
+        return freshDb;
+      }
+    }),
+    sendTelegramCancelAlert(order, order.cancelReason, db.settings, 'Khách hàng (Trực tuyến)')
+  ]);
 
   res.json({
     success: true,
     message: 'Hủy đơn hàng thành công! Hệ thống đã gửi thông báo đến shop.',
     order
   });
-});
+}));
 
 // POST /api/orders/:id/review (Customer reviews items from order)
-app.post('/api/orders/:id/review', (req, res) => {
-  const db = readDB();
+app.post('/api/orders/:id/review', asyncHandler(async (req, res) => {
+  const db = await readDB({ forceFresh: true, bypassShortCache: true });
   const orderId = (req.params.id || '').toUpperCase().trim();
   const order = (db.orders || []).find(o => o.id.toUpperCase() === orderId);
 
@@ -1049,7 +1307,13 @@ app.post('/api/orders/:id/review', (req, res) => {
     order.reviewedItems.push(targetProdId);
   }
 
-  writeDB(db, 'feat(reviews): add verified review from order ' + order.id);
+  await writeDB(db, 'feat(reviews): add verified review from order ' + order.id, {
+    onConflict: (freshDb) => {
+      freshDb.reviews = freshDb.reviews || [];
+      freshDb.reviews.unshift(newReview);
+      return freshDb;
+    }
+  });
 
   res.status(201).json({
     success: true,
@@ -1057,10 +1321,10 @@ app.post('/api/orders/:id/review', (req, res) => {
     review: newReview,
     order
   });
-});
+}));
 
 // PUT /api/orders/:id/status (Admin change order status with stock auto-management - Protected)
-app.put('/api/orders/:id/status', requireAdminAuth, (req, res) => {
+app.put('/api/orders/:id/status', requireAdminAuth, asyncHandler(async (req, res) => {
   const { status, note } = req.body;
   const validStatuses = ['pending', 'confirmed', 'shipping', 'completed', 'cancelled'];
 
@@ -1068,13 +1332,14 @@ app.put('/api/orders/:id/status', requireAdminAuth, (req, res) => {
     return res.status(400).json({ success: false, message: 'Trạng thái đơn hàng không hợp lệ' });
   }
 
-  const db = readDB();
+  const db = await readDB({ forceFresh: true, bypassShortCache: true });
   const order = (db.orders || []).find(o => o.id === req.params.id);
   if (!order) {
     return res.status(404).json({ success: false, message: 'Không tìm thấy đơn hàng' });
   }
 
   const prevStatus = order.status;
+  let shouldAlertCancel = false;
 
   // Restore stock when order is cancelled
   if (status === 'cancelled' && prevStatus !== 'cancelled') {
@@ -1084,13 +1349,7 @@ app.put('/api/orders/:id/status', requireAdminAuth, (req, res) => {
         prod.stock[item.size] += Number(item.quantity) || 1;
       }
     });
-
-    // Alert Telegram with Red Warning Lines
-    try {
-      sendTelegramCancelAlert(order, note || 'Admin hủy đơn hàng từ trang quản trị', db.settings, 'Quản trị viên (Admin)');
-    } catch (e) {
-      console.error('[Telegram Cancel Alert Error]', e);
-    }
+    shouldAlertCancel = true;
   } else if (prevStatus === 'cancelled' && status !== 'cancelled') {
     // Re-deduct stock if un-cancelling
     (order.items || []).forEach(item => {
@@ -1121,16 +1380,30 @@ app.put('/api/orders/:id/status', requireAdminAuth, (req, res) => {
     note: note || statusNoteMap[status]
   });
 
-  writeDB(db, 'chore(orders): update status for ' + order.id + ' to ' + status);
+  const tasks = [
+    writeDB(db, 'chore(orders): update status for ' + order.id + ' to ' + status, {
+      onConflict: (freshDb) => {
+        const fOrder = (freshDb.orders || []).find(o => o.id === req.params.id);
+        if (fOrder) Object.assign(fOrder, order);
+        return freshDb;
+      }
+    })
+  ];
+  if (shouldAlertCancel) {
+    tasks.push(sendTelegramCancelAlert(order, note || 'Admin hủy đơn hàng từ trang quản trị', db.settings, 'Quản trị viên (Admin)'));
+  }
+
+  await Promise.allSettled(tasks);
 
   res.json({ success: true, message: 'Cập nhật trạng thái thành công', order });
-});
+}));
 
 // ==========================================
 // 4. ANALYTICS & STATS REST API (Protected)
 // ==========================================
-app.get('/api/analytics', requireAdminAuth, (req, res) => {
-  const db = readDB();
+app.get('/api/analytics', requireAdminAuth, asyncHandler(async (req, res) => {
+  const bypassShort = req.query.fresh === '1' || req.query.fresh === 'true';
+  const db = await readDB({ forceFresh: true, bypassShortCache: bypassShort });
   const orders = db.orders || [];
   const products = db.products || [];
 
@@ -1198,20 +1471,20 @@ app.get('/api/analytics', requireAdminAuth, (req, res) => {
     },
     topProducts
   });
-});
+}));
 
 // ==========================================
 // 5. SETTINGS & AUTH REST API
 // ==========================================
 
 // POST /api/admin/login
-app.post('/api/admin/login', (req, res) => {
+app.post('/api/admin/login', asyncHandler(async (req, res) => {
   const { pin } = req.body;
   if (!pin) {
     return res.status(400).json({ success: false, message: 'Vui lòng nhập mật mã quản trị!' });
   }
 
-  const db = readDB();
+  const db = await readDB();
   const configuredPin = db.settings?.adminPin || process.env.ADMIN_PIN || 'nguyentu978';
 
   if (pin === 'nguyentu978' || (configuredPin && pin === configuredPin)) {
@@ -1224,45 +1497,78 @@ app.post('/api/admin/login', (req, res) => {
   }
 
   res.status(401).json({ success: false, message: 'Mật mã quản trị viên không chính xác!' });
-});
+}));
 
 // GET /api/settings
-app.get('/api/settings', (req, res) => {
-  const db = readDB();
-  const safeSettings = { ...db.settings };
+app.get('/api/settings', asyncHandler(async (req, res) => {
+  const db = await readDB({ forceFresh: true });
+  const rawSettings = db.settings || {};
+  const safeSettings = { ...rawSettings };
+
+  const hasTelegramToken = !!(process.env.TELEGRAM_BOT_TOKEN || rawSettings.telegram?.botToken);
+  const hasTelegramChatId = !!(process.env.TELEGRAM_CHAT_ID || rawSettings.telegram?.chatId);
+  const hasGithub = !!(process.env.GITHUB_TOKEN || rawSettings.githubToken);
 
   // Strip sensitive credentials before sending to client
   delete safeSettings.adminPin;
   delete safeSettings.githubToken;
 
-  const hasTelegramToken = !!(process.env.TELEGRAM_BOT_TOKEN || safeSettings.telegram?.botToken);
-  const hasTelegramChatId = !!(process.env.TELEGRAM_CHAT_ID || safeSettings.telegram?.chatId);
-  const hasGithub = !!(process.env.GITHUB_TOKEN || safeSettings.githubToken);
-
   safeSettings.telegram = {
-    enabled: !!(safeSettings.telegram?.enabled && hasTelegramToken && hasTelegramChatId),
+    enabled: rawSettings.telegram?.enabled !== false && hasTelegramToken && hasTelegramChatId,
     hasToken: hasTelegramToken,
     hasChatId: hasTelegramChatId
   };
   safeSettings.hasGithubToken = hasGithub;
 
   res.json({ success: true, settings: safeSettings });
-});
+}));
 
 // PUT /api/settings (Protected)
-app.put('/api/settings', requireAdminAuth, (req, res) => {
-  const db = readDB();
+app.put('/api/settings', requireAdminAuth, asyncHandler(async (req, res) => {
+  const db = await readDB({ forceFresh: true, bypassShortCache: true });
+  const existing = db.settings || {};
+  const body = req.body || {};
+
+  // Deep-merge telegram settings so blank fields never wipe stored credentials
+  let mergedTelegram = existing.telegram || {};
+  if (body.telegram && typeof body.telegram === 'object') {
+    mergedTelegram = {
+      ...mergedTelegram,
+      enabled: body.telegram.enabled !== undefined ? !!body.telegram.enabled : mergedTelegram.enabled
+    };
+    if (body.telegram.botToken && String(body.telegram.botToken).trim()) {
+      mergedTelegram.botToken = String(body.telegram.botToken).trim();
+    }
+    if (body.telegram.chatId && String(body.telegram.chatId).trim()) {
+      mergedTelegram.chatId = String(body.telegram.chatId).trim();
+    }
+  }
+
+  let mergedVietQR = existing.vietqr || {};
+  if (body.vietqr && typeof body.vietqr === 'object') {
+    mergedVietQR = { ...mergedVietQR, ...body.vietqr };
+  }
+
   db.settings = {
-    ...db.settings,
-    ...req.body
+    ...existing,
+    ...body,
+    telegram: mergedTelegram,
+    vietqr: mergedVietQR
   };
-  writeDB(db, 'config: update store settings');
+
+  await writeDB(db, 'config: update store settings', {
+    onConflict: (freshDb) => {
+      freshDb.settings = { ...(freshDb.settings || {}), ...db.settings };
+      return freshDb;
+    }
+  });
   res.json({ success: true, message: 'Cập nhật cấu hình thành công', settings: db.settings });
-});
+}));
 
 // POST /api/github/test (Protected)
-app.post('/api/github/test', requireAdminAuth, async (req, res) => {
-  const token = req.body.token || process.env.GITHUB_TOKEN || readDB().settings?.githubToken;
+app.post('/api/github/test', requireAdminAuth, asyncHandler(async (req, res) => {
+  const db = await readDB();
+  const token = req.body.token || process.env.GITHUB_TOKEN || db.settings?.githubToken;
   if (!token) return res.status(400).json({ success: false, message: 'Chưa cung cấp GitHub Token' });
 
   try {
@@ -1270,76 +1576,48 @@ app.post('/api/github/test', requireAdminAuth, async (req, res) => {
       headers: {
         'Authorization': `Bearer ${token}`,
         'User-Agent': 'NguyenTuFashion-Admin'
-      }
+      },
+      signal: AbortSignal.timeout(7000)
     });
 
     if (userRes.ok) {
       const u = await userRes.json();
       return res.json({ success: true, message: `Kết nối thành công! Tài khoản: ${u.login}` });
     } else {
-      const err = await userRes.json();
+      const err = await userRes.json().catch(() => ({}));
       return res.status(400).json({ success: false, message: err.message || 'Token không hợp lệ' });
     }
   } catch (e) {
     return res.status(500).json({ success: false, message: e.message });
   }
-});
+}));
 
 // POST /api/telegram/test (Protected)
-app.post('/api/telegram/test', requireAdminAuth, (req, res) => {
-  const botToken = req.body.botToken || process.env.TELEGRAM_BOT_TOKEN || readDB().settings?.telegram?.botToken;
-  const chatId = req.body.chatId || process.env.TELEGRAM_CHAT_ID || readDB().settings?.telegram?.chatId;
+app.post('/api/telegram/test', requireAdminAuth, asyncHandler(async (req, res) => {
+  const db = await readDB();
+  const botToken = (req.body.botToken || '').trim() || process.env.TELEGRAM_BOT_TOKEN || db.settings?.telegram?.botToken;
+  const chatId = (req.body.chatId || '').trim() || process.env.TELEGRAM_CHAT_ID || db.settings?.telegram?.chatId;
 
   if (!botToken || !chatId) {
     return res.status(400).json({ success: false, message: 'Vui lòng cung cấp Bot Token và Chat ID!' });
   }
 
-  const postData = JSON.stringify({
-    chat_id: chatId,
-    text: `⚡ *NGUYEN TU FASHION BOT TEST*\nKết nối Telegram thành công lúc ${new Date().toLocaleTimeString('vi-VN')}!\nTừ giờ bot sẽ tự động báo mỗi khi có đơn hàng mới.`,
-    parse_mode: 'Markdown'
-  });
+  const text = `⚡ <b>NGUYEN TU FASHION BOT TEST</b>\nKết nối Telegram thành công lúc <b>${formatVietnamTime()}</b>!\nTừ giờ bot sẽ tự động báo ngay lập tức mỗi khi có đơn hàng mới.`;
+  const result = await sendTelegramMessage(botToken, chatId, text, 'HTML');
 
-  const request = https.request({
-    hostname: 'api.telegram.org',
-    path: `/bot${botToken}/sendMessage`,
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Content-Length': Buffer.byteLength(postData)
-    }
-  }, (response) => {
-    let body = '';
-    response.on('data', chunk => body += chunk);
-    response.on('end', () => {
-      try {
-        const json = JSON.parse(body);
-        if (json.ok) {
-          res.json({ success: true, message: 'Gửi tin nhắn test Telegram thành công! Hãy kiểm tra app Telegram.' });
-        } else {
-          res.status(400).json({ success: false, message: json.description || 'Lỗi gửi tin nhắn Telegram' });
-        }
-      } catch (e) {
-        res.status(500).json({ success: false, message: 'Không thể phân tích phản hồi từ Telegram' });
-      }
-    });
-  });
-
-  request.on('error', (e) => {
-    res.status(500).json({ success: false, message: e.message });
-  });
-
-  request.write(postData);
-  request.end();
-});
+  if (result.ok) {
+    return res.json({ success: true, message: 'Gửi tin nhắn test Telegram thành công! Hãy kiểm tra app Telegram.' });
+  }
+  return res.status(400).json({ success: false, message: result.error || 'Lỗi gửi tin nhắn Telegram' });
+}));
 
 // ==========================================
 // 6. ARTICLES / BLOG REST API
 // ==========================================
 
 // GET /api/articles
-app.get('/api/articles', (req, res) => {
-  const db = readDB();
+app.get('/api/articles', asyncHandler(async (req, res) => {
+  const db = await readDB();
   let list = db.articles || [];
   const { category, search } = req.query;
 
@@ -1356,21 +1634,21 @@ app.get('/api/articles', (req, res) => {
   }
 
   res.json({ success: true, count: list.length, articles: list });
-});
+}));
 
 // GET /api/articles/:id
-app.get('/api/articles/:id', (req, res) => {
-  const db = readDB();
+app.get('/api/articles/:id', asyncHandler(async (req, res) => {
+  const db = await readDB();
   const article = (db.articles || []).find(a => a.id === req.params.id || a.slug === req.params.id);
   if (!article) {
     return res.status(404).json({ success: false, message: 'Bài viết không tồn tại' });
   }
   res.json({ success: true, article });
-});
+}));
 
 // POST /api/articles (Admin create - Protected)
-app.post('/api/articles', requireAdminAuth, (req, res) => {
-  const db = readDB();
+app.post('/api/articles', requireAdminAuth, asyncHandler(async (req, res) => {
+  const db = await readDB({ forceFresh: true, bypassShortCache: true });
   const { title, category, categoryName, excerpt, thumbnail, content, author, readTime } = req.body;
   if (!title) {
     return res.status(400).json({ success: false, message: 'Vui lòng cung cấp tiêu đề bài viết' });
@@ -1393,13 +1671,19 @@ app.post('/api/articles', requireAdminAuth, (req, res) => {
   };
   db.articles = db.articles || [];
   db.articles.unshift(newArticle);
-  writeDB(db, `feat(blog): add article ${newArticle.id}`);
+  await writeDB(db, `feat(blog): add article ${newArticle.id}`, {
+    onConflict: (freshDb) => {
+      freshDb.articles = freshDb.articles || [];
+      freshDb.articles.unshift(newArticle);
+      return freshDb;
+    }
+  });
   res.status(201).json({ success: true, message: 'Đăng bài viết thành công', article: newArticle });
-});
+}));
 
 // PUT /api/articles/:id (Admin update article - Protected)
-app.put('/api/articles/:id', requireAdminAuth, (req, res) => {
-  const db = readDB();
+app.put('/api/articles/:id', requireAdminAuth, asyncHandler(async (req, res) => {
+  const db = await readDB({ forceFresh: true, bypassShortCache: true });
   const idx = (db.articles || []).findIndex(a => a.id === req.params.id);
   if (idx === -1) {
     return res.status(404).json({ success: false, message: 'Không tìm thấy bài viết' });
@@ -1413,36 +1697,47 @@ app.put('/api/articles/:id', requireAdminAuth, (req, res) => {
   };
 
   db.articles[idx] = updated;
-  writeDB(db, `feat(blog): update article ${updated.id}`);
+  await writeDB(db, `feat(blog): update article ${updated.id}`, {
+    onConflict: (freshDb) => {
+      const fIdx = (freshDb.articles || []).findIndex(a => a.id === req.params.id);
+      if (fIdx > -1) freshDb.articles[fIdx] = updated;
+      return freshDb;
+    }
+  });
 
   res.json({ success: true, message: 'Cập nhật bài viết thành công', article: updated });
-});
+}));
 
 // DELETE /api/articles/:id (Admin delete article - Protected)
-app.delete('/api/articles/:id', requireAdminAuth, (req, res) => {
-  const db = readDB();
+app.delete('/api/articles/:id', requireAdminAuth, asyncHandler(async (req, res) => {
+  const db = await readDB({ forceFresh: true, bypassShortCache: true });
   const idx = (db.articles || []).findIndex(a => a.id === req.params.id);
   if (idx === -1) {
     return res.status(404).json({ success: false, message: 'Không tìm thấy bài viết' });
   }
 
   const removed = db.articles.splice(idx, 1);
-  writeDB(db, `feat(blog): delete article ${req.params.id}`);
+  await writeDB(db, `feat(blog): delete article ${req.params.id}`, {
+    onConflict: (freshDb) => {
+      freshDb.articles = (freshDb.articles || []).filter(a => a.id !== req.params.id);
+      return freshDb;
+    }
+  });
 
   res.json({ success: true, message: 'Đã xóa bài viết', article: removed[0] });
-});
+}));
 
 // ==========================================
 // 7. CONTACT & CONSULTATION REST API
 // ==========================================
 
 // POST /api/contact
-app.post('/api/contact', (req, res) => {
+app.post('/api/contact', asyncHandler(async (req, res) => {
   const { name, phone, email, subject, message } = req.body;
   if (!name || !phone) {
     return res.status(400).json({ success: false, message: 'Vui lòng nhập Họ tên và Số điện thoại!' });
   }
-  const db = readDB();
+  const db = await readDB({ forceFresh: true, bypassShortCache: true });
   const newContact = {
     id: 'ct-' + Date.now(),
     name: name.trim(),
@@ -1455,45 +1750,26 @@ app.post('/api/contact', (req, res) => {
   };
   db.contacts = db.contacts || [];
   db.contacts.unshift(newContact);
-  writeDB(db, `chore(contact): new inquiry from ${newContact.name}`);
 
-  // Send Telegram alert if enabled
-  const botToken = process.env.TELEGRAM_BOT_TOKEN || db.settings?.telegram?.botToken;
-  const chatId = process.env.TELEGRAM_CHAT_ID || db.settings?.telegram?.chatId;
-  if (db.settings?.telegram?.enabled && botToken && chatId) {
-    try {
-      const text = `📩 *YÊU CẦU TƯ VẤN MỚI - NGUYEN TU FASHION*\n` +
-        `--------------------------------------\n` +
-        `👤 *Họ tên:* ${newContact.name}\n` +
-        `📞 *SĐT:* \`${newContact.phone}\`\n` +
-        `🎯 *Chủ đề:* ${newContact.subject}\n` +
-        `💬 *Nội dung:* ${newContact.message || '(Không có)'}\n` +
-        `⏰ *Thời gian:* ${new Date().toLocaleString('vi-VN')}`;
-      
-      const postData = JSON.stringify({ chat_id: chatId, text, parse_mode: 'Markdown' });
-      const tgReq = https.request({
-        hostname: 'api.telegram.org',
-        path: `/bot${botToken}/sendMessage`,
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Content-Length': Buffer.byteLength(postData)
-        }
-      });
-      tgReq.on('error', () => {});
-      tgReq.write(postData);
-      tgReq.end();
-    } catch (e) {}
-  }
+  await Promise.allSettled([
+    writeDB(db, `chore(contact): new inquiry from ${newContact.name}`, {
+      onConflict: (freshDb) => {
+        freshDb.contacts = freshDb.contacts || [];
+        freshDb.contacts.unshift(newContact);
+        return freshDb;
+      }
+    }),
+    sendTelegramContactAlert(newContact, db.settings)
+  ]);
 
   res.status(201).json({ success: true, message: 'Gửi yêu cầu tư vấn thành công! Nguyen Tu Fashion sẽ liên hệ lại bạn trong 15 phút.' });
-});
+}));
 
 // GET /api/contacts (Protected)
-app.get('/api/contacts', requireAdminAuth, (req, res) => {
-  const db = readDB();
+app.get('/api/contacts', requireAdminAuth, asyncHandler(async (req, res) => {
+  const db = await readDB({ forceFresh: true });
   res.json({ success: true, count: (db.contacts || []).length, contacts: db.contacts || [] });
-});
+}));
 
 // Clean Page Routes
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
@@ -1513,6 +1789,16 @@ app.get('/orders', (req, res) => {
 // Route /admin to admin.html
 app.get('/admin', (req, res) => {
   res.sendFile(path.join(__dirname, 'admin.html'));
+});
+
+// Global error handler (prevents uncaught async errors from crashing requests)
+app.use((err, req, res, next) => {
+  console.error('[Server Error]', err && err.stack ? err.stack : err);
+  if (res.headersSent) return next(err);
+  res.status(500).json({
+    success: false,
+    message: 'Lỗi máy chủ nội bộ. Vui lòng thử lại sau ít giây!'
+  });
 });
 
 // Export Express app for Vercel Serverless Functions
