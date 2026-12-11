@@ -1841,6 +1841,12 @@ app.get('/api/contacts', requireAdminAuth, asyncHandler(async (req, res) => {
 // 8. SEO INFRASTRUCTURE, 301 REDIRECTS & SSR ROUTES
 // ==========================================
 
+// Google Search Console HTML file verification
+app.get('/google240b3b74e7d5f526.html', (req, res) => {
+  res.set('Content-Type', 'text/html; charset=utf-8');
+  res.send('google-site-verification: google240b3b74e7d5f526.html');
+});
+
 // robots.txt & dynamic sitemap.xml
 app.get('/robots.txt', (req, res) => {
   res.set('Content-Type', 'text/plain; charset=utf-8');
