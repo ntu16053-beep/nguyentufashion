@@ -2,8 +2,8 @@
 <html lang="vi">
 <head>
   <script>
-    if (window.location.protocol !== 'file:' && window.location.pathname.startsWith('/blog/')) {
-      document.write('<base href="/">');
+    if (window.location.protocol !== 'file:' && /^\/(blog|bai-viet|san-pham|danh-muc|chinh-sach)\//.test(window.location.pathname)) {
+      if (!document.querySelector('base')) document.write('<base href="/">');
     }
   </script>
   <meta charset="UTF-8">
@@ -354,8 +354,13 @@
       document.getElementById('author-box-name').textContent = art.author || 'Nguyen Tu Stylist';
       document.getElementById('article-views').textContent = `${art.views || 950} lượt xem`;
 
+      const normImg = (src) => {
+        if (!src) return '/assets/images/hero-banner.webp';
+        return /^https?:\/\/|^\//i.test(src) ? src : '/' + src.replace(/^\/+/, '');
+      };
+
       const featImg = document.getElementById('article-featured-image');
-      featImg.src = art.thumbnail || '/assets/images/hero-banner.webp';
+      featImg.src = normImg(art.thumbnail);
       featImg.alt = art.title;
 
       const bodyContainer = document.getElementById('article-body-container');
@@ -374,7 +379,7 @@
           } else if (item.type === 'image') {
             return `
               <figure style="margin:28px 0; text-align:center;">
-                <img src="${item.src}" alt="${item.caption || art.title}" style="max-height:420px; width:auto; margin:0 auto; border-radius:8px; border:1px solid var(--border-light);" width="720" height="420" loading="lazy" decoding="async">
+                <img src="${normImg(item.src)}" alt="${item.caption || art.title}" style="max-height:420px; width:auto; margin:0 auto; border-radius:8px; border:1px solid var(--border-light);" width="720" height="420" loading="lazy" decoding="async">
                 ${item.caption ? `<figcaption style="display:block; font-size:0.8125rem; color:var(--text-muted); margin-top:8px; font-style:italic;">${item.caption}</figcaption>` : ''}
               </figure>
             `;
@@ -398,7 +403,7 @@
             return `
             <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border-light); border-radius:var(--radius-sm); padding:12px; display:flex; flex-direction:column;">
               <a href="${pUrl}">
-                <img src="${p.image}" alt="${p.title}" width="240" height="180" loading="lazy" decoding="async" style="width:100%; height:180px; object-fit:cover; border-radius:4px; margin-bottom:10px; background:#2a050b;">
+                <img src="${normImg(p.image)}" alt="${p.title}" width="240" height="180" loading="lazy" decoding="async" style="width:100%; height:180px; object-fit:cover; border-radius:4px; margin-bottom:10px; background:#2a050b;">
               </a>
               <h4 style="font-size:0.875rem; font-weight:700; color:#fff; line-height:1.3; margin-bottom:6px;">
                 <a href="${pUrl}">${p.title}</a>
