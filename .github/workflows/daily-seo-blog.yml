@@ -1,0 +1,47 @@
+name: Daily SEO Blog Auto-Publish (09:00 VN)
+
+on:
+  schedule:
+    # 02:00 UTC = 09:00 AM Asia/Ho_Chi_Minh (GMT+7) every day
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-seo-blog-publish
+  cancel-in-progress: false
+
+jobs:
+  publish-article:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Publish next queued SEO article
+        id: publish
+        env:
+          SITE_URL: https://www.nguyentufashion.online
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/publish-daily-article.js
+
+      - name: Commit and push published article (triggers Vercel deploy)
+        if: steps.publish.outputs.published == 'true'
+        run: |
+          git config user.name "Nguyen Tu SEO Bot"
+          git config user.email "bot@nguyentufashion.online"
+          git add data/db.json data/scheduled_articles.json
+          git commit -m "feat(blog): auto-publish daily SEO article (${{ steps.publish.outputs.article_slug }})"
+          git pull --rebase origin main
+          git push origin main
