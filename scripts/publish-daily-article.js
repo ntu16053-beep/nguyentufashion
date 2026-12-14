@@ -3,7 +3,8 @@
  * NGUYEN TU FASHION - DAILY SEO BLOG AUTO-PUBLISHER
  * Runs on GitHub Actions every day at 09:00 Asia/Ho_Chi_Minh (02:00 UTC).
  * Publishes the next queued SEO article from data/scheduled_articles.json into data/db.json,
- * automatically updates /sitemap.xml on Vercel deploy, and optionally notifies Telegram.
+ * automatically updates /sitemap.xml on Vercel deploy, notifies Telegram,
+ * and pings IndexNow API for instant Bing/Copilot indexing.
  */
 
 const fs = require('fs');
@@ -13,10 +14,17 @@ const ROOT = path.join(__dirname, '..');
 const DB_PATH = path.join(ROOT, 'data', 'db.json');
 const QUEUE_PATH = path.join(ROOT, 'data', 'scheduled_articles.json');
 const SITE_URL = (process.env.SITE_URL || 'https://www.nguyentufashion.online').replace(/\/+$/, '');
-const SITE_HOST = new URL(SITE_URL).host;
-const INDEXNOW_KEY = (process.env.INDEXNOW_KEY || 'e8f4b2a91c7d4036b5e9a1f28c4d70e3').trim();
-const DRY_RUN = process.argv.includes('--dry-run');
-const PING_CORE_ONLY = process.argv.includes('--ping-core');
+const INDEXNOW_KEY = (process.env.INDEXNOW_KEY || 'c7e9a4b2d8f140639e5a1b7c3d8f204e').trim();
+
+const ARGS = process.argv.slice(2);
+const DRY_RUN = ARGS.includes('--dry-run');
+const SKIP_INDEXNOW = ARGS.includes('--skip-indexnow');
+const PING_URL_IDX = ARGS.indexOf('--ping-url');
+
+function getPingUrlsFromArgs() {
+  if (PING_URL_IDX === -1) return [];
+  return ARGS.slice(PING_URL_IDX + 1).filter(a => a && !a.startsWith('--'));
+}
 
 function getVietnamDateParts(date = new Date()) {
   const formatter = new Intl.DateTimeFormat('en-GB', {
@@ -43,13 +51,22 @@ function writeGitHubOutput(kv) {
   fs.appendFileSync(outPath, lines.join('\n') + '\n', 'utf8');
 }
 
-async function pingIndexNow(urlList) {
-  if (!INDEXNOW_KEY || !Array.isArray(urlList) || urlList.length === 0) return false;
-  const cleanUrls = [...new Set(urlList.filter(u => typeof u === 'string' && u.startsWith(SITE_URL)))];
-  if (cleanUrls.length === 0) return false;
+async function submitIndexNow(urls) {
+  const cleanUrls = [...new Set((urls || []).map(u => String(u || '').trim()).filter(Boolean))];
+  if (cleanUrls.length === 0) return { ok: false, skipped: true };
+
+  if (!INDEXNOW_KEY) {
+    console.warn('[IndexNow] Skipped: INDEXNOW_KEY is empty.');
+    return { ok: false, skipped: true };
+  }
+
+  let host = 'www.nguyentufashion.online';
+  try {
+    host = new URL(SITE_URL).host;
+  } catch (e) {}
 
   const payload = {
-    host: SITE_HOST,
+    host,
     key: INDEXNOW_KEY,
     keyLocation: `${SITE_URL}/${INDEXNOW_KEY}.txt`,
     urlList: cleanUrls
@@ -60,18 +77,20 @@ async function pingIndexNow(urlList) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(8000)
+      signal: AbortSignal.timeout(10000)
     });
+
     if (res.status === 200 || res.status === 202) {
-      console.log(`[IndexNow] Pinged ${cleanUrls.length} URL(s) successfully (HTTP ${res.status}).`);
-      return true;
+      console.log(`[IndexNow] Pinged ${cleanUrls.length} URL(s) -> HTTP ${res.status} OK`);
+      return { ok: true, status: res.status };
     }
-    const body = await res.text().catch(() => '');
-    console.warn(`[IndexNow] Non-OK response HTTP ${res.status}: ${body.slice(0, 160)}`);
-    return false;
+
+    const bodyText = await res.text().catch(() => '');
+    console.warn(`[IndexNow] Non-OK response HTTP ${res.status}: ${bodyText.slice(0, 200)}`);
+    return { ok: false, status: res.status, body: bodyText };
   } catch (err) {
-    console.warn('[IndexNow] Ping skipped:', err.message);
-    return false;
+    console.warn('[IndexNow] Ping failed (non-fatal):', err.message);
+    return { ok: false, error: err.message };
   }
 }
 
@@ -115,21 +134,17 @@ async function sendTelegramNotification(db, article, remainingCount) {
 }
 
 async function main() {
-  if (PING_CORE_ONLY) {
-    const db = JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
-    const coreUrls = [
-      `${SITE_URL}/`,
-      `${SITE_URL}/products`,
-      `${SITE_URL}/blog`,
-      `${SITE_URL}/contact`,
-      `${SITE_URL}/danh-muc/ao-thun`,
-      `${SITE_URL}/danh-muc/ao-khoac`,
-      `${SITE_URL}/danh-muc/quan-dai`,
-      `${SITE_URL}/danh-muc/bo-the-thao`,
-      `${SITE_URL}/danh-muc/giay-sneaker`,
-      ...(db.articles || []).slice(0, 12).map(a => `${SITE_URL}/bai-viet/${a.slug || a.id}`)
-    ];
-    await pingIndexNow(coreUrls);
+  if (PING_URL_IDX !== -1) {
+    const urls = getPingUrlsFromArgs();
+    if (urls.length === 0) {
+      console.warn('[IndexNow] --ping-url provided without any URLs.');
+      return;
+    }
+    if (DRY_RUN) {
+      console.log('[DRY-RUN] Would ping IndexNow for:', JSON.stringify(urls));
+      return;
+    }
+    await submitIndexNow(urls);
     return;
   }
 
@@ -176,14 +191,17 @@ async function main() {
     !existingSlugs.has(it.slug)
   ).length;
 
+  const liveUrl = `${SITE_URL}/bai-viet/${articleToPublish.slug}`;
+  const indexNowUrls = [liveUrl, `${SITE_URL}/blog`, `${SITE_URL}/sitemap.xml`];
+
   if (DRY_RUN) {
     console.log('[DRY-RUN] Next article ready to publish:');
     console.log('  ID:', articleToPublish.id);
     console.log('  Title:', articleToPublish.title);
-    console.log('  URL:', `${SITE_URL}/bai-viet/${articleToPublish.slug}`);
+    console.log('  URL:', liveUrl);
     console.log('  Publish Date (VN):', articleToPublish.publishDate);
     console.log('  Remaining in queue after this:', remaining);
-    console.log('  IndexNow Key Location:', `${SITE_URL}/${INDEXNOW_KEY}.txt`);
+    console.log('[DRY-RUN] Would ping IndexNow for:', JSON.stringify(indexNowUrls));
     return;
   }
 
@@ -195,7 +213,7 @@ async function main() {
   fs.writeFileSync(QUEUE_PATH, JSON.stringify(queue, null, 2), 'utf8');
 
   console.log(`[Auto-Publish] Published ${articleToPublish.id}: "${articleToPublish.title}" (${viDate})`);
-  console.log(`[Auto-Publish] Live URL: ${SITE_URL}/bai-viet/${articleToPublish.slug}`);
+  console.log(`[Auto-Publish] Live URL: ${liveUrl}`);
   console.log(`[Auto-Publish] Remaining queued articles: ${remaining}`);
 
   writeGitHubOutput({
@@ -206,14 +224,11 @@ async function main() {
     remaining: String(remaining)
   });
 
-  await Promise.allSettled([
-    pingIndexNow([
-      `${SITE_URL}/bai-viet/${articleToPublish.slug}`,
-      `${SITE_URL}/blog`,
-      `${SITE_URL}/`
-    ]),
-    sendTelegramNotification(db, articleToPublish, remaining)
-  ]);
+  await sendTelegramNotification(db, articleToPublish, remaining);
+
+  if (!SKIP_INDEXNOW) {
+    await submitIndexNow(indexNowUrls);
+  }
 }
 
 main().catch(err => {

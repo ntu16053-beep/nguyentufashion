@@ -303,7 +303,7 @@
         "html": "Hãy chọn ống quần rộng vừa và dài <strong>chạm mép trên đầu gối</strong> (tránh quần lửng quá dài che mất bắp chân). Đi kèm một đôi tất cổ cao vừa và <a href=\"/danh-muc/mu-non\">mũ lưỡi trai</a> hoặc <a href=\"/danh-muc/tui-balo\">túi đeo chéo</a> sẽ khiến set đồ mùa hè trông cực kỳ có gu!"
       }
     ],
-    "status": "queued",
+    "status": "published",
     "faqs": [
       {
         "q": "Chiều dài quần short nam lý tưởng nhất là bao nhiêu?",
@@ -318,7 +318,8 @@
         "a": "Nike Air Jordan 1 Low, Air Force 1 hoặc Adidas Samba OG kết hợp tất thể thao cao ngang bắp chân dưới là đẹp nhất."
       }
     ],
-    "updatedAt": "2026-12-14T08:00:00+07:00"
+    "updatedAt": "2026-12-14T08:00:00+07:00",
+    "publishedAt": "2026-12-15T01:37:32+07:00"
   },
   {
     "id": "art-14",
@@ -342,7 +343,7 @@
     "content": [
       {
         "type": "paragraph",
-        "html": "Layering (mặc nhiều lớp) bằng <a href=\"/danh-muc/ao-so-mi\">áo sơ mi nam</a> là kỹ thuật phối đồ đơn giản nhất để tạo chiều sâu cho outfit mà không bị nóng như mặc áo khoác dày. Đặc biệt, hai dòng <strong>Sơ Mi Denim</strong> và <strong>Sơ Mi Cuban / Safari</strong> đang là vũ khí tủ của các bạn nam sành mặc."
+        "html": "Layering (mặc nhiều lớp) bằng <a href=\"/danh-muc/ao-so-mi\">áo sơ mi nam</a> là kỹ thuật phối đồ đơn giản nhất để tạo chiều sâu cho outfit mà không bị nóng như mặc áo khoác dày. Đặc biệt, hai dòng <strong><a href=\"https://en.wikipedia.org/wiki/Denim\" target=\"_blank\" rel=\"noopener noreferrer\">Sơ Mi Denim</a></strong> và <strong><a href=\"https://en.wikipedia.org/wiki/Camp_shirt\" target=\"_blank\" rel=\"noopener noreferrer\">Sơ Mi Cuban</a> / Safari</strong> đang là vũ khí tủ của các bạn nam sành mặc."
       },
       {
         "type": "aeo-box",
@@ -525,7 +526,7 @@
         "type": "list",
         "items": [
           "<strong>Bước 1 — Tháo dây &amp; lót giày:</strong> Ngâm riêng dây giày trong nước ấm pha ít sữa tắm hoặc dung dịch vệ sinh chuyên dụng trong 15 phút rồi vò nhẹ.",
-          "<strong>Bước 2 — Chải khô bụi bẩn trước:</strong> Dùng bàn chải lông mềm quét sạch cát bụi ở phần da lộn mũi giày Samba hoặc đường chỉ đế trước khi làm ướt.",
+          "<strong>Bước 2 — Chải khô bụi bẩn trước:</strong> Dùng bàn chải lông mềm quét sạch cát bụi ở phần <a href=\"https://en.wikipedia.org/wiki/Suede\" target=\"_blank\" rel=\"noopener noreferrer\">da lộn</a> mũi giày Samba hoặc đường chỉ đế trước khi làm ướt.",
           "<strong>Bước 3 — Chà nhẹ theo vòng tròn:</strong> Pha loãng dung dịch tạo bọt, dùng bàn chải mềm chà thân giày, dùng bàn chải cứng hơn chà riêng phần viền đế cao su/đế gum.",
           "<strong>Bước 4 — Lau sạch bọt &amp; phơi râm:</strong> Dùng khăn microfiber thấm khô, nhét giấy ăn trắng vào trong giữ form và <strong>phơi nơi thoáng gió có mái che</strong> (tuyệt đối không phơi nắng gắt trực tiếp)."
         ]
@@ -670,7 +671,7 @@
     "content": [
       {
         "type": "paragraph",
-        "html": "Khi đi mua <a href=\"/danh-muc/ao-thun\">áo thun nam streetwear</a>, bạn hẳn đã nghe nhắc nhiều đến các thông số như <strong>cotton 250gsm</strong>, <strong>cotton 2 chiều</strong> hay <strong>cotton 4 chiều</strong>. Hiểu đúng 2 chất liệu này giúp bạn không bao giờ mua nhầm áo mặc 3 lần đã dão cổ."
+        "html": "Khi đi mua <a href=\"/danh-muc/ao-thun\">áo thun nam streetwear</a>, bạn hẳn đã nghe nhắc nhiều đến các thông số như <strong><a href=\"https://en.wikipedia.org/wiki/Cotton\" target=\"_blank\" rel=\"noopener noreferrer\">cotton</a> 250gsm</strong>, <strong>cotton 2 chiều</strong> hay <strong>cotton 4 chiều</strong>. Hiểu đúng 2 chất liệu này giúp bạn không bao giờ mua nhầm áo mặc 3 lần đã dão cổ."
       },
       {
         "type": "aeo-box",
@@ -683,7 +684,7 @@
       },
       {
         "type": "paragraph",
-        "html": "<strong>GSM</strong> (Grams per Square Meter) là trọng lượng vải trên 1 mét vuông. Áo thun chợ thường chỉ 160–180gsm nên khá mỏng, dễ lộ nội y và mất form. Định lượng <strong>240–260gsm</strong> tạo cảm giác vải dày dặn, cầm chắc tay, lên dáng vai trễ vuông vức nhưng vẫn đủ thoáng khí cho thời tiết Việt Nam."
+        "html": "<strong><a href=\"https://en.wikipedia.org/wiki/Gram_per_square_metre\" target=\"_blank\" rel=\"noopener noreferrer\">GSM</a></strong> (Grams per Square Meter) là trọng lượng vải trên 1 mét vuông. Áo thun chợ thường chỉ 160–180gsm nên khá mỏng, dễ lộ nội y và mất form. Định lượng <strong>240–260gsm</strong> tạo cảm giác vải dày dặn, cầm chắc tay, lên dáng vai trễ vuông vức nhưng vẫn đủ thoáng khí cho thời tiết Việt Nam."
       },
       {
         "type": "heading",

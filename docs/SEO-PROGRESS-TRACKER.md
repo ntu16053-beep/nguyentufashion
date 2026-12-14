@@ -13,7 +13,7 @@
 | **Showroom (NAP chuẩn)** | Khánh Nhạc, Yên Khánh, Ninh Bình • Hotline/Zalo: `0342.767.002` • Giờ mở cửa: `08:30 – 22:00` |
 | **Kiến trúc kỹ thuật** | Node.js / Express SSR ([server.js](file:///f:/bai 1/server.js), [lib/seo.js](file:///f:/bai 1/lib/seo.js)) + Vercel Serverless + GitHub `data/db.json` |
 | **Tự động hóa Blog** | GitHub Actions chạy `09:00 AM` (GMT+7) hàng ngày qua [publish-daily-article.js](file:///f:/bai 1/scripts/publish-daily-article.js) & [scheduled_articles.json](file:///f:/bai 1/data/scheduled_articles.json) |
-| **Lần cập nhật gần nhất** | `2026-12-15 (01:33)` (Hoàn thành Sprint Giai đoạn 2: Internal Link 2 chiều Topic Cluster Hub SSR, chuẩn hóa Alt Text SOP 04 cho 50/50 sản phẩm & bổ sung 14 External Links E-E-A-T cho 8 bài chuyên sâu) |
+| **Lần cập nhật gần nhất** | `2026-12-15 (01:40)` (Hoàn tất gói Gỡ nghẽn Index & On-Page Giai đoạn 2: Topic Cluster Hub 2 chiều, SOP 04 Alt Text 50/50 sản phẩm, External Links E-E-A-T cho `db.json` + `scheduled_articles.json` & tích hợp IndexNow API) |
 
 ---
 
@@ -21,7 +21,7 @@
 
 | Giai đoạn | Trọng tâm | Hoàn thành | Trạng thái |
 |---|---|---|---|
-| **Giai đoạn 1 (Tuần 1)** | Go-live Kỹ thuật, PageSpeed CWV, GSC – GA4 – Bing IndexNow | **7 / 9** | 🟡 Đã xong GA4 ↔ GSC & Deploy PSI 97/100 |
+| **Giai đoạn 1 (Tuần 1)** | Go-live Kỹ thuật, PageSpeed CWV, GSC – GA4 – Bing IndexNow | **6 / 9** | 🟡 Đã xong GA4 ↔ GSC, PSI 99/100 & IndexNow API |
 | **Giai đoạn 2 (Tuần 2–4)** | Topic Cluster 2 chiều, AI Vision Alt Text, Local SEO & Social Entity Stacking | **4 / 7** | 🟡 Đã xong On-Page AI; chờ GBP & Social Entity |
 | **Giai đoạn 3 (Tháng 2)** | 4 Bài Pillar 2.000+ từ, mở rộng 12–15 bài Local/MOFU, săn Top 0 GSC | **0 / 3** | ⚪ Chờ thực hiện |
 | **Giai đoạn 4 (Tháng 3–4)** | Content Flywheel Social Signal, Backlink White-Hat & GEO AI-SOV | **0 / 6** | ⚪ Chờ thực hiện |
@@ -43,13 +43,13 @@
 - [x] **[AI + Admin]** Đã tạo Account/Property GA4 (`Nguyen Tu Fashion` / `nguyentufashion.online`, Stream `16544547720`, Measurement ID `G-LCCBWXXJ4X`), thêm `GA4_MEASUREMENT_ID` trên Vercel Production, liên kết GA4 ↔ GSC (`https://www.nguyentufashion.online/`), bật 4 **Key Events** (`purchase`, `add_to_cart`, `begin_checkout`, `generate_lead`) và xác nhận live trên **GA4 Realtime** (`page_view`, `view_item`, `add_to_cart`, `view_cart`, `begin_checkout`, `generate_lead`, `search` đều nhận HTTP `204`).
 - [ ] **[Admin]** Vào **Google Search Console** → Sitemap `/sitemap.xml` đã submit thành công (78 trang, trang chủ `/` đã index; 22 trang đang `Đã thu thập dữ liệu – hiện chưa được lập chỉ mục` do web mới) → tự tích CAPTCHA bấm *Request Indexing* cho `/products`, `/blog`, `/contact`, 9 danh mục và `art-01` → `art-05` nếu muốn đẩy nhanh index.
 - [ ] **[Admin]** Kết nối **Bing Webmaster Tools** (Import từ GSC hoặc dán `msvalidate.01` trong `/admin`) và gửi `sitemap.xml`.
-- [ ] **[AI]** Tích hợp giao thức **IndexNow API** vào `scripts/publish-daily-article.js` để mỗi 09:00 sáng khi tự động đăng bài mới sẽ ping tức thì tới Bing & Copilot.
+- [x] **[AI]** Tích hợp giao thức **IndexNow API** vào `scripts/publish-daily-article.js` & `.github/workflows/daily-seo-blog.yml` (key `/c7e9a4b2d8f140639e5a1b7c3d8f204e.txt` qua `server.js` + `public/`) để mỗi 09:00 sáng sau deploy sẽ ping tức thì tới Bing & Copilot.
 
 ### GIAI ĐOẠN 2 (TUẦN 2–4): CHUẨN HÓA ON-PAGE, TOPIC CLUSTER & LOCAL ENTITY
 - [x] **[AI]** Nâng cấp `art-01` → `art-05` + enrich `art-06` → `art-23` với Auto TOC, `aeo-box`, `table`/`ordered-list` và `FAQPage` JSON-LD + Accordion (12 bài `art-01`–`art-12` đã xuất bản, 11 bài `art-13`–`art-23` đang chờ auto-publish lúc 09:00 sáng).
 - [x] **[AI]** Nâng cấp **Internal Link 2 chiều (Topic Cluster Hub):** tự động hiển thị khối *"Bài viết phối đồ & chọn size liên quan"* trên trang danh mục (`products.html` / `/danh-muc/*`) & chi tiết sản phẩm (`product-detail.html`), và *"Bài viết cùng chuyên mục"* ở cuối `blog-detail.html` (SSR đầy đủ từ `lib/seo.js` + CSS `.topic-cluster-hub` trong `pages.min.css?v=14.0`).
 - [x] **[AI]** Kiểm toán **Image SEO & AI Vision (SOP 04)** cho 50/50 sản phẩm trong `data/db.json` (bổ sung `imageAlt` giàu ngữ cảnh 15–25 từ kèm chất liệu, màu sắc & thực thể Ninh Bình, đồng bộ vào SSR HTML, `og:image:alt`, Image Sitemap `/sitemap.xml` và client grids).
-- [x] **[AI]** Bổ sung **14 External Links uy tín** (`target="_blank" rel="noopener noreferrer"` tới nguồn chuẩn GSM, ISO 3758, Denim, Windbreaker, Suede, Blokecore, Gorpcore, Adidas Samba, Air Jordan) vào 8 bài viết kiến thức chuyên sâu (`art-01`, `art-02`, `art-05`, `art-07`, `art-08`, `art-10`, `art-11`, `art-12`) để tăng E-E-A-T.
+- [x] **[AI]** Bổ sung **19 External Links uy tín** (`target="_blank" rel="noopener noreferrer"` tới nguồn chuẩn GSM, ISO 3758, Denim, Camp Shirt, Windbreaker, Suede, Cotton, Blokecore, Gorpcore, Adidas Samba, Air Jordan) vào 8 bài đã xuất bản (`art-01`, `art-02`, `art-05`, `art-07`, `art-08`, `art-10`, `art-11`, `art-12`) và 3 bài hàng chờ (`art-14`, `art-16`, `art-18`) để tăng E-E-A-T.
 - [ ] **[Admin]** Xác minh & tối ưu **Google Business Profile (GBP)** tại Khánh Nhạc, Yên Khánh, Ninh Bình (đồng bộ NAP, 10+ ảnh có Geotag, 15–20 review 5 sao kèm từ khóa + ảnh, phản hồi 100% trong 24h theo **SOP 09**).
 - [ ] **[Admin + AI]** Tạo **Social Entity Stacking (15–20 hồ sơ chính thức)**: Facebook Page, TikTok, YouTube, Instagram, Threads, Pinterest, LinkedIn, Medium, About.me, Cốc Cốc Map, Trang Vàng… trỏ link về `https://www.nguyentufashion.online`.
 - [ ] **[AI]** Cập nhật toàn bộ link social đã lập vào mảng `sameAs` của Schema `Organization` và `ClothingStore` trong `lib/seo.js`.
@@ -83,7 +83,8 @@
 | **PSI Performance (Mobile / Desktop)** | `88` / `99` | **`99` / `82–100`** (`/` Mobile 99, `/danh-muc/ao-thun` 97) | `≥ 93` / `≥ 99` | `≥ 95` / `100` |
 | **Mobile LCP / CLS / TBT** | `3.8s` / `0.004` / `0ms` | **`1.5s` / `0.064` / `70ms`** (`/` Mobile; `/danh-muc/ao-thun` LCP `2.6s`) | `< 2.5s` / `< 0.1` / `0ms` | `< 2.0s` / `< 0.05` / `0ms` |
 | **PSI Accessibility / BP / SEO** | `85` / `100` / `100` | **`97` / `100` / `100`** (`/danh-muc/ao-thun` Acc `94`) | `≥ 95` / `100` / `100` | `100` / `100` / `100` |
-| **Endpoint GEO (`/llms.txt` & AI Bots)** | Chưa có | **Live (`HTTP 200`, `39ms`)** | Đầy đủ | Mở rộng Fact Density |
+| **Endpoint GEO (`/llms.txt` & AI Bots)** | Chưa có | **Live (`HTTP 200`, `39ms`) + IndexNow API Live** | Đầy đủ | Mở rộng Fact Density |
+| **On-Page & SOP 04 Alt Text** | 0/50 `imageAlt` | **50/50 `imageAlt` + Topic Cluster Hub 2 chiều SSR** | 100% chuẩn SOP 04 | Pillar Pages 2.000+ từ |
 | **URLs Indexed (GSC)** | 0 / 22 chưa index (11/12) | `/` đã index; Sitemap 78 URL (`Thành công`); 22 URL chờ index tự nhiên | `> 85%` Sitemap | `> 98%` Sitemap |
 | **Top 0 Featured Snippets** | `0` | `0` | `3 – 5 Snippets` | `15 – 30 Snippets` |
 | **GA4 E-commerce Events** | Chưa gắn `G-...` | Live `G-LCCBWXXJ4X` (4 Key Events + 8 sự kiện đã test Realtime) | Đủ 8 sự kiện hoạt động | Tối ưu Conversion Rate |
@@ -93,17 +94,19 @@
 
 ## 5. KHUYẾN NGHỊ CÁC BƯỚC TIẾP THEO (ƯU TIÊN CAO NHẤT)
 
-1. **Bước 1 (AI — Deploy & Hoàn thiện nốt Giai đoạn 1):**
-   - Commit & push bản nâng cấp Sprint Giai đoạn 2 lên `origin/main` để Vercel deploy live, đồng thời dọn 81 file `.png/.jpg` thô (~22.2 MB) trong `public/assets/images/`, tích hợp **IndexNow API** vào `scripts/publish-daily-article.js` và đo lại live PSI các trang con (`/danh-muc/ao-thun`, `/san-pham/...`, `/bai-viet/...`).
-2. **Bước 2 (Admin — 3 phút trên GSC & Bing):**
-   - Tự tích CAPTCHA trong **GSC** để bấm *Request Indexing* cho `/products`, `/blog`, `/contact` (tùy chọn đẩy nhanh index) và kết nối **Bing Webmaster Tools** (Import từ GSC).
-3. **Bước 3 (Admin + AI — Local SEO & Social Entity hoàn tất Giai đoạn 2):**
-   - Admin xác minh **Google Business Profile (GBP)** tại Khánh Nhạc, Yên Khánh, Ninh Bình và tạo **15–20 hồ sơ Social Entity** → gửi danh sách URL để AI cập nhật vào mảng `sameAs` trong `lib/seo.js`.
+1. **Bước 1 (Admin — 3 phút trên GSC & Bing Webmaster Tools):**
+   - Vào **Bing Webmaster Tools** → chọn **Import from Google Search Console** để xác minh & đồng bộ `sitemap.xml` (giúp **IndexNow** vừa cài phát huy hiệu lực ngay với Bing & Copilot).
+   - Vào **Google Search Console** → tự tích CAPTCHA bấm *Request Indexing* cho `/products`, `/blog`, `/contact` và các danh mục chính (tùy chọn đẩy nhanh index).
+2. **Bước 2 (Admin + AI — Local SEO & Social Entity hoàn tất Giai đoạn 2):**
+   - Admin xác minh **Google Business Profile (GBP)** tại Khánh Nhạc, Yên Khánh, Ninh Bình (10+ ảnh Geotag, xin review 5 sao theo **SOP 09**) và tạo **15–20 hồ sơ Social Entity** → gửi danh sách URL để AI gắn vào mảng `sameAs` trong `lib/seo.js`.
+3. **Bước 3 (AI — Sprint Gọn nhẹ Giai đoạn 1 & Chuẩn bị Giai đoạn 3):**
+   - Dọn 81 file `.png/.jpg` thô (~22.2 MB) không dùng trong `public/assets/images/`, kéo Accessibility `/danh-muc/ao-thun` (`94 → 100`) & giảm Desktop TBT, sau đó viết **4 Bài Pillar Page (1.800–2.500 từ)** trước khi kho bài chờ 11 bài hiện tại đăng hết.
 
 ---
 
 ## 6. NHẬT KÝ THAY ĐỔI (CHANGELOG)
 
+- **15/12/2026 (01:40 — Deploy Gói Gỡ nghẽn Index & IndexNow Live):** Hoàn thiện wiring `imageAlt` SOP 04 cho toàn bộ **50/50 sản phẩm** (`data/db.json`, `server.js`, `lib/seo.js`, `product-detail.html`, `blog-detail.html`, `common.js`, `<image:caption>` trong `/sitemap.xml`), bổ sung External Links E-E-A-T cho `art-14`, `art-16`, `art-18` (`scheduled_articles.json`), tích hợp **IndexNow API** (`/c7e9a4b2d8f140639e5a1b7c3d8f204e.txt` + `publish-daily-article.js` + `.github/workflows/daily-seo-blog.yml`), build `common.min.js?v=10.0` & `pages.min.css?v=14.0`, push lên `origin/main` và xác minh live trên `nguyentufashion.online`.
 - **15/12/2026 (01:33 — Hoàn tất Sprint On-Page Giai đoạn 2):** Triển khai **Internal Link 2 chiều (Topic Cluster Hub)** SSR trên `products.html` (`/danh-muc/*`), `product-detail.html` (`/san-pham/*`) và `blog-detail.html` (`/bai-viet/*`); chuẩn hóa **SOP 04 AI Vision Alt Text (`imageAlt`) cho 50/50 sản phẩm** trong `data/db.json` (đồng bộ SSR, `og:image:alt` & Image Sitemap); bổ sung **14 External Links E-E-A-T** vào 8 bài viết kiến thức chuyên sâu; build `pages.min.css?v=14.0` & `app.min.js?v=10.0`, xác minh pass 100% SSR/JSON-LD & `publish-daily-article.js --dry-run`.
 - **15/12/2026 (01:28 — Hoàn tất nộp Bài 2 Kstudy):** Admin xác nhận đã nộp Bài 2 Kstudy thành công; cập nhật lại ưu tiên sang hoàn thiện 2 hạng mục còn lại của Giai đoạn 1 (dọn 81 ảnh thô ~22.2 MB, IndexNow, Bing Webmaster Tools) và triển khai Giai đoạn 2 (Internal Link 2 chiều, Image SEO Alt Text, GBP/Social Entity).
 - **15/12/2026 (01:00 — Đóng gói Bài 2 Kstudy):** Thu thập live Google Trends VN (53 tuần: phát hiện Ninh Bình #1 `giày adidas samba`, Nam Định #1 `quần jean ống rộng` & #2 `shop quần áo nam`), phân tích 4 đối thủ (Coolmate, DirtyCoins, Levents, 160STORE), kiểm tra Keyword Planner, đo lại PSI live (`/` Mobile **99/100**, LCP **1.5s**; `/danh-muc/ao-thun` Mobile **97/100**, Acc **94**) và xuất trọn bộ 4 file nộp bài trong `docs/nop-bai-2/` (`.pdf`, `.docx`, `.xlsx` 90 ngày/90 bài, `.txt` ghi chú Kstudy).

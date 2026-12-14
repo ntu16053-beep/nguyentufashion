@@ -1873,8 +1873,8 @@ app.get('/google240b3b74e7d5f526.html', (req, res) => {
   res.send('google-site-verification: google240b3b74e7d5f526.html');
 });
 
-// IndexNow Ownership Verification Key (Bing / Copilot / Yandex instant indexing)
-const INDEXNOW_KEY = (process.env.INDEXNOW_KEY || 'e8f4b2a91c7d4036b5e9a1f28c4d70e3').trim();
+// IndexNow key verification (Bing / Copilot / Yandex instant indexing)
+const INDEXNOW_KEY = (process.env.INDEXNOW_KEY || 'c7e9a4b2d8f140639e5a1b7c3d8f204e').trim();
 app.get(`/${INDEXNOW_KEY}.txt`, (req, res) => {
   res.set('Content-Type', 'text/plain; charset=utf-8');
   res.set('Cache-Control', 'public, max-age=86400, s-maxage=86400');

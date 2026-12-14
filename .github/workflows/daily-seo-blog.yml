@@ -34,7 +34,8 @@ jobs:
           SITE_URL: https://www.nguyentufashion.online
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: node scripts/publish-daily-article.js
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: node scripts/publish-daily-article.js --skip-indexnow
 
       - name: Commit and push published article (triggers Vercel deploy)
         if: steps.publish.outputs.published == 'true'
@@ -45,3 +46,16 @@ jobs:
           git commit -m "feat(blog): auto-publish daily SEO article (${{ steps.publish.outputs.article_slug }})"
           git pull --rebase origin main
           git push origin main
+
+      - name: Ping IndexNow after Vercel deploy
+        if: steps.publish.outputs.published == 'true'
+        continue-on-error: true
+        env:
+          SITE_URL: https://www.nguyentufashion.online
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          sleep 35
+          node scripts/publish-daily-article.js --ping-url \
+            "https://www.nguyentufashion.online/bai-viet/${{ steps.publish.outputs.article_slug }}" \
+            "https://www.nguyentufashion.online/blog" \
+            "https://www.nguyentufashion.online/sitemap.xml"
