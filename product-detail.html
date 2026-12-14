@@ -694,6 +694,23 @@
       currentProduct = prod;
       renderProductDetails(prod);
       renderRelatedProducts(prod);
+
+      if (!window.__ntViewedProductId || window.__ntViewedProductId !== prod.id) {
+        window.__ntViewedProductId = prod.id;
+        if (typeof window.ntTrackEvent === 'function') {
+          window.ntTrackEvent('view_item', {
+            currency: 'VND',
+            value: Number(prod.price) || 0,
+            items: [{
+              item_id: prod.id,
+              item_name: prod.title,
+              item_category: prod.categoryName || prod.category || 'Streetwear',
+              price: Number(prod.price) || 0,
+              quantity: 1
+            }]
+          });
+        }
+      }
     }
 
     // Lắng nghe cập nhật giá mới ngay lập tức

@@ -627,6 +627,22 @@
       }
       renderCartTable();
       renderCartCrossSell();
+
+      const currentCart = window.getCart();
+      if (typeof window.ntTrackEvent === 'function' && currentCart.length > 0) {
+        window.ntTrackEvent('view_cart', {
+          currency: 'VND',
+          value: window.getCartSubtotal(),
+          items: currentCart.map(it => ({
+            item_id: it.productId || it.id,
+            item_name: it.title,
+            item_category: it.category || 'Streetwear',
+            item_variant: it.size || 'M',
+            price: Number(it.price) || 0,
+            quantity: Math.max(1, Number(it.quantity || it.qty || 1))
+          }))
+        });
+      }
     });
   </script>
 

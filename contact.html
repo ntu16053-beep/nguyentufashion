@@ -307,6 +307,12 @@
         });
         const data = await res.json();
         if (data.success) {
+          if (typeof window.ntTrackEvent === 'function') {
+            window.ntTrackEvent('generate_lead', {
+              method: 'contact_form',
+              subject: message.slice(0, 60)
+            });
+          }
           feedback.style.display = 'block';
           feedback.style.color = '#10b981';
           feedback.textContent = '✅ Đã gửi liên hệ thành công! Stylist Nguyen Tu sẽ gọi cho bạn sớm nhất.';

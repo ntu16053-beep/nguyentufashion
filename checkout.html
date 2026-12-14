@@ -1105,6 +1105,22 @@
 
       renderCheckoutMiniItems(cart);
       updateCheckoutTotals();
+
+      if (typeof window.ntTrackEvent === 'function' && cart.length > 0) {
+        window.ntTrackEvent('begin_checkout', {
+          currency: 'VND',
+          value: window.getCartSubtotal(),
+          coupon: checkoutVoucherCode || undefined,
+          items: cart.map(it => ({
+            item_id: it.productId || it.id,
+            item_name: it.title,
+            item_category: it.category || 'Streetwear',
+            item_variant: it.size || 'M',
+            price: Number(it.price) || 0,
+            quantity: Math.max(1, Number(it.quantity || it.qty || 1))
+          }))
+        });
+      }
     }
 
     function renderCheckoutMiniItems(cart) {
@@ -1493,6 +1509,23 @@
         }
 
         if (res.ok && data.success && data.order) {
+          if (typeof window.ntTrackEvent === 'function') {
+            window.ntTrackEvent('purchase', {
+              transaction_id: data.order.id,
+              value: Number(data.order.totalAmount) || 0,
+              shipping: Number(data.order.shippingFee) || 0,
+              coupon: data.order.couponCode || undefined,
+              currency: 'VND',
+              items: (data.order.items || cart).map(it => ({
+                item_id: it.productId || it.id,
+                item_name: it.title,
+                item_category: it.category || 'Streetwear',
+                item_variant: it.size || 'M',
+                price: Number(it.price) || 0,
+                quantity: Math.max(1, Number(it.quantity || it.qty || 1))
+              }))
+            });
+          }
           showOrderSuccessScreen(data.order);
           window.clearCart();
         } else {
