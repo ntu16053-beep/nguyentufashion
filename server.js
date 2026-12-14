@@ -674,7 +674,7 @@ app.get('/api/products/:id', asyncHandler(async (req, res) => {
 app.post('/api/products', requireAdminAuth, asyncHandler(async (req, res) => {
   const db = await readDB({ forceFresh: true, bypassShortCache: true });
   seo.ensureDatabaseSlugs(db);
-  const { title, slug, metaTitle, metaDescription, ogImage, isNoindex, category, categoryName, price, oldPrice, description, image, imageHover, sizes, stock, colors, badge, isLocal } = req.body;
+  const { title, slug, metaTitle, metaDescription, ogImage, imageAlt, isNoindex, category, categoryName, price, oldPrice, description, image, imageHover, sizes, stock, colors, badge, isLocal } = req.body;
 
   if (!title || !price || !category) {
     return res.status(400).json({ success: false, message: 'Vui lòng điền đủ Tên, Giá và Danh mục!' });
@@ -692,6 +692,7 @@ app.post('/api/products', requireAdminAuth, asyncHandler(async (req, res) => {
     metaTitle: (metaTitle || '').trim(),
     metaDescription: (metaDescription || '').trim(),
     ogImage: (ogImage || '').trim(),
+    imageAlt: (imageAlt || '').trim(),
     isNoindex: Boolean(isNoindex),
     category,
     categoryName: categoryName || (seo.CATEGORY_BY_KEY[category]?.name) || (category === 'tee' ? 'Áo Phông / Tee' : category === 'hoodie' ? 'Hoodie & Jacket' : category === 'pants' ? 'Quần Streetwear' : 'Phụ Kiện'),
@@ -769,6 +770,7 @@ app.put('/api/products/:id', requireAdminAuth, asyncHandler(async (req, res) => 
     metaTitle: req.body.metaTitle !== undefined ? String(req.body.metaTitle).trim() : (current.metaTitle || ''),
     metaDescription: req.body.metaDescription !== undefined ? String(req.body.metaDescription).trim() : (current.metaDescription || ''),
     ogImage: req.body.ogImage !== undefined ? String(req.body.ogImage).trim() : (current.ogImage || ''),
+    imageAlt: req.body.imageAlt !== undefined ? String(req.body.imageAlt).trim() : (current.imageAlt || ''),
     isNoindex: req.body.isNoindex !== undefined ? Boolean(req.body.isNoindex) : Boolean(current.isNoindex),
     price: newPrice,
     oldPrice: newOldPrice,
@@ -1728,6 +1730,7 @@ app.post('/api/articles', requireAdminAuth, asyncHandler(async (req, res) => {
     metaTitle: (metaTitle || '').trim(),
     metaDescription: (metaDescription || '').trim(),
     ogImage: (ogImage || '').trim(),
+    imageAlt: (imageAlt || '').trim(),
     isNoindex: Boolean(isNoindex),
     category: category || 'trends',
     categoryName: categoryName || 'Xu Hướng Thời Trang',
@@ -1779,6 +1782,7 @@ app.put('/api/articles/:id', requireAdminAuth, asyncHandler(async (req, res) => 
     metaTitle: req.body.metaTitle !== undefined ? String(req.body.metaTitle).trim() : (current.metaTitle || ''),
     metaDescription: req.body.metaDescription !== undefined ? String(req.body.metaDescription).trim() : (current.metaDescription || ''),
     ogImage: req.body.ogImage !== undefined ? String(req.body.ogImage).trim() : (current.ogImage || ''),
+    imageAlt: req.body.imageAlt !== undefined ? String(req.body.imageAlt).trim() : (current.imageAlt || ''),
     isNoindex: req.body.isNoindex !== undefined ? Boolean(req.body.isNoindex) : Boolean(current.isNoindex),
     updatedAt: new Date().toISOString()
   };
@@ -1867,6 +1871,14 @@ app.get('/api/contacts', requireAdminAuth, asyncHandler(async (req, res) => {
 app.get('/google240b3b74e7d5f526.html', (req, res) => {
   res.set('Content-Type', 'text/html; charset=utf-8');
   res.send('google-site-verification: google240b3b74e7d5f526.html');
+});
+
+// IndexNow Ownership Verification Key (Bing / Copilot / Yandex instant indexing)
+const INDEXNOW_KEY = (process.env.INDEXNOW_KEY || 'e8f4b2a91c7d4036b5e9a1f28c4d70e3').trim();
+app.get(`/${INDEXNOW_KEY}.txt`, (req, res) => {
+  res.set('Content-Type', 'text/plain; charset=utf-8');
+  res.set('Cache-Control', 'public, max-age=86400, s-maxage=86400');
+  res.send(INDEXNOW_KEY);
 });
 
 // robots.txt, llms.txt & dynamic sitemap.xml

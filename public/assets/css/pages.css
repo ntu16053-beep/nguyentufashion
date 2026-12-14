@@ -120,7 +120,7 @@
 
 .filter-clear-btn {
   font-size: 0.75rem;
-  color: var(--accent-red);
+  color: var(--accent-red-text, #ff8fa0);
   font-weight: 600;
   text-decoration: underline;
   cursor: pointer;
@@ -198,9 +198,9 @@
 
 .filter-chip-btn:hover,
 .filter-chip-btn.active {
-  background: var(--accent-red);
+  background: var(--accent-red-btn, #c81e36);
   color: #ffffff;
-  border-color: var(--accent-red);
+  border-color: var(--accent-red-btn, #c81e36);
 }
 
 /* Catalog Main Content */
@@ -3618,4 +3618,170 @@ body.has-sticky-bar .floating-chat-container,
 
 .article-faq-answer p {
   margin: 0;
+}
+
+/* ==========================================================================
+   5. TWO-WAY TOPIC CLUSTER HUB (INTERNAL LINKING WIDGET)
+   ========================================================================== */
+.topic-cluster-hub {
+  margin-top: 48px;
+}
+
+.topic-cluster-hub:empty {
+  display: none;
+  margin-top: 0;
+}
+
+.topic-hub-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.topic-hub-eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-red-text, #ff8fa0);
+  margin-bottom: 4px;
+}
+
+.topic-hub-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.topic-hub-all-link {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--accent-gold, #fbbf24);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topic-hub-all-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.topic-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.topic-hub-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.topic-hub-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.topic-hub-thumb {
+  display: block;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: #2a050b;
+}
+
+.topic-hub-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.topic-hub-card:hover .topic-hub-thumb img {
+  transform: scale(1.04);
+}
+
+.topic-hub-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.topic-hub-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: #d1d5db;
+  margin-bottom: 8px;
+}
+
+.topic-hub-badge {
+  color: var(--accent-red-text, #ff8fa0);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.topic-hub-title {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+
+.topic-hub-title a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.topic-hub-title a:hover {
+  color: var(--accent-gold, #fbbf24);
+}
+
+.topic-hub-excerpt {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0 0 14px;
+  flex: 1;
+}
+
+.topic-hub-link {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--accent-red-text, #ff8fa0);
+  text-decoration: none;
+  margin-top: auto;
+}
+
+.topic-hub-link:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .topic-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .topic-hub-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 }

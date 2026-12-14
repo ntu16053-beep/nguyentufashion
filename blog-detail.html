@@ -13,7 +13,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
   <link rel="stylesheet" href="/assets/css/style.min.css?v=13.0">
-  <link rel="stylesheet" href="/assets/css/pages.min.css?v=13.0">
+  <link rel="stylesheet" href="/assets/css/pages.min.css?v=14.0">
 </head>
 <body>
 
@@ -175,10 +175,10 @@
       <div class="article-products-widget" id="shop-the-look-section" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
           <div>
-            <span style="color:var(--accent-red); font-size:0.75rem; font-weight:800; text-transform:uppercase;">LOOKBOOK RECAP</span>
-            <h3 style="font-family:var(--font-heading); font-size:1.15rem; font-weight:800; text-transform:uppercase;">SẢN PHẨM GỢI Ý TRONG BÀI VIẾT</h3>
+            <span style="color:var(--accent-red-text, #ff8fa0); font-size:0.75rem; font-weight:800; text-transform:uppercase;">LOOKBOOK RECAP</span>
+            <h2 style="font-family:var(--font-heading); font-size:1.15rem; font-weight:800; text-transform:uppercase;">SẢN PHẨM GỢI Ý TRONG BÀI VIẾT</h2>
           </div>
-          <a href="/products" style="font-size:0.8125rem; font-weight:700; color:var(--accent-red);">Xem Thêm →</a>
+          <a href="/products" style="font-size:0.8125rem; font-weight:700; color:var(--accent-red-text, #ff8fa0);">Xem Thêm →</a>
         </div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:14px;" id="shop-look-grid">
           <!-- Populated -->
@@ -188,7 +188,7 @@
       <!-- Author Card & Social Share -->
       <div style="background:var(--bg-card); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:24px; margin-top:40px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
         <div style="display:flex; align-items:center; gap:16px;">
-          <div style="width:52px; height:52px; border-radius:50%; background:var(--accent-red); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.2rem; color:#fff;">
+          <div style="width:52px; height:52px; border-radius:50%; background:var(--accent-red-btn, #c81e36); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.2rem; color:#fff;">
             NT
           </div>
           <div>
@@ -206,6 +206,9 @@
       </div>
 
     </article>
+
+    <!-- Topic Cluster Hub: Related Articles in Same Category (Hydrated via SSR) -->
+    <section id="related-articles-section" class="topic-cluster-hub" aria-label="Bài viết cùng chuyên mục"></section>
 
     <!-- Back to blog -->
     <div style="text-align:center; margin-top:40px;">
@@ -437,7 +440,7 @@
             return `
             <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border-light); border-radius:var(--radius-sm); padding:12px; display:flex; flex-direction:column;">
               <a href="${pUrl}">
-                <img src="${normImg(p.image)}" alt="${p.title}" width="240" height="180" loading="lazy" decoding="async" style="width:100%; height:180px; object-fit:cover; border-radius:4px; margin-bottom:10px; background:#2a050b;">
+                <img src="${normImg(p.image)}" alt="${esc(p.imageAlt || p.title)}" width="240" height="180" loading="lazy" decoding="async" style="width:100%; height:180px; object-fit:cover; border-radius:4px; margin-bottom:10px; background:#2a050b;">
               </a>
               <h4 style="font-size:0.875rem; font-weight:700; color:#fff; line-height:1.3; margin-bottom:6px;">
                 <a href="${pUrl}">${p.title}</a>

@@ -579,7 +579,7 @@
 
     list.innerHTML = matches.slice(0, 6).map(p => `
       <a href="${window.getProductUrl(p)}" style="display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.08); text-decoration:none; color:inherit;">
-        <img src="${p.image}" alt="${p.title}" width="48" height="58" loading="lazy" decoding="async" style="width:48px; height:58px; object-fit:cover; border-radius:4px; background:#2a050b;">
+        <img src="${p.image}" alt="${(p.imageAlt || p.title).replace(/"/g, '&quot;')}" width="48" height="58" loading="lazy" decoding="async" style="width:48px; height:58px; object-fit:cover; border-radius:4px; background:#2a050b;">
         <div style="flex:1;">
           <div style="font-size:0.875rem; font-weight:700; color:#fff; line-height:1.3;">${p.title}</div>
           <span style="font-size:0.8125rem; font-weight:800; color:var(--accent-red);">${window.formatVND(p.price)}</span>
@@ -1255,7 +1255,7 @@
 
     content.innerHTML = `
       <div style="background:#2a050b; border-radius:8px; overflow:hidden; position:relative;">
-        <img src="${prod.image}" alt="${prod.title}" id="qv-main-img" class="quick-view-img">
+        <img src="${prod.image}" alt="${(prod.imageAlt || prod.title).replace(/"/g, '&quot;')}" id="qv-main-img" class="quick-view-img">
       </div>
       <div>
         <span style="font-size:0.75rem; color:var(--accent-red); font-weight:800; text-transform:uppercase;">${prod.categoryName || 'Streetwear'}</span>

@@ -195,8 +195,8 @@ document.addEventListener('DOMContentLoaded', () => {
             </button>
 
             <a href="${pUrl}" class="product-thumb-link">
-              <img class="product-img" src="${mainThumb}" alt="${p.title}" width="400" height="400" loading="lazy" decoding="async"${mainThumb !== p.image ? ` onerror="this.onerror=null;this.src='${p.image}'"` : ''}>
-              ${hoverThumb ? `<img class="product-img-hover" src="${hoverThumb}" alt="${p.title} - ảnh phụ" width="400" height="400" loading="lazy" decoding="async"${hoverThumb !== p.imageHover ? ` onerror="this.onerror=null;this.src='${p.imageHover}'"` : ''}>` : ''}
+              <img class="product-img" src="${mainThumb}" alt="${(p.imageAlt || p.title).replace(/"/g, '&quot;')}" width="400" height="400" loading="lazy" decoding="async"${mainThumb !== p.image ? ` onerror="this.onerror=null;this.src='${p.image}'"` : ''}>
+              ${hoverThumb ? `<img class="product-img-hover" src="${hoverThumb}" alt="${(p.imageAlt || p.title).replace(/"/g, '&quot;')} - góc chụp phụ" width="400" height="400" loading="lazy" decoding="async"${hoverThumb !== p.imageHover ? ` onerror="this.onerror=null;this.src='${p.imageHover}'"` : ''}>` : ''}
             </a>
 
             <div class="product-quick-actions">
