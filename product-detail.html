@@ -1,24 +1,20 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <script>
-    if (window.location.protocol !== 'file:' && /^\/(product|san-pham|danh-muc|bai-viet|chinh-sach)\//.test(window.location.pathname)) {
-      if (!document.querySelector('base')) document.write('<base href="/">');
-    }
-  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Chi Tiết Sản Phẩm | NGUYEN TU FASHION Ninh Bình</title>
   <meta name="description" content="Chi tiết sản phẩm thời trang Streetwear Nguyen Tu Fashion Ninh Bình. Chất lượng cao cấp, giao hỏa tốc 2H, đổi size 7 ngày.">
-  <link rel="icon" type="image/png" href="/assets/images/logo.png">
+  <link rel="icon" type="image/png" href="/assets/images/favicon-64.png">
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts (Non-render-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=11.0">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=11.0">
+  <link rel="stylesheet" href="/assets/css/style.min.css?v=13.0">
+  <link rel="stylesheet" href="/assets/css/pages.min.css?v=13.0">
 </head>
 <body>
 
@@ -91,7 +87,7 @@
       </button>
 
       <a href="/" class="brand-wrapper">
-        <img src="/assets/images/logo.png" alt="Nguyen Tu Fashion Logo" class="brand-logo-img" width="44" height="44">
+        <img src="/assets/images/logo-sm.webp" alt="Nguyen Tu Fashion Logo" class="brand-logo-img" width="44" height="44" decoding="async">
         <div class="brand-text">
           <span class="brand-name">NGUYENTU</span>
           <span class="brand-sub">FASHION • EST. 2026</span>
@@ -119,11 +115,11 @@
             <line x1="12" y1="22.08" x2="12" y2="12"></line>
           </svg>
         </a>
-        <button class="action-btn" title="Tìm kiếm" onclick="window.openSearchModal()">
+        <button class="action-btn" title="Tìm kiếm" aria-label="Tìm kiếm sản phẩm" onclick="window.openSearchModal()">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </button>
 
-        <a href="/products?filter=wishlist" class="action-btn" title="Yêu thích">
+        <a href="/products?filter=wishlist" class="action-btn" title="Yêu thích" aria-label="Danh sách yêu thích">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
           <span class="action-badge wishlist-count-badge" style="display:none;">0</span>
         </a>
@@ -131,7 +127,7 @@
         
         
 
-        <button class="action-btn" title="Giỏ hàng" onclick="window.openCartDrawer ? window.openCartDrawer() : (window.location.href = '/cart')">
+        <button class="action-btn" title="Giỏ hàng" aria-label="Giỏ hàng" onclick="window.openCartDrawer ? window.openCartDrawer() : (window.location.href = '/cart')">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
           <span class="action-badge cart-count-badge" style="display:none;">0</span>
         </button>
@@ -311,7 +307,7 @@
 
         <!-- Tab 2: Size specs -->
         <div class="tab-content-panel" id="tab-pane-size">
-          <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:16px;">BẢNG QUY ĐỔI KÍCH THƯỚC CHUẨN (STREETWEAR FIT)</h3>
+          <h2 style="font-size:1.1rem; font-weight:800; margin-bottom:16px;">BẢNG QUY ĐỔI KÍCH THƯỚC CHUẨN (STREETWEAR FIT)</h2>
           <div class="size-table-scroll-wrap"><table class="size-guide-table">
             <thead>
               <tr>
@@ -362,7 +358,7 @@
         <div class="tab-content-panel" id="tab-pane-shipping">
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:24px;">
             <div>
-              <h4 style="font-size:1.05rem; font-weight:800; margin-bottom:12px; color:var(--accent-red);">1. Giao Hàng Hỏa Tốc Ninh Bình</h4>
+              <h2 style="font-size:1.05rem; font-weight:800; margin-bottom:12px; color:var(--accent-red-text, #ff8fa0);">1. Giao Hàng Hỏa Tốc Ninh Bình</h2>
               <p style="font-size:0.875rem; line-height:1.7; color:var(--text-secondary); margin-bottom:12px;">
                 • Đơn hàng tại TP. Ninh Bình & Yên Khánh được điều phối shipper riêng giao trong vòng <strong>30 - 120 phút</strong>.<br>
                 • Khách hàng ngoại huyện (Gia Viễn, Nho Quan, Kim Sơn, Tam Điệp, Hoa Lư) nhận hàng ngay trong ngày.<br>
@@ -370,7 +366,7 @@
               </p>
             </div>
             <div>
-              <h4 style="font-size:1.05rem; font-weight:800; margin-bottom:12px; color:var(--accent-red);">2. Chính Sách Đổi Size Tận Nơi</h4>
+              <h2 style="font-size:1.05rem; font-weight:800; margin-bottom:12px; color:var(--accent-red-text, #ff8fa0);">2. Chính Sách Đổi Size Tận Nơi</h2>
               <p style="font-size:0.875rem; line-height:1.7; color:var(--text-secondary);">
                 • Hỗ trợ đổi size trong <strong>7 ngày</strong> kể từ khi nhận hàng.<br>
                 • Điều kiện: Sản phẩm còn nguyên tag, chưa qua sử dụng và chưa giặt tẩy.<br>
@@ -384,7 +380,7 @@
         <div class="tab-content-panel" id="tab-pane-reviews">
           <div class="reviews-header-wrap" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; gap:16px; flex-wrap:wrap;">
             <div>
-              <h3 style="font-size:1.15rem; font-weight:800; text-transform:uppercase;">Đánh Giá Từ Khách Hàng</h3>
+              <h2 style="font-size:1.15rem; font-weight:800; text-transform:uppercase;">Đánh Giá Từ Khách Hàng</h2>
               <p style="font-size:0.8125rem; color:var(--text-muted); margin-top:2px;">100% người mua hàng thực tế đã trải nghiệm tại Ninh Bình</p>
             </div>
             <button class="btn-write-review-pill" onclick="window.openReviewModal()">
@@ -521,7 +517,7 @@
     <div class="sticky-bar-inner">
       <img src="/assets/images/products/ao-khoac-argentina-trang.webp" alt="Thumbnail" id="sticky-thumb-img" class="sticky-thumb" width="300" height="300" loading="lazy" decoding="async">
       <div class="sticky-info">
-        <h4 id="sticky-title" class="sticky-product-title">Áo Khoác Gió</h4>
+        <div id="sticky-title" class="sticky-product-title">Áo Khoác Gió</div>
         <div class="sticky-price-row">
           <strong id="sticky-price" style="color:var(--accent-red);">480.000₫</strong>
           <span id="sticky-size-badge" class="sticky-badge">Size M</span>
@@ -544,16 +540,16 @@
       <div class="footer-top">
         <div>
           <a href="/" class="footer-brand-logo">
-            <img src="/assets/images/logo.png" alt="Logo NGUYENTU FASHION" class="footer-brand-img" width="44" height="44" loading="lazy" decoding="async">
+            <img src="/assets/images/logo-sm.webp" alt="Logo NGUYENTU FASHION" class="footer-brand-img" width="44" height="44" loading="lazy" decoding="async">
             <span class="footer-brand-name">NGUYENTU <span class="brand-fashion">FASHION</span></span>
           </a>
-          <p style="color:#9ca3af; font-size:0.875rem; line-height:1.6; max-width:320px;">
+          <p style="color:#d1d5db; font-size:0.875rem; line-height:1.6; max-width:320px;">
             Thương hiệu thời trang Streetwear phong cách giới trẻ hàng đầu Ninh Bình. Showroom trải nghiệm tại Khánh Nhạc, giao hỏa tốc 2H toàn tỉnh.
           </p>
         </div>
 
         <div>
-          <h4 class="footer-heading">Danh Mục</h4>
+          <h2 class="footer-heading">Danh Mục</h2>
           <ul class="footer-links">
             <li><a href="/danh-muc/ao-khoac">Áo Khoác Gió</a></li>
             <li><a href="/danh-muc/ao-thun">Áo Thun Streetwear</a></li>
@@ -564,24 +560,25 @@
         </div>
 
         <div>
-          <h4 class="footer-heading">Chính Sách</h4>
+          <h2 class="footer-heading">Chính Sách</h2>
           <ul class="footer-links">
+            <li><a href="/gioi-thieu">Giới Thiệu Nguyen Tu Fashion</a></li>
             <li><a href="/chinh-sach/doi-tra">Chính Sách Đổi Trả 7 Ngày</a></li>
-            <li><a href="/contact">Vận Chuyển Hỏa Tốc Ninh Bình</a></li>
-            <li><a href="/contact">Chính Sách Đồng Kiểm COD</a></li>
-            <li><a href="/contact">Bảo Hành & Đổi Size</a></li>
+            <li><a href="/chinh-sach/van-chuyen">Vận Chuyển Hỏa Tốc Ninh Bình</a></li>
+            <li><a href="/chinh-sach/thanh-toan">Thanh Toán VietQR &amp; COD</a></li>
+            <li><a href="/chinh-sach/cau-hoi-thuong-gap">Câu Hỏi Thường Gặp (FAQs)</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="footer-heading">Showroom Ninh Bình</h4>
-          <p style="font-size:0.875rem; color:#9ca3af; line-height:1.6; margin-bottom:8px;">
+          <h2 class="footer-heading">Showroom Ninh Bình</h2>
+          <p style="font-size:0.875rem; color:#d1d5db; line-height:1.6; margin-bottom:8px;">
             <a href="/contact" style="color:inherit; text-decoration:none;">📍 Khánh Nhạc, Yên Khánh, Ninh Bình</a>
           </p>
-          <p style="font-size:0.875rem; color:#9ca3af; margin-bottom:8px;">
+          <p style="font-size:0.875rem; color:#d1d5db; margin-bottom:8px;">
             📞 <a href="tel:0342767002" style="color:var(--accent-gold); font-weight:700; text-decoration:none;">0342.767.002</a>
           </p>
-          <p style="font-size:0.875rem; color:#9ca3af; margin-bottom:12px;">
+          <p style="font-size:0.875rem; color:#d1d5db; margin-bottom:12px;">
             🕒 08:30 - 22:00 hàng ngày
           </p>
           <div class="footer-socials">
@@ -600,8 +597,8 @@
   </footer>
 
   <!-- COMMON JS & CHAT WIDGET -->
-  <script src="/assets/js/common.js?v=7.0"></script>
-  <script src="/assets/js/chat-widget.js?v=2.0" defer></script>
+  <script src="/assets/js/common.min.js?v=9.0" defer></script>
+  <script src="/assets/js/chat-widget.min.js?v=3.0" defer></script>
 
   <!-- DETAIL PAGE LOGIC -->
   <script>
@@ -694,6 +691,23 @@
       currentProduct = prod;
       renderProductDetails(prod);
       renderRelatedProducts(prod);
+
+      if (!window.__ntViewedProductId || window.__ntViewedProductId !== prod.id) {
+        window.__ntViewedProductId = prod.id;
+        if (typeof window.ntTrackEvent === 'function') {
+          window.ntTrackEvent('view_item', {
+            currency: 'VND',
+            value: Number(prod.price) || 0,
+            items: [{
+              item_id: prod.id,
+              item_name: prod.title,
+              item_category: prod.categoryName || prod.category || 'Streetwear',
+              price: Number(prod.price) || 0,
+              quantity: 1
+            }]
+          });
+        }
+      }
     }
 
     // Lắng nghe cập nhật giá mới ngay lập tức
@@ -735,9 +749,9 @@
 
       document.getElementById('detail-brief-desc').textContent = p.description || 'Thiết kế Streetwear độc quyền từ Nguyen Tu Fashion.';
       document.getElementById('full-product-description').innerHTML = `
-        <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:12px; color:#fff;">ĐIỂM NHẤN NỔI BẬT</h3>
+        <h2 style="font-size:1.15rem; font-weight:800; margin-bottom:12px; color:#fff;">ĐIỂM NHẤN NỔI BẬT</h2>
         <p style="margin-bottom:16px;">${p.description}</p>
-        <h4 style="font-size:1rem; font-weight:700; margin-bottom:8px; color:var(--accent-red);">Chất Liệu & Đường May:</h4>
+        <h3 style="font-size:1rem; font-weight:700; margin-bottom:8px; color:var(--accent-red-text, #ff8fa0);">Chất Liệu & Đường May:</h3>
         <ul style="list-style:disc; margin-left:20px; line-height:1.8; color:var(--text-secondary); margin-bottom:16px;">
           <li>Chất liệu dệt tiêu chuẩn xuất khẩu, xử lý chống nhăn và chống co rút sợi vải.</li>
           <li>Đường may trần đè 2 kim chắc chắn, bo cổ và bo gấu dệt rib co giãn êm ái.</li>
@@ -769,11 +783,15 @@
         galleryCounter.textContent = `1 / ${imagesList.length}`;
       }
 
-      thumbStrip.innerHTML = imagesList.map((img, idx) => `
+      const toThumb = (u) => (typeof window.getProductThumbUrl === 'function' ? window.getProductThumbUrl(u) : u);
+      thumbStrip.innerHTML = imagesList.map((img, idx) => {
+        const thumbSrc = toThumb(img);
+        return `
         <div class="thumb-item ${idx === 0 ? 'active' : ''}" onclick="window.switchMainImage('${img}', this, ${idx + 1}, ${imagesList.length})" role="button" aria-label="Xem ảnh ${idx + 1}">
-          <img src="${img}" alt="Thumbnail ${idx + 1}" width="300" height="300" loading="lazy" decoding="async">
+          <img src="${thumbSrc}" alt="Thumbnail ${idx + 1}" width="100" height="100" loading="lazy" decoding="async"${thumbSrc !== img ? ` onerror="this.onerror=null;this.src='${img}'"` : ''}>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
       // Colors
       const colorRow = document.getElementById('color-chips-row');
@@ -952,9 +970,22 @@
       window.showToast(`Đã áp dụng Size ${rec} cho đơn hàng của bạn!`, 'success');
     };
 
-    // Customer Reviews System
-    async function loadProductReviews(prodId) {
-      const container = document.getElementById('detail-reviews-list');
+    // Customer Reviews System (SSR-hydrated + deduplicated to prevent 3x redundant API calls)
+    let _loadedReviewsProdId = null;
+    async function loadProductReviews(prodId, forceRefresh = false) {
+      if (!prodId) return;
+      if (!forceRefresh && _loadedReviewsProdId === prodId) return;
+      _loadedReviewsProdId = prodId;
+
+      if (!forceRefresh && window.__SSR_PRODUCT__ && window.__SSR_PRODUCT__.id === prodId && Array.isArray(window.__SSR_REVIEWS__)) {
+        if (window.__SSR_REVIEWS__.length > 0) {
+          renderReviewsList(window.__SSR_REVIEWS__);
+        } else {
+          renderSampleReviewsFallback();
+        }
+        return;
+      }
+
       try {
         const res = await fetch(`/api/products/${prodId}/reviews`);
         if (res.ok) {
@@ -1065,7 +1096,7 @@
             document.getElementById('detail-reviews-num').textContent = `${data.totalReviews} Đánh Giá`;
             document.getElementById('tab-review-count').textContent = data.totalReviews;
           }
-          loadProductReviews(currentProduct.id);
+          loadProductReviews(currentProduct.id, true);
         } else {
           window.showToast(data.message || 'Lỗi gửi đánh giá', 'error');
         }
@@ -1113,16 +1144,18 @@
       const related = all.filter(p => p.id !== curr.id && p.category === curr.category).slice(0, 4);
       const fallback = related.length ? related : all.filter(p => p.id !== curr.id).slice(0, 4);
 
+      const toThumb = (u) => (typeof window.getProductThumbUrl === 'function' ? window.getProductThumbUrl(u) : u);
       grid.innerHTML = fallback.map(p => {
         const pUrl = window.getProductUrl ? window.getProductUrl(p) : `/san-pham/${p.slug || p.id}`;
+        const pThumb = toThumb(p.image);
         return `
         <article class="product-card" data-id="${p.id}">
           <div class="product-thumb-wrap">
             <a href="${pUrl}" class="product-thumb-link">
-              <img src="${p.image}" alt="${p.title}" class="product-img" width="400" height="400" loading="lazy" decoding="async">
+              <img src="${pThumb}" alt="${p.title}" class="product-img" width="400" height="400" loading="lazy" decoding="async"${pThumb !== p.image ? ` onerror="this.onerror=null;this.src='${p.image}'"` : ''}>
             </a>
             <div class="product-quick-actions">
-              <a href="${pUrl}" class="btn-quick-view" style="width:100%; justify-content:center; text-decoration:none;">Xem Chi Tiết</a>
+              <a href="${pUrl}" class="btn-quick-view" aria-label="Xem chi tiết ${p.title}" style="width:100%; justify-content:center; text-decoration:none;">Xem Chi Tiết</a>
             </div>
           </div>
           <div class="product-info">
@@ -1143,9 +1176,9 @@
     document.addEventListener('DOMContentLoaded', async () => {
       await initDetailPage();
       if (currentProduct) {
-        loadProductReviews(currentProduct.id);
+        const toThumb = (u) => (typeof window.getProductThumbUrl === 'function' ? window.getProductThumbUrl(u) : u);
         // Sync mobile sticky bar
-        document.getElementById('sticky-thumb-img').src = currentProduct.image;
+        document.getElementById('sticky-thumb-img').src = toThumb(currentProduct.image);
         document.getElementById('sticky-title').textContent = currentProduct.title;
         document.getElementById('sticky-price').textContent = window.formatVND(currentProduct.price);
         document.getElementById('sticky-size-badge').textContent = 'Size ' + selectedSize;
@@ -1213,7 +1246,7 @@
     <!-- Drawer Header -->
     <div class="drawer-header">
       <a href="/" class="drawer-brand" onclick="window.closeMobileMenu()">
-        <img src="/assets/images/logo.png" alt="Logo" class="drawer-logo" width="40" height="40" loading="lazy">
+        <img src="/assets/images/logo-sm.webp" alt="Logo" class="drawer-logo" width="40" height="40" loading="lazy" decoding="async">
         <div class="drawer-brand-text">
           <span class="drawer-brand-name">NGUYENTU</span>
           <span class="drawer-brand-sub">FASHION • NINH BÌNH</span>

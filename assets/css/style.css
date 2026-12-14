@@ -19,6 +19,8 @@
   --text-light: #ffffff;
   
   --accent-red: #ff334b;
+  --accent-red-btn: #c81e36;
+  --accent-red-text: #ff8fa0;
   --accent-blue: #38bdf8;
   --accent-gold: #fbbf24;
   --accent-green: #34d399;
@@ -226,7 +228,7 @@ a.announcement-item:hover {
 }
 
 .badge-tag {
-  background: var(--accent-red);
+  background: var(--accent-red-btn);
   color: #fff;
   font-size: 0.6875rem;
   font-weight: 700;
@@ -469,7 +471,7 @@ a.announcement-item:hover {
 }
 
 .nav-badge.hot {
-  background: var(--accent-red);
+  background: var(--accent-red-btn);
   color: #fff;
 }
 
@@ -849,7 +851,7 @@ a.announcement-item:hover {
 }
 
 .circle-avatar-wrap.sale-badge {
-  background: var(--accent-red);
+  background: var(--accent-red-btn, #c81e36);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1015,7 +1017,7 @@ a.announcement-item:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--accent-red);
+  background: var(--accent-red-btn, #c81e36);
   color: #fff;
   font-size: 0.75rem;
   font-weight: 800;
@@ -1547,9 +1549,8 @@ a.announcement-item:hover {
 }
 
 @keyframes pulse-pin {
-  0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
-  70% { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
-  100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.18); opacity: 0.72; }
 }
 
 .pin-tooltip {
@@ -1612,7 +1613,7 @@ a.announcement-item:hover {
 .lookbook-card-spot {
   font-size: 0.6875rem;
   font-weight: 800;
-  color: var(--accent-red);
+  color: var(--accent-red-text, #ff8fa0);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -1784,9 +1785,9 @@ input[type=range]::-webkit-slider-thumb:active {
 }
 
 .fit-btn.active {
-  background: var(--accent-red);
+  background: var(--accent-red-btn, #c81e36);
   color: #ffffff;
-  box-shadow: 0 2px 10px rgba(255, 51, 75, 0.4);
+  box-shadow: 0 2px 10px rgba(200, 30, 54, 0.45);
 }
 
 .calc-result-box {
@@ -2378,7 +2379,7 @@ input[type=range]::-webkit-slider-thumb:active {
 
 .footer-desc {
   font-size: 0.875rem;
-  color: #9ca3af;
+  color: #d1d5db;
   line-height: 1.6;
   max-width: 320px;
   margin-bottom: 24px;
@@ -2422,7 +2423,7 @@ input[type=range]::-webkit-slider-thumb:active {
 
 .footer-links a {
   font-size: 0.875rem;
-  color: #9ca3af;
+  color: #d1d5db;
 }
 
 .footer-links a:hover {
@@ -2437,7 +2438,7 @@ input[type=range]::-webkit-slider-thumb:active {
   padding-top: 30px;
   border-top: 1px solid rgba(255,255,255,0.08);
   font-size: 0.8125rem;
-  color: #737373;
+  color: #cbd5e1;
 }
 
 /* ==========================================================================
@@ -3237,7 +3238,7 @@ input[type=range]::-webkit-slider-thumb:active {
   .product-card .product-prices .price-old,
   .catalog-layout .product-card .price-old {
     font-size: 0.6875rem !important; /* 11px nhỏ gọn */
-    color: rgba(255, 255, 255, 0.45) !important;
+    color: rgba(255, 255, 255, 0.72) !important;
     text-decoration: line-through !important;
     white-space: nowrap !important;
     display: inline-block !important;
@@ -4560,5 +4561,152 @@ input[type=range]::-webkit-slider-thumb:active {
 
   .quick-categories + .section-padding {
     padding-top: 18px !important;
+  }
+}
+
+/* ==========================================================================
+   PERFORMANCE & ACCESSIBILITY ENHANCEMENTS
+   ========================================================================== */
+.lookbook-section,
+.size-calc-section,
+.local-hub-section,
+.home-blog-section,
+.footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+.p-badge.badge-hot,
+.card-badges .badge-hot {
+  background: var(--accent-red-btn, #c81e36);
+  color: #ffffff;
+}
+
+.catalog-load-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.btn-load-more-catalog {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-load-more-catalog:hover {
+  background: var(--accent-red-btn, #c81e36);
+  border-color: var(--accent-red-btn, #c81e36);
+  transform: translateY(-2px);
+}
+
+/* Homepage Blog Grid (inlined here so index.html avoids loading pages.min.css) */
+.blog-grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.blog-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.blog-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.blog-card-thumb-wrap {
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: #2a050b;
+}
+
+.blog-card-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.blog-card:hover .blog-card-thumb-wrap img {
+  transform: scale(1.05);
+}
+
+.blog-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.blog-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.blog-card-badge {
+  color: var(--accent-red-text, #ff8fa0);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.blog-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.blog-card-excerpt {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.blog-card-readmore {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--accent-red-text, #ff8fa0);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (max-width: 992px) {
+  .blog-grid-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .blog-grid-container {
+    grid-template-columns: 1fr;
   }
 }

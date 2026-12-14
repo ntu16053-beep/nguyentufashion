@@ -257,8 +257,17 @@
     let isFlippedBack = false;
     let lastActiveDiscrete = -1;
     let wheelSnapTimer = null;
+    let isStageVisible = true;
+    let isMobileViewport = window.innerWidth <= 768;
+    let rafId = null;
 
     let domNodes = [];
+
+    function requestFrame() {
+      if (!rafId && isStageVisible) {
+        rafId = requestAnimationFrame(animate);
+      }
+    }
 
     function applyGarmentColor(itemIndex, tagIndex) {
       const item = activeItems[itemIndex];
@@ -313,7 +322,7 @@
               <img class="nt-garment-img front-img" src="${item.cutout}${ASSET_VER}" alt="${item.title}" width="320" height="380" loading="lazy" decoding="async" draggable="false" />
             </div>
             <div class="nt-garment-face back">
-              <img class="nt-garment-img back-img" src="${item.backCutout}${ASSET_VER}" alt="${item.title} - Mặt sau" width="320" height="380" loading="lazy" decoding="async" draggable="false" />
+              <img class="nt-garment-img back-img" data-src="${item.backCutout}${ASSET_VER}" alt="${item.title} - Mặt sau" width="320" height="380" loading="lazy" decoding="async" draggable="false" />
             </div>
           </div>
         `;
@@ -337,6 +346,7 @@
             exitInspectMode();
             setFlipSide(false);
             targetIndex = Math.round(targetIndex + stepDiff);
+            requestFrame();
           } else {
             toggleInspectMode();
           }
@@ -408,12 +418,19 @@
       const centerIdx = modIndex(targetIndex, activeItems.length);
       const centerNode = domNodes[centerIdx];
       if (centerNode) {
+        if (isFlippedBack) {
+          const backImg = centerNode.querySelector('.back-img');
+          if (backImg && !backImg.getAttribute('src') && backImg.dataset.src) {
+            backImg.setAttribute('src', backImg.dataset.src);
+          }
+        }
         centerNode.classList.toggle('is-flipped', isFlippedBack);
       }
       if (frontBtn && backBtn) {
         frontBtn.classList.toggle('active', !isFlippedBack);
         backBtn.classList.toggle('active', isFlippedBack);
       }
+      requestFrame();
     }
 
     function toggleInspectMode(forceState) {
@@ -427,6 +444,7 @@
           ? '<span>✕ Thu Nhỏ Về Giá Treo</span>'
           : '<span>🔍 Xem Chi Tiết &amp; Đổi Màu</span>';
       }
+      requestFrame();
     }
 
     function exitInspectMode() {
@@ -435,6 +453,7 @@
     }
 
     function animate() {
+      rafId = null;
       const len = activeItems.length;
       if (len > 0) {
         const diff = targetIndex - currentIndex;
@@ -446,8 +465,7 @@
         const targetSway = Math.max(-12, Math.min(12, -velocity * 34));
         swayAngle += (targetSway - swayAngle) * 0.22;
 
-        const isMobile = window.innerWidth <= 768;
-        const baseSpacing = isMobile ? 102 : 152;
+        const baseSpacing = isMobileViewport ? 102 : 152;
 
         const discreteCenter = modIndex(currentIndex, len);
         if (discreteCenter !== lastActiveDiscrete) {
@@ -500,7 +518,18 @@
         }
       }
 
-      requestAnimationFrame(animate);
+      const isSettled = !isDragging &&
+        Math.abs(targetIndex - currentIndex) < 0.001 &&
+        Math.abs(swayAngle) < 0.01 &&
+        Math.abs(velocity) < 0.001;
+
+      if (!isSettled && isStageVisible) {
+        rafId = requestAnimationFrame(animate);
+      } else if (isSettled) {
+        currentIndex = targetIndex;
+        swayAngle = 0;
+        velocity = 0;
+      }
     }
 
     let dragDistance = 0;
@@ -512,6 +541,7 @@
       lastPointerX = e.clientX;
       dragStartIndex = targetIndex;
       stage.setPointerCapture(e.pointerId);
+      requestFrame();
     });
 
     stage.addEventListener('pointermove', (e) => {
@@ -521,16 +551,18 @@
       const stepDx = e.clientX - lastPointerX;
       lastPointerX = e.clientX;
 
-      const sensitivity = window.innerWidth <= 768 ? 115 : 155;
+      const sensitivity = isMobileViewport ? 115 : 155;
       targetIndex = dragStartIndex - dx / sensitivity;
       currentIndex = targetIndex;
       velocity = -stepDx / sensitivity;
+      requestFrame();
     });
 
     function endDrag() {
       if (!isDragging) return;
       isDragging = false;
       targetIndex = Math.round(targetIndex - velocity * 1.5);
+      requestFrame();
     }
 
     stage.addEventListener('pointerup', endDrag);
@@ -547,10 +579,12 @@
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       const step = Math.max(-0.65, Math.min(0.65, delta * 0.0045));
       targetIndex += step;
+      requestFrame();
 
       clearTimeout(wheelSnapTimer);
       wheelSnapTimer = setTimeout(() => {
         targetIndex = Math.round(targetIndex);
+        requestFrame();
       }, 150);
     }, { passive: false });
 
@@ -559,6 +593,7 @@
         exitInspectMode();
         setFlipSide(false);
         targetIndex = Math.round(targetIndex) - 1;
+        requestFrame();
       });
     }
     if (nextBtn) {
@@ -566,6 +601,7 @@
         exitInspectMode();
         setFlipSide(false);
         targetIndex = Math.round(targetIndex) + 1;
+        requestFrame();
       });
     }
 
@@ -595,8 +631,12 @@
     const filterBtns = document.querySelectorAll('.nt-rack-filter-btn');
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
+        filterBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
         exitInspectMode();
 
         const cat = btn.dataset.rackCat;
@@ -608,11 +648,27 @@
         targetIndex = Math.floor(activeItems.length / 2);
         currentIndex = targetIndex;
         renderItems();
+        requestFrame();
       });
     });
 
+    window.addEventListener('resize', () => {
+      isMobileViewport = window.innerWidth <= 768;
+      requestFrame();
+    }, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      const rackObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          isStageVisible = entry.isIntersecting;
+          if (isStageVisible) requestFrame();
+        });
+      }, { rootMargin: '150px' });
+      rackObserver.observe(stage);
+    }
+
     renderItems();
-    requestAnimationFrame(animate);
+    animate();
   }
 
   if (document.readyState === 'loading') {

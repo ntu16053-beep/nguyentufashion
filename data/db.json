@@ -2344,6 +2344,16 @@
   },
   "contacts": [
     {
+      "id": "ct-1797065407950",
+      "name": "tu nguyễn",
+      "phone": "0342767002",
+      "email": "ntu16053@gmail.com",
+      "subject": "Tư vấn chọn size & phối đồ",
+      "message": "hàng lỗi",
+      "createdAt": "2026-12-12T08:50:07.950Z",
+      "status": "new"
+    },
+    {
       "id": "ct-1792393324147",
       "name": "Khách Hàng Test",
       "phone": "0988123456",
@@ -2355,6 +2365,172 @@
     }
   ],
   "articles": [
+    {
+      "id": "art-12",
+      "title": "6 Cách Phối Quần Jean Ống Rộng & Quần Âu Nam Cho Sinh Viên, Người Đi Làm",
+      "slug": "cach-phoi-quan-jean-ong-rong-va-quan-au-nam",
+      "metaTitle": "6 Cách Phối Quần Jean Ống Rộng & Quần Âu Nam Đẹp",
+      "metaDescription": "Gợi ý 6 công thức phối quần jean ống rộng streetwear và quần âu nam slimfit đen cực tôn dáng cho sinh viên, người đi làm tại Ninh Bình. Xem ngay!",
+      "category": "mix-match",
+      "categoryName": "Mẹo Phối Đồ",
+      "author": "Nguyen Tu Stylist",
+      "readTime": "6 phút đọc",
+      "views": 495,
+      "thumbnail": "assets/images/products/quan-jean-lv-xanh-monogram-dui.webp",
+      "excerpt": "Chỉ với 1 chiếc quần jean cá tính và 1 chiếc quần âu đen slimfit, bạn có thể biến hóa 6 phong cách từ giảng đường, công sở đến cafe cuối tuần.",
+      "relatedProducts": [
+        "nt-12",
+        "nt-13",
+        "nt-14",
+        "nt-15"
+      ],
+      "content": [
+        {
+          "type": "paragraph",
+          "html": "Trong tủ đồ nam hiện đại, chỉ cần sở hữu hai kiểu <a href=\"/danh-muc/quan-dai\">quần dài nam</a> chuẩn phom là <strong>quần jean ống suông/rộng</strong> và <strong>quần âu đen slimfit</strong>, bạn đã giải quyết được tới 90% tình huống mặc đẹp mỗi ngày."
+        },
+        {
+          "type": "aeo-box",
+          "label": "⚡ CÔNG THỨC PHỐI QUẦN JEAN ỐNG RỘNG & QUẦN ÂU NAM",
+          "text": "Quần jean ống rộng hợp phối cùng áo thun oversize hoặc áo khoác gió ngắn ngang hông (tỷ lệ 1/3 – 2/3), còn quần âu đen slimfit phối cùng áo thun minimal hoặc sơ mi trắng dài tay để giữ nét lịch lãm trẻ trung cho sinh viên và người đi làm."
+        },
+        {
+          "type": "heading",
+          "text": "Phần 1: 3 cách phối Quần Jean Streetwear cực cuốn cho sinh viên & dạo phố"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Jean Xanh Khói + Áo Thun Trắng + Jordan 1 Low:</strong> Phối <a href=\"/san-pham/quan-jean-louis-vuitton-xanh-khoi-dap-tui-monogram\">Quần Jean Xanh Khói Đắp Túi Monogram</a> với <a href=\"/san-pham/ao-thun-louis-vuitton-trang-classic-dap-van-chim-minimal\">áo thun trắng tối giản</a> và <a href=\"/san-pham/giay-sneaker-nike-air-jordan-1-low-midnight-navy\">Jordan 1 Low Navy</a> — công thức sạch sẽ, năng động mọi hoàn cảnh.",
+            "<strong>Jean Monogram Đen Trắng + Áo Khoác Gió Retro:</strong> Ghép <a href=\"/san-pham/quan-jean-louis-vuitton-monogram-denim-den-trang\">Quần Jean Monogram Đen Trắng</a> với <a href=\"/san-pham/ao-khoac-gio-fc-barcelona-retro-heritage-kem-phoi-soc-blaugrana\">áo khoác gió Barcelona Kem</a> để tạo độ tương phản cực bắt mắt.",
+            "<strong>Jean Graffiti Chữ + Áo Thun Trơn Tối Màu:</strong> Vì <a href=\"/san-pham/quan-jean-louis-vuitton-graffiti-hoa-tiet-chu-all-over\">Quần Jean Graffiti</a> đã rất nổi bật, bạn chỉ cần đi cùng áo thun trơn hoặc áo khoác denim đen là đủ chất."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "assets/images/products/quan-au-nam-den-slimfit.webp",
+          "caption": "Quần âu nam Nguyen Tu Slimfit đen co giãn — item linh hoạt bậc nhất từ công sở đến đi chơi"
+        },
+        {
+          "type": "heading",
+          "text": "Phần 2: 3 cách phối Quần Âu Đen Slimfit trẻ trung không hề bị già"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Quần Âu Đen + Áo Polo Cổ Bẻ Navy:</strong> Kết hợp <a href=\"/san-pham/quan-au-nam-nguyen-tu-slimfit-den-co-gian-cao-cap\">Quần Âu Slimfit Đen</a> với <a href=\"/san-pham/ao-thun-polo-louis-vuitton-co-be-xanh-navy-theu-logo-nguc\">Áo Polo Xanh Navy</a> và sneaker trắng đế thấp — gọn gàng, lịch thiệp cho người đi làm.",
+            "<strong>Quần Âu Đen + Sơ Mi Trắng Glitch Pixel (Bỏ ngoài quần):</strong> Trẻ trung, hiện đại với <a href=\"/san-pham/ao-so-mi-trang-dai-tay-louis-vuitton-logo-glitch-pixel\">Sơ Mi Trắng Logo Glitch Pixel</a> cho các buổi gặp đối tác hoặc thuyết trình.",
+            "<strong>Quần Âu Đen + Áo Khoác Nỉ Cổ Cao Beckenbauer:</strong> Phong cách Smart-Casual cực thịnh hành cho những ngày se lạnh."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "html": "Khám phá ngay toàn bộ mẫu <a href=\"/danh-muc/quan-dai\">Quần Jean &amp; Quần Âu Nam</a> tại Nguyen Tu Fashion — hỗ trợ giao hỏa tốc 2H Ninh Bình và <a href=\"/chinh-sach/doi-tra\">đổi size miễn phí trong 7 ngày</a>."
+        }
+      ],
+      "publishDate": "14/12/2026",
+      "createdAt": "2026-12-14T23:59:17+07:00",
+      "updatedAt": "2026-12-14T23:59:17+07:00",
+      "faqs": [
+        {
+          "q": "Quần âu đen slimfit đi với giày sneakers có hợp không?",
+          "a": "Rất hợp. Combo quần âu đen + áo thun trắng + Nike Air Force 1 hoặc Adidas Samba OG là công thức Smart-Casual được ưa chuộng nhất hiện nay."
+        },
+        {
+          "q": "Quần jean wash ống rộng nên chọn chiều dài ống như thế nào?",
+          "a": "Độ dài đẹp nhất là chạm nhẹ phần lưỡi gà giày sneakers, tránh để ống quần quét đất gây luộm thuộm."
+        },
+        {
+          "q": "Mua quần jean/quần âu online tại Nguyen Tu Fashion có bảng size eo chi tiết không?",
+          "a": "Có, các mẫu quần dài đều có đủ size 29 đến 34 theo số đo vòng eo và cân nặng thực tế."
+        }
+      ]
+    },
+    {
+      "id": "art-11",
+      "title": "Nam Cao 1m65 – 1m75 Mặc Áo Thun Oversize Size Gì Đẹp Không Bị Nuốt Dáng?",
+      "slug": "nam-1m65-1m75-mac-ao-thun-oversize-size-gi",
+      "metaTitle": "Nam 1m65 - 1m75 Mặc Áo Thun Oversize Size Gì Đẹp?",
+      "metaDescription": "Bí quyết chọn size áo thun oversize chuẩn dáng cho nam cao 1m65-1m75, nặng 55-75kg không bị luộm thuộm hay nuốt chiều cao. Kèm công cụ tính size tự động.",
+      "category": "guide",
+      "categoryName": "Cẩm Nang Chọn Size",
+      "author": "Nguyen Tu Stylist",
+      "readTime": "5 phút đọc",
+      "views": 510,
+      "thumbnail": "assets/images/products/ao-thun-lv-trang-classic-minimal.webp",
+      "excerpt": "Mặc áo thun oversize nhưng sợ trông bị lùn hoặc thùng thình? Xem ngay 3 nguyên tắc chọn chiều dài áo, độ trễ vai và size chuẩn cho vóc dáng nam Việt.",
+      "relatedProducts": [
+        "nt-21",
+        "nt-22",
+        "nt-24",
+        "nt-25"
+      ],
+      "content": [
+        {
+          "type": "paragraph",
+          "html": "Chiều cao <strong>1m65 – 1m75</strong> là vóc dáng phổ biến nhất của nam giới Việt Nam. Rất nhiều bạn thích phong cách <a href=\"/danh-muc/ao-thun\">áo thun streetwear oversize</a> nhưng lại e ngại mặc rộng quá sẽ bị \"nuốt dáng\" hoặc trông thấp đi. Thực tế, chỉ cần chọn đúng chiều dài thân áo và tỷ lệ quần đi kèm, áo oversize lại cực kỳ hack dáng."
+        },
+        {
+          "type": "aeo-box",
+          "label": "⚡ NAM 1M65 – 1M75 MẶC ÁO THUN OVERSIZE SIZE GÌ?",
+          "text": "Nam cao 1m65–1m75 nặng 55–65kg nên mặc áo thun oversize Size L để vai trễ gọn đẹp; nếu nặng 66–76kg hoặc thích dáng rộng hẳn theo style đường phố, hãy chọn Size XL và tránh áo dài quá 74cm để không bị nuốt dáng."
+        },
+        {
+          "type": "heading",
+          "text": "1. Bảng gợi ý size nhanh cho nam 1m65 – 1m75"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Cao 1m65 – 1m70, nặng 52 – 62kg:</strong> Chọn <strong>Size M</strong> cho dáng rộng vừa gọn gàng (boxy), hoặc <strong>Size L</strong> nếu thích vai trễ thùng kiểu đường phố.",
+            "<strong>Cao 1m70 – 1m75, nặng 62 – 72kg:</strong> <strong>Size L</strong> là lựa chọn hoàn hảo nhất — tay áo chạm gần khuỷu tay, vạt áo phủ ngang 1/2 khóa quần.",
+            "<strong>Cao 1m72 – 1m75, nặng 72 – 82kg:</strong> Chọn <strong>Size XL</strong> để phần ngực và bụng thoáng mát, không bị ôm lộ khuyết điểm."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "assets/images/products/ao-thun-lv-do-man-theu-hoa-floral.webp",
+          "caption": "Áo thun cotton 250gsm đứng phom giúp bờ vai vuông vức và giữ dáng đẹp cả ngày"
+        },
+        {
+          "type": "heading",
+          "text": "2. 3 quy tắc mặc áo oversize giúp trông cao hơn 3–5cm"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Chiều dài vạt áo không quá mông:</strong> Vạt áo lý tưởng chỉ nên dài ngang giữa túi quần sau để giữ tỷ lệ chân dài.",
+            "<strong>Ưu tiên vải dày 250gsm đứng phom:</strong> Các mẫu như <a href=\"/san-pham/ao-thun-louis-vuitton-trang-classic-dap-van-chim-minimal\">Áo Thun Trắng Classic Dập Vân Chìm</a> hay <a href=\"/san-pham/ao-thun-berluti-paris-trang-chu-ky-theu-noi-den\">Áo Thun Berluti Trắng</a> dùng vải cotton 2 chiều dày nên áo tự đứng dáng, không bị rủ sát người.",
+            "<strong>Phối quần gọn phần hông hoặc quần short trên gối:</strong> Ghép áo oversize với <a href=\"/danh-muc/quan-short\">quần short ngang gối</a> hoặc <a href=\"/danh-muc/quan-dai\">quần jean ống đứng</a> để cân đối tổng thể."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "3. Tự kiểm tra size trong 5 giây bằng Fit Advisor"
+        },
+        {
+          "type": "paragraph",
+          "html": "Bạn có thể kéo trực tiếp thanh chiều cao &amp; cân nặng tại <a href=\"/#size-calc\">Bảng Tính Size Streetwear</a> của Nguyen Tu Fashion để nhận đề xuất size theo đúng gu mặc (Ôm nhẹ / Vừa vặn / Oversize Rộng). Đừng quên xem thêm <a href=\"/bai-viet/huong-dan-chon-size-chuan-xac\">Hướng dẫn chọn size tổng hợp</a> trước khi đặt hàng nhé!"
+        }
+      ],
+      "publishDate": "13/12/2026",
+      "createdAt": "2026-12-13T22:41:51+07:00",
+      "updatedAt": "2026-12-13T22:41:51+07:00",
+      "faqs": [
+        {
+          "q": "Nam cao 1m67 nặng 56kg mặc size M hay size L?",
+          "a": "Chọn Size M nếu muốn gọn gàng dễ sơ vin, chọn Size L nếu thích vai rộng trễ nhẹ đúng vibe streetwear."
+        },
+        {
+          "q": "Làm sao mặc áo oversize mà chân vẫn trông dài hơn?",
+          "a": "Hãy chọn quần cạp vừa ngang rốn, phối áo màu sáng với quần tối màu và đi giày đế dày như Air Force 1 hoặc Jordan 1 Low."
+        },
+        {
+          "q": "Áo thun cotton 250gsm mặc mùa hè Ninh Bình có bị nóng không?",
+          "a": "Không, vải cotton 100% dệt thoáng khí giúp thấm mồ hôi tốt nhưng vẫn đủ độ dày để đứng form vai."
+        }
+      ]
+    },
     {
       "id": "art-10",
       "title": "Cách Chọn Size Giày Jordan 1 Low & Adidas Samba Chuẩn Chân Người Việt",
@@ -2378,6 +2554,11 @@
         {
           "type": "paragraph",
           "html": "Mua <strong>giày sneaker online</strong> điều khiến nhiều bạn phân vân nhất luôn là chọn đúng size để mang vừa êm chân mà không bị kích mũi hay tuột gót. Đặc biệt với 3 dòng giày bán chạy nhất tại <a href=\"/danh-muc/giay-sneaker\">Nguyen Tu Fashion Ninh Bình</a> là <strong>Nike Air Jordan 1 Low</strong>, <strong>Air Force 1</strong> và <strong>Adidas Samba OG</strong>, mỗi phom giày lại có độ ôm mũi khác nhau."
+        },
+        {
+          "type": "aeo-box",
+          "label": "⚡ CHỌN SIZE JORDAN 1 LOW & ADIDAS SAMBA CHUẨN NHẤT",
+          "text": "Với Nike Air Jordan 1 Low, chân thon chọn đúng size (True to size), chân bè ngang nên tăng +0.5 đến +1 size. Với Adidas Samba OG có mũi hẹp hơn, người Việt bàn chân bè ngang nên tăng +0.5 đến +1 size so với giày thể thao thường để không bị kích ngón út."
         },
         {
           "type": "heading",
@@ -2435,7 +2616,26 @@
       ],
       "publishDate": "12/12/2026",
       "createdAt": "2026-12-12T15:44:15+07:00",
-      "updatedAt": "2026-12-12T15:44:15+07:00"
+      "updatedAt": "2026-12-14T08:00:00+07:00",
+      "faqs": [
+        {
+          "q": "Bàn chân dài 25.5cm hơi bè ngang nên đi Jordan 1 Low và Samba size mấy?",
+          "a": "Chân dài 25.5cm chuẩn size 40.5–41; nếu chân hơi bè ngang, bạn nên chọn size 41 với Jordan 1 Low và cân nhắc size 41–42 với Adidas Samba OG."
+        },
+        {
+          "q": "Nên đo chiều dài bàn chân vào thời điểm nào trong ngày?",
+          "a": "Thời điểm chuẩn nhất là buổi chiều tối sau khi đi lại trong ngày vì bàn chân lúc này giãn nở tối đa; nhớ mang theo đôi tất bạn thường đi khi đo."
+        },
+        {
+          "q": "Đặt giày online tại Nguyen Tu Fashion đi bị chật có đổi size được không?",
+          "a": "Được. Chỉ cần thử giày trong nhà trên nền sạch, giữ nguyên hộp và tem tag, bạn được đổi size miễn phí trong vòng 7 ngày."
+        }
+      ],
+      "keywords": [
+        "cách chọn size giày jordan 1 low",
+        "cách chọn size adidas samba",
+        "bảng size giày sneakers"
+      ]
     },
     {
       "id": "art-09",
@@ -2462,6 +2662,11 @@
         {
           "type": "paragraph",
           "html": "Việc tìm một <strong>shop quần áo nam đẹp tại Ninh Bình</strong> vừa bắt kịp xu hướng streetwear mới nhất, vừa có sẵn đủ size để thử trực tiếp hoặc giao nhanh trong ngày trước đây không hề dễ. Đó chính là lý do <strong>Nguyen Tu Fashion</strong> xây dựng Showroom trải nghiệm tại <strong>Khánh Nhạc, Yên Khánh, Ninh Bình</strong> kết hợp hệ thống đặt hàng online hỏa tốc 2H toàn tỉnh."
+        },
+        {
+          "type": "aeo-box",
+          "label": "⚡ ĐỊA CHỈ SHOP QUẦN ÁO NAM UY TÍN TẠI YÊN KHÁNH, NINH BÌNH",
+          "text": "Nguyen Tu Fashion là showroom thời trang nam & streetwear uy tín tại Khánh Nhạc, Yên Khánh, Ninh Bình (Hotline 0342.767.002, mở cửa 08:30–22:00). Shop có hơn 50 mẫu áo thun, áo khoác, quần jean, sneakers đủ size, giao hỏa tốc 1–2H và đổi size miễn phí 7 ngày."
         },
         {
           "type": "heading",
@@ -2515,7 +2720,27 @@
             "<strong>Website chính thức:</strong> <a href=\"/\">https://www.nguyentufashion.online</a>"
           ]
         }
-      ]
+      ],
+      "faqs": [
+        {
+          "q": "Shop Nguyen Tu Fashion ở Khánh Nhạc có những dòng sản phẩm nào?",
+          "a": "Shop có đầy đủ 9 nhóm sản phẩm: Áo thun oversize 250gsm, Áo khoác gió & denim, Áo sơ mi, Quần jean/quần âu, Quần short, Bộ tracksuit, Giày sneakers, Mũ nón và Túi balo."
+        },
+        {
+          "q": "Ở các xã khác tại Yên Khánh hoặc TP. Ninh Bình đặt hàng bao lâu nhận được?",
+          "a": "Khách tại Khánh Nhạc và Yên Khánh nhận hàng trong 30–60 phút; khách ở TP. Ninh Bình, Hoa Lư, Tam Điệp nhận hỏa tốc trong 2 giờ."
+        },
+        {
+          "q": "Shop có hỗ trợ học sinh sinh viên tại Ninh Bình ưu đãi gì không?",
+          "a": "Có. Ngoài mã NINHBINH giảm 15% cho đơn từ 299K, shop còn có mã LUONGVANTUY giảm 20% cho học sinh sinh viên tại Ninh Bình."
+        }
+      ],
+      "keywords": [
+        "shop quần áo nam yên khánh ninh bình",
+        "shop thời trang nam khánh nhạc",
+        "mua quần áo nam ninh bình"
+      ],
+      "updatedAt": "2026-12-14T08:00:00+07:00"
     },
     {
       "id": "art-08",
@@ -2543,6 +2768,11 @@
         {
           "type": "paragraph",
           "html": "Một chiếc <strong>áo khoác streetwear đẹp</strong> là khoản đầu tư thông minh nhất trong tủ đồ nam vì chỉ cần khoác lên ngoài một chiếc áo thun basic là tổng thể đã nâng hạng ngay lập tức. Dưới đây là bài đánh giá khách quan <strong>Top 5 mẫu áo khoác bán chạy nhất</strong> trong danh mục <a href=\"/danh-muc/ao-khoac\">Áo Khoác Nam Nguyen Tu Fashion</a> năm 2026."
+        },
+        {
+          "type": "aeo-box",
+          "label": "⚡ TOP 5 ÁO KHOÁC GIÓ & RETRO ĐÁNG MUA NHẤT 2026",
+          "text": "Top 5 mẫu áo khoác nổi bật nhất 2026 tại Nguyen Tu Fashion gồm: (1) Áo khoác gió Argentina AFA 3 Sao, (2) Áo khoác FC Barcelona Retro Kem, (3) Áo khoác Adidas Khuy Tàu Tang Suit, (4) Áo nỉ Beckenbauer Kem Cacao, và (5) Áo khoác Denim LV Đen thêu logo."
         },
         {
           "type": "heading",
@@ -2605,7 +2835,27 @@
           "type": "paragraph",
           "html": "Chưa chắc mình mặc M, L hay XL? Kiểm tra ngay tại <a href=\"/#size-calc\">Bảng Tính Size tự động</a> hoặc ghé <a href=\"/contact\">Showroom Nguyen Tu Khánh Nhạc</a> thử trực tiếp cả 5 mẫu!"
         }
-      ]
+      ],
+      "faqs": [
+        {
+          "q": "Trong 5 mẫu áo khoác trên, mẫu nào chống gió và đi mưa nhẹ tốt nhất?",
+          "a": "Áo Khoác Gió Argentina AFA 3 Sao và FC Barcelona Retro sử dụng vải dù 2 lớp có lớp lót lưới, chống gió và trượt nước mưa phùn rất hiệu quả."
+        },
+        {
+          "q": "Áo khoác khuy tàu Tang Suit có khó phối đồ không?",
+          "a": "Rất dễ phối. Gam xám khói trung tính của áo giúp bạn mặc đẹp ngay khi đi cùng quần âu đen, quần jean đen hoặc giày sneakers trắng/đen."
+        },
+        {
+          "q": "Giá các mẫu áo khoác tại Nguyen Tu Fashion dao động khoảng bao nhiêu?",
+          "a": "Mức giá các mẫu áo khoác từ 470.000₫ đến 520.000₫, được áp dụng Freeship toàn Ninh Bình và có thể dùng thêm mã giảm giá NINHBINH (-15%)."
+        }
+      ],
+      "keywords": [
+        "top áo khoác gió streetwear 2026",
+        "review áo khoác gió nam",
+        "áo khoác gió ninh bình"
+      ],
+      "updatedAt": "2026-12-14T08:00:00+07:00"
     },
     {
       "id": "art-07",
@@ -2632,6 +2882,11 @@
         {
           "type": "paragraph",
           "html": "Trong 2 năm trở lại đây, <strong>Blokecore</strong> đã vượt ra khỏi sân cỏ để trở thành một trong những trào lưu streetwear được săn đón mạnh mẽ nhất của giới trẻ Việt Nam. Từ TikTok đến các góc cafe phố cổ, hình ảnh những chiếc <strong>áo khoác gió thể thao retro</strong> phối cùng <strong>quần jean ống rộng</strong> và <strong>giày Adidas Samba đế gum</strong> xuất hiện ở khắp mọi nơi."
+        },
+        {
+          "type": "aeo-box",
+          "label": "⚡ BLOKECORE LÀ GÌ? (TRẢ LỜI NGẮN)",
+          "text": "Blokecore là phong cách thời trang streetwear lấy cảm hứng từ áo đấu bóng đá và áo khoác gió đội tuyển thập niên 80–90 của người Anh, phối cùng quần jean ống suông và giày sneakers cổ thấp (như Adidas Samba) để tạo vẻ ngoài hoài cổ, năng động và đậm chất đường phố."
         },
         {
           "type": "heading",
@@ -2706,7 +2961,27 @@
           "type": "paragraph",
           "html": "Bạn có thể khám phá trọn bộ <a href=\"/danh-muc/ao-khoac\">Áo Khoác Gió Thể Thao</a>, <a href=\"/danh-muc/bo-the-thao\">Bộ Tracksuit</a> và <a href=\"/danh-muc/giay-sneaker\">Giày Sneakers</a> tại <strong>Nguyen Tu Fashion</strong>. Toàn bộ đơn hàng được <strong>đồng kiểm trước khi thanh toán</strong>, giao hỏa tốc 2H nội tỉnh Ninh Bình và <a href=\"/chinh-sach/doi-tra\">đổi size miễn phí trong 7 ngày</a>."
         }
-      ]
+      ],
+      "faqs": [
+        {
+          "q": "Blokecore khác gì với đồ mặc đi đá bóng thông thường?",
+          "a": "Đồ đá bóng thông thường phối với quần đùi và giày đinh, còn Blokecore kết hợp áo khoác gió/áo retro thể thao với quần jean denim, quần âu ống suông và giày sneakers lifestyle để mặc đi học, đi cafe."
+        },
+        {
+          "q": "Người không xem bóng đá có mặc phong cách Blokecore được không?",
+          "a": "Hoàn toàn được. Giới trẻ chọn Blokecore vì phom áo thoải mái, phối màu retro cực kỳ bắt mắt và tính ứng dụng cao trong mọi hoạt động hàng ngày."
+        },
+        {
+          "q": "Mẫu áo nào tiêu biểu nhất cho phong cách Blokecore tại Nguyen Tu Fashion?",
+          "a": "Hai mẫu bán chạy nhất là Áo Khoác Gió Adidas Argentina AFA 3 Sao Trắng và Áo Khoác Gió FC Barcelona Retro Kem phối sọc Blaugrana."
+        }
+      ],
+      "keywords": [
+        "blokecore là gì",
+        "cách phối đồ blokecore",
+        "áo khoác gió blokecore"
+      ],
+      "updatedAt": "2026-12-14T08:00:00+07:00"
     },
     {
       "id": "art-06",
@@ -2733,6 +3008,11 @@
         {
           "type": "paragraph",
           "html": "Ninh Bình không chỉ nổi tiếng với khung cảnh non nước Tràng An, Hang Múa mà còn là thiên đường check-in của giới trẻ tại <strong>Phố Cổ Hoa Lư</strong>, các quán cafe phong cách cổ điển và khu phố đêm TP. Ninh Bình. Để lên hình nổi bật mà vẫn di chuyển thoải mái cả ngày, việc chọn đúng trang phục theo bối cảnh cực kỳ quan trọng. Dưới đây là <strong>7 công thức outfit nam đi Ninh Bình</strong> được stylist của <a href=\"/\">Nguyen Tu Fashion</a> tuyển chọn."
+        },
+        {
+          "type": "aeo-box",
+          "label": "⚡ GỢI Ý NHANH OUTFIT ĐI CAFE PHỐ CỔ HOA LƯ",
+          "text": "Để chụp ảnh đẹp khi đi cafe phố cổ Hoa Lư Ninh Bình, bạn nên chọn trang phục sáng màu hoặc tông hoài cổ như áo khoác gió kem Barça Retro, sơ mi Hawaii xanh khói hoặc sơ mi trắng phối cùng quần jean suông và giày Adidas Samba OG."
         },
         {
           "type": "heading",
@@ -2807,7 +3087,27 @@
             "<strong>Cần đồ gấp ngay tại Ninh Bình?</strong> Đặt tại Nguyen Tu Fashion để nhận <a href=\"/chinh-sach/van-chuyen\">giao hỏa tốc 2H</a> tận khách sạn/nhà riêng và <a href=\"/chinh-sach/doi-tra\">đổi size miễn phí trong 7 ngày</a>."
           ]
         }
-      ]
+      ],
+      "faqs": [
+        {
+          "q": "Đi cafe phố cổ Hoa Lư buổi chiều tối nên mặc gì vừa đẹp vừa đỡ lạnh?",
+          "a": "Combo áo thun trắng basic bên trong kết hợp áo khoác gió kem retro hoặc áo khoác khuy tàu bên ngoài vừa lên hình sang trọng dưới ánh đèn lồng, vừa chắn gió hiệu quả."
+        },
+        {
+          "q": "Nên mang giày gì để đi bộ nhiều quanh khu phố cổ Hoa Lư và Tràng An?",
+          "a": "Giày Adidas Samba OG đế Gum hoặc Nike Air Jordan 1 Low với lớp đệm êm giúp bạn di chuyển thoải mái hàng giờ mà vẫn giữ tổng thể streetwear gọn gàng."
+        },
+        {
+          "q": "Nguyen Tu Fashion có giao đồ gấp trước khi đi cafe cuối tuần tại TP. Ninh Bình không?",
+          "a": "Có. Đơn hàng đặt tại TP. Ninh Bình và Hoa Lư được hỗ trợ giao hỏa tốc trong vòng 2 giờ từ 08:30 đến 21:00 mỗi ngày."
+        }
+      ],
+      "keywords": [
+        "outfit đi cafe phố cổ hoa lư",
+        "phối đồ đi chơi ninh bình",
+        "streetwear hoa lư"
+      ],
+      "updatedAt": "2026-12-14T08:00:00+07:00"
     },
     {
       "id": "art-01",
@@ -2817,43 +3117,111 @@
       "categoryName": "Xu Hướng Thời Trang",
       "author": "Nguyen Tu Stylist",
       "publishDate": "15/10/2026",
-      "readTime": "5 phút đọc",
+      "readTime": "6 phút đọc",
       "views": 1420,
       "thumbnail": "assets/images/products/ao-khoac-argentina-trang.webp",
       "excerpt": "Khám phá sự trỗi dậy mạnh mẽ của phong cách áo khoác gió thể thao Blokecore, quần túi hộp Parachute và xu hướng thời trang đường phố năng động dành cho giới trẻ.",
       "content": [
         {
           "type": "paragraph",
-          "text": "Thời trang đường phố (Streetwear) năm 2026 đang chứng kiến sự chuyển mình mạnh mẽ với sự giao thoa giữa tính ứng dụng thể thao (Blokecore) và tinh thần việt dã bụi bặm (Gorpcore). Giới trẻ không còn chỉ tìm kiếm những bộ cánh thời thượng mà còn đòi hỏi sự thoải mái, chất liệu thoáng khí cản gió và tính đa dụng trong mọi hoàn cảnh thời tiết."
+          "html": "Năm 2026 đánh dấu bước chuyển mình mạnh mẽ của thời trang đường phố (<strong>xu hướng streetwear 2026</strong>) khi tính ứng dụng cao gặp gỡ tinh thần thể thao hoài cổ. Tại <strong>Nguyen Tu Fashion Ninh Bình</strong>, giới trẻ không còn chỉ chọn đồ theo trào lưu ngắn hạn mà ưu tiên chất liệu bền bỉ, thoáng khí, đứng phom và dễ biến tấu trong nhiều hoàn cảnh từ đi học, đi làm đến check-in cafe phố cổ Hoa Lư."
+        },
+        {
+          "type": "aeo-box",
+          "label": "⚡ TÓM TẮT NHANH XU HƯỚNG STREETWEAR 2026",
+          "text": "5 xu hướng streetwear dẫn đầu năm 2026 gồm: (1) Blokecore phối áo khoác gió bóng đá retro, (2) Gorpcore với quần dù Parachute túi hộp, (3) Áo thun Oversize Cotton 250gsm in nổi, (4) Tracksuit đồng bộ phối sneakers cổ thấp đế Gum, và (5) Phụ kiện Denim Monogram tối giản."
         },
         {
           "type": "heading",
-          "text": "1. Blokecore - Sức hút bất tận từ áo thể thao & bóng đá"
+          "text": "1. Blokecore — Sức hút bất tận từ áo khoác gió & bóng đá retro"
         },
         {
           "type": "paragraph",
-          "text": "Lấy cảm hứng từ những chiếc áo khoác gió đội tuyển, áo đấu retro thập niên 90 và những đôi sneakers cổ điển, Blokecore đã nhanh chóng trở thành phong cách được giới trẻ Ninh Bình săn đón cuồng nhiệt. Những chiếc áo khoác gió phối sọc thể thao như Adidas Argentina AFA hay Barcelona Retro mang lại diện mạo vừa hoài cổ vừa tràn đầy năng lượng."
+          "html": "Lấy cảm hứng từ trang phục cổ động viên Anh thập niên 90, <strong>Blokecore</strong> bùng nổ trở lại nhờ khả năng kết hợp hoàn hảo giữa nét khỏe khoắn thể thao và vẻ thanh lịch đường phố. Những mẫu <a href=\"/san-pham/ao-khoac-gio-adidas-argentina-2024-25-afa-3-sao-trang\">Áo Khoác Gió Adidas Argentina AFA 3 Sao</a> hay <a href=\"/san-pham/ao-khoac-gio-fc-barcelona-retro-heritage-kem-phoi-soc-blaugrana\">Áo Khoác Gió Barça Retro</a> giúp người mặc nổi bật ngay lập tức khi phối cùng quần jean suông và giày Adidas Samba OG."
         },
         {
           "type": "image",
           "src": "assets/images/products/ao-khoac-argentina-trang.webp",
-          "caption": "Áo khoác gió thể thao retro - Must-have item của mọi tín đồ Blokecore"
+          "alt": "Áo khoác gió Adidas Argentina AFA 3 Sao trắng xu hướng Blokecore 2026",
+          "caption": "Áo khoác gió thể thao retro — Item trụ cột của phong cách Blokecore 2026"
         },
         {
           "type": "heading",
-          "text": "2. Parachute Pants & Cargo Pants - Phom dáng thùng phóng khoáng"
+          "text": "2. Gorpcore & Quần dù Parachute — Phóng khoáng trong từng chuyển động"
         },
         {
           "type": "paragraph",
-          "text": "Tạm biệt những chiếc quần bó sát gò bó, quần túi hộp chất vải dù parachute với dây rút thông minh ở gấu quần đang là biểu tượng của sự tự do. Bạn có thể biến tấu từ dáng suông rộng rãi sang dáng jogger bo gấu thể thao chỉ trong một nốt nhạc."
+          "html": "Khác với dáng quần skinny bó sát trước đây, trào lưu Gorpcore ưu tiên các chất liệu chống gió, trượt nước nhẹ và thiết kế dây rút thông minh. Tại danh mục <a href=\"/danh-muc/quan-dai\">Quần Dài Streetwear</a>, các dòng quần ống suông rộng và quần jean wash giúp cân bằng tỷ lệ cơ thể cực tốt cho nam giới cao từ 1m65 đến 1m80."
         },
         {
           "type": "heading",
-          "text": "3. Oversized Graphic Tee - Tuyên ngôn cá tính không lời"
+          "text": "3. Oversized Graphic Tee Cotton 250gsm — Tuyên ngôn cá tính"
         },
         {
           "type": "paragraph",
-          "text": "Áo thun form rộng tay lỡ với chất cotton 2 chiều 250gsm dày dặn, hình in lụa nổi bật mặt sau luôn là lựa chọn hàng đầu cho các buổi dạo phố, tụ tập bạn bè tại Cố Đô."
+          "html": "Một chiếc <a href=\"/danh-muc/ao-thun\">áo thun nam oversize</a> đúng chuẩn 2026 bắt buộc phải có định lượng vải từ <strong>250gsm</strong> trở lên, dệt cotton 2 chiều dày dặn để giữ phần vai trễ luôn vuông vức sau hàng chục lần giặt. Các họa tiết thêu nổi 3D và phác thảo nghệ thuật đang dần thay thế hình in decal dày bí."
+        },
+        {
+          "type": "heading",
+          "text": "4. Tracksuit đồng bộ & 5. Sneakers Retro đế Gum"
+        },
+        {
+          "type": "paragraph",
+          "html": "Thay vì mất hàng giờ suy nghĩ hôm nay mặc gì, giới trẻ Ninh Bình đang chuộng set <a href=\"/danh-muc/bo-the-thao\">Tracksuit thể thao</a> mặc trọn bộ hoặc tách lẻ phối cùng <a href=\"/danh-muc/giay-sneaker\">giày sneakers retro</a> như Samba OG đế Gum và Jordan 1 Low. Sự kết hợp này tạo nên tổng thể năng động, sang trọng nhưng vẫn cực kỳ thoải mái."
+        },
+        {
+          "type": "table",
+          "caption": "Bảng đối chiếu 5 phong cách Streetwear 2026 tại Nguyen Tu Fashion",
+          "headers": [
+            "Xu hướng 2026",
+            "Item trụ cột",
+            "Phối đồ gợi ý",
+            "Hoàn cảnh phù hợp"
+          ],
+          "rows": [
+            [
+              "Blokecore",
+              "Áo khoác gió đội tuyển, áo retro",
+              "Quần jean suông + Samba OG",
+              "Đi cafe, xem bóng đá, dạo phố"
+            ],
+            [
+              "Gorpcore",
+              "Áo khoác khuy tàu, quần dù",
+              "Áo thun 250gsm + Balo phượt",
+              "Du lịch Tràng An, đi phượt"
+            ],
+            [
+              "Quiet Streetwear",
+              "Áo thun trắng minimal, quần âu",
+              "Jordan 1 Low + Mũ lưỡi trai",
+              "Đi học, đi làm sáng tạo"
+            ],
+            [
+              "Retro Tracksuit",
+              "Bộ nỉ Argentina 3-Stripes",
+              "Giày trắng + Túi đeo chéo",
+              "Tập luyện, dạo phố cuối tuần"
+            ],
+            [
+              "Denim Monogram",
+              "Sơ mi Denim + Bucket Hat",
+              "Quần short đen + Sneaker",
+              "Hẹn hò, chụp lookbook"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Cách bắt nhịp xu hướng 2026 đúng chuẩn tại Ninh Bình"
+        },
+        {
+          "type": "ordered-list",
+          "items": [
+            "<strong>Chọn 1 item điểm nhấn (Hero Item):</strong> Ưu tiên 1 chiếc áo khoác gió Blokecore hoặc sơ mi Denim thay vì mặc quá nhiều chi tiết rườm rà cùng lúc.",
+            "<strong>Kiểm tra số đo trước khi đặt:</strong> Sử dụng <a href=\"/#size-calc\">Bảng Tính Size Streetwear</a> để chọn cỡ M, L, XL phù hợp chiều cao cân nặng.",
+            "<strong>Hoàn thiện bằng phụ kiện tối giản:</strong> Kết hợp thêm <a href=\"/danh-muc/mu-non\">mũ lưỡi trai</a> hoặc <a href=\"/danh-muc/tui-balo\">túi đeo chéo</a> đồng tông để tạo chiều sâu cho outfit."
+          ]
         }
       ],
       "relatedProducts": [
@@ -2862,7 +3230,29 @@
         "nt-03"
       ],
       "metaTitle": "Top 5 Xu Hướng Streetwear 2026: Blokecore & Gorpcore",
-      "metaDescription": "Cập nhật 5 xu hướng thời trang streetwear 2026 hot nhất giới trẻ Ninh Bình: áo khoác gió Blokecore, quần Parachute, áo thun oversize. Kèm gợi ý phối đồ thực tế."
+      "metaDescription": "Khám phá 5 xu hướng Streetwear 2026: Blokecore áo khoác gió, Parachute Pants, Oversize Tee 250gsm, Retro Tracksuit & Samba đế Gum tại Nguyen Tu Fashion.",
+      "keywords": [
+        "xu hướng streetwear 2026",
+        "blokecore",
+        "gorpcore",
+        "áo khoác gió thể thao",
+        "streetwear ninh bình"
+      ],
+      "updatedAt": "2026-12-14T08:00:00+07:00",
+      "faqs": [
+        {
+          "q": "Xu hướng streetwear 2026 phù hợp nhất với vóc dáng nam giới Việt Nam là gì?",
+          "a": "Blokecore và Quiet Streetwear (áo thun oversize 250gsm kết hợp quần ống đứng/suông vừa) là hai phong cách dễ mặc nhất cho nam cao 1m65–1m78 vì giúp cân đối tỷ lệ vai và kéo dài đôi chân."
+        },
+        {
+          "q": "Áo khoác gió Blokecore có mặc được vào thời tiết giao mùa ở Ninh Bình không?",
+          "a": "Rất phù hợp. Vải dù gió 2 lớp thoáng khí giúp cản gió lạnh buổi sáng sớm và tối muộn tại Ninh Bình nhưng không gây bí nóng khi di chuyển ban ngày."
+        },
+        {
+          "q": "Mua các mẫu streetwear hot trend 2026 ở đâu tại Ninh Bình được thử đồ trực tiếp?",
+          "a": "Bạn có thể ghé Showroom Nguyen Tu Fashion tại Khánh Nhạc, Yên Khánh, Ninh Bình (mở cửa 08:30–22:00) hoặc đặt online giao hỏa tốc 2H, đồng kiểm và đổi size miễn phí 7 ngày."
+        }
+      ]
     },
     {
       "id": "art-02",
@@ -2872,14 +3262,19 @@
       "categoryName": "Mẹo Phối Đồ",
       "author": "Tu Nguyen",
       "publishDate": "12/10/2026",
-      "readTime": "4 phút đọc",
+      "readTime": "5 phút đọc",
       "views": 980,
       "thumbnail": "assets/images/products/bo-the-thao-argentina-den.webp",
       "excerpt": "Hướng dẫn phối layer cực chất cho những ngày thời tiết se lạnh. Cách kết hợp màu sắc tương phản và chọn phụ kiện đi kèm để outfit của bạn luôn nổi bật.",
       "content": [
         {
           "type": "paragraph",
-          "text": "Thời tiết miền Bắc khi giao mùa luôn là cơ hội tuyệt vời để các bạn trẻ thể hiện kỹ năng phối đồ layer nhiều lớp. Một chiếc áo khoác gió vừa cản gió hiệu quả, vừa là điểm nhấn phong cách hoàn hảo."
+          "html": "Thời tiết miền Bắc khi giao mùa se lạnh là khoảng thời gian lý tưởng nhất để <strong>phối đồ áo khoác gió retro</strong> nhiều lớp (layering). Một chiếc áo khoác gió vừa cản gió hiệu quả khi chạy xe máy quanh Ninh Bình, vừa đóng vai trò \"chiếc khung\" giúp tổng thể trang phục trông gọn gàng, có gu và nam tính hơn hẳn."
+        },
+        {
+          "type": "aeo-box",
+          "label": "⚡ CÔNG THỨC PHỐI ÁO KHOÁC GIÓ RETRO CHUẨN ĐẸP",
+          "text": "Để phối áo khoác gió retro đẹp và không bị luộm thuộm, hãy áp dụng quy tắc tương phản Trên Rộng – Dưới Gọn (Oversized Jacket + Straight Pants) kết hợp bảng màu 60-30-10 (60% màu trung tính, 30% màu áo khoác chủ đạo, 10% điểm nhấn từ sneakers hoặc mũ)."
         },
         {
           "type": "heading",
@@ -2887,7 +3282,13 @@
         },
         {
           "type": "paragraph",
-          "text": "Nếu bạn mặc một chiếc áo khoác gió phom rộng vai trễ, hãy kết hợp với một chiếc quần ống suông vừa vặn hoặc quần nỉ jogger để tạo tỉ lệ cơ thể cân đối, tránh cảm giác rườm rà luộm thuộm."
+          "html": "Đặc trưng của <a href=\"/danh-muc/ao-khoac\">áo khoác gió retro</a> là phần vai trễ và thân áo hơi phồng nhẹ tạo cảm giác khỏe khoắn. Vì vậy, phần thân dưới nên ưu tiên quần ống suông đứng hoặc <a href=\"/san-pham/quan-au-nam-nguyen-tu-slimfit-den-co-gian-cao-cap\">quần âu đen slimfit</a> để giữ trục dọc gọn gàng, tránh mặc quần quá thụng gây cảm giác thấp người."
+        },
+        {
+          "type": "image",
+          "src": "assets/images/products/ao-khoac-barca-retro.webp",
+          "alt": "Áo khoác gió FC Barcelona Retro kem phối sọc dễ layer cùng áo thun trắng",
+          "caption": "Áo khoác gió gam màu kem vintage cực kỳ dễ áp dụng quy tắc phối màu 60-30-10"
         },
         {
           "type": "heading",
@@ -2895,7 +3296,59 @@
         },
         {
           "type": "paragraph",
-          "text": "Hãy giữ 60% gam màu trung tính (đen, trắng, xám khói), 30% màu bổ trợ và 10% điểm nhấn rực rỡ từ đôi giày sneaker hoặc chiếc mũ lưỡi trai cá tính."
+          "html": "Nguyên tắc vàng của stylist giúp bạn không bao giờ bị \"lòe loẹt\" khi chọn đồ màu sắc: giữ <strong>60%</strong> diện tích trang phục ở các tông an toàn (đen, trắng, kem, xanh navy), <strong>30%</strong> cho màu đặc trưng của áo khoác (như đỏ rượu Blaugrana hay nâu cacao Beckenbauer), và <strong>10%</strong> cuối cùng là điểm nhấn từ đôi <a href=\"/danh-muc/giay-sneaker\">giày sneakers</a> hoặc mũ lưỡi trai."
+        },
+        {
+          "type": "heading",
+          "text": "4 công thức layer áo khoác gió retro đẹp nhất cho giới trẻ Ninh Bình"
+        },
+        {
+          "type": "table",
+          "caption": "Gợi ý 4 set phối đồ áo khoác gió retro theo từng bối cảnh",
+          "headers": [
+            "Set đồ",
+            "Áo trong & Áo khoác",
+            "Quần & Giày đi kèm",
+            "Hiệu ứng thị giác"
+          ],
+          "rows": [
+            [
+              "Set 1: Cafe Phố Cổ",
+              "Áo thun trắng basic + Khoác Barça Retro Kem",
+              "Quần jean xanh khói + Adidas Samba OG",
+              "Trẻ trung, sáng da, lên ảnh cực nét"
+            ],
+            [
+              "Set 2: Hẹn hò tối",
+              "Áo thun đen + Khoác Adidas Khuy Tàu Xám Khói",
+              "Quần âu đen slimfit + Jordan 1 Low Navy",
+              "Lịch lãm, pha nét Á Đông hiện đại"
+            ],
+            [
+              "Set 3: Năng động",
+              "Áo thun basic + Khoác gió Argentina 3 Sao",
+              "Quần short dù đen + Nike Heritage 86",
+              "Thể thao Blokecore chuẩn châu Âu"
+            ],
+            [
+              "Set 4: Thu Đông ấm áp",
+              "Hoodie/Áo nỉ mỏng + Khoác Beckenbauer Kem Cacao",
+              "Quần jean đen + Jordan 1 Low Bordeaux",
+              "Ấm áp, tôn dáng, đậm chất vintage"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "3 lỗi sai cần tránh khi mặc áo khoác gió retro"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Chọn áo quá dài trùm qua mông:</strong> Khiến lưng trông dài và chân ngắn đi rõ rệt; độ dài đẹp nhất là ngang xương hông trên.",
+            "<strong>Mặc layer quá 3 lớp dày:</strong> Áo khoác gió retro đẹp nhất khi khoác ngoài 1 lớp <a href=\"/danh-muc/ao-thun\">áo thun cotton 250gsm</a> cổ tròn vừa vặn.",
+            "<strong>Bỏ qua phần cổ áo và khóa kéo:</strong> Kéo khóa cao 2/3 ngực hoặc mở phanh tự nhiên để lộ đường viền cổ áo thun bên trong giúp tạo lớp chiều sâu tinh tế."
+          ]
         }
       ],
       "relatedProducts": [
@@ -2903,8 +3356,29 @@
         "nt-04",
         "nt-05"
       ],
-      "metaTitle": "Cách Phối Đồ Áo Khoác Gió Retro & Quần Suông Ninh Bình",
-      "metaDescription": "Bí quyết phối áo khoác gió thể thao retro với quần suông và sneakers chuẩn quy tắc 60-30-10 giúp bạn nổi bật khi đi cafe, dạo phố cổ Hoa Lư Ninh Bình."
+      "metaTitle": "Bí Quyết Phối Đồ Áo Khoác Gió Retro Chuẩn Vibe Ninh Bình",
+      "metaDescription": "Hướng dẫn phối đồ áo khoác gió retro Blokecore theo quy tắc 60-30-10 và tương phản phom dáng. Gợi ý 4 outfit đi chơi, đi cafe cực chất tại Ninh Bình.",
+      "keywords": [
+        "phối đồ áo khoác gió retro",
+        "cách phối áo khoác gió nam",
+        "phối màu 60-30-10",
+        "áo khoác retro ninh bình"
+      ],
+      "updatedAt": "2026-12-14T08:00:00+07:00",
+      "faqs": [
+        {
+          "q": "Mặc áo khoác gió retro bên trong nên chọn áo gì để không bị cộm?",
+          "a": "Lựa chọn tốt nhất là áo thun cotton cổ tròn dày vừa (220–250gsm) màu trắng, kem hoặc đen trơn; cổ bo dày giúp giữ phom đẹp kể cả khi mở khóa áo khoác."
+        },
+        {
+          "q": "Người gầy cao có mặc được áo khoác gió retro phom rộng không?",
+          "a": "Rất hợp. Chất liệu gió 2 lớp tạo độ phồng nhẹ ở cầu vai giúp thân trên trông đầy đặn và cân đối hơn rõ rệt."
+        },
+        {
+          "q": "Nguyen Tu Fashion có giao áo khoác gió nhanh trong ngày tại Ninh Bình không?",
+          "a": "Có. Đơn hàng tại Khánh Nhạc, Yên Khánh và TP. Ninh Bình được hỗ trợ giao hỏa tốc 1–2 giờ, miễn phí ship đơn từ 299K và hỗ trợ đổi size miễn phí 7 ngày."
+        }
+      ]
     },
     {
       "id": "art-03",
@@ -2914,30 +3388,106 @@
       "categoryName": "Cẩm Nang Chọn Size",
       "author": "CSKH Nguyen Tu",
       "publishDate": "08/10/2026",
-      "readTime": "3 phút đọc",
+      "readTime": "5 phút đọc",
       "views": 2150,
       "thumbnail": "assets/images/showroom-flagship-ninhbinh.webp",
       "excerpt": "Đừng lo lắng khi mua sắm online! Bảng quy đổi chiều cao cân nặng chuẩn xác 99% giúp bạn luôn chọn được form áo tôn dáng nhất ngay lần mua đầu tiên.",
       "content": [
         {
           "type": "paragraph",
-          "text": "Một trong những nỗi lo lớn nhất của khách hàng khi mua sắm thời trang trực tuyến là việc chọn nhầm size áo quần. Tại Nguyen Tu Fashion, toàn bộ sản phẩm đều được may theo thông số chuẩn form giới trẻ Việt Nam với độ co giãn và rũ dáng tối ưu."
+          "html": "Nỗi băn khoăn lớn nhất khi mua quần áo online là sợ mặc bị chật nách, ngắn tay hoặc rộng thùng thình mất dáng. Hiểu rõ tâm lý đó, <strong>Nguyen Tu Fashion</strong> xây dựng hướng dẫn chọn size chi tiết dựa trên hàng nghìn đơn hàng thực tế của khách hàng Việt Nam, kết hợp cùng công cụ <a href=\"/#size-calc\">Bảng Tính Size Streetwear Tự Động</a> ngay trên trang chủ."
+        },
+        {
+          "type": "aeo-box",
+          "label": "⚡ QUY TẮC CHỌN SIZE NHANH TẠI NGUYEN TU FASHION",
+          "text": "Áo streetwear tại Nguyen Tu Fashion có phom suông chuẩn người Việt: Size M (1m58–1m68, 48–58kg), Size L (1m68–1m75, 58–68kg), Size XL (1m74–1m82, 68–78kg), Size XXL (trên 1m78, 78–92kg). Nếu thích mặc oversize rộng rủ vai, hãy tăng thêm 1 size."
         },
         {
           "type": "heading",
-          "text": "Bảng size chuẩn theo chiều cao & cân nặng"
+          "text": "Bảng size chuẩn theo chiều cao & cân nặng (Áo Thun, Sơ Mi, Áo Khoác)"
         },
         {
           "type": "paragraph",
-          "text": "• Size M: Dành cho chiều cao từ 1m55 - 1m68, cân nặng 48kg - 58kg (Vừa vặn thoải mái)\n• Size L: Dành cho chiều cao từ 1m65 - 1m75, cân nặng 58kg - 70kg (Chuẩn streetwear oversize nhẹ)\n• Size XL: Dành cho chiều cao từ 1m72 - 1m82, cân nặng 70kg - 82kg (Form thụng rộng rãi cá tính)\n• Size XXL: Dành cho chiều cao trên 1m78, cân nặng 80kg - 95kg."
+          "html": "Bảng thông số dưới đây áp dụng cho cả nhóm <a href=\"/danh-muc/ao-thun\">Áo Thun Oversize</a>, <a href=\"/danh-muc/ao-so-mi\">Áo Sơ Mi</a> và <a href=\"/danh-muc/ao-khoac\">Áo Khoác Gió</a>:"
+        },
+        {
+          "type": "table",
+          "caption": "Bảng quy đổi size áo chuẩn form người Việt (Sai số ±1–2cm)",
+          "headers": [
+            "Size",
+            "Chiều cao gợi ý",
+            "Cân nặng gợi ý",
+            "Rộng vai / Dài áo (cm)",
+            "Dáng mặc khuyến nghị"
+          ],
+          "rows": [
+            [
+              "M",
+              "1m58 – 1m68",
+              "48 – 58 kg",
+              "Vai 50 / Dài 70",
+              "Vừa vặn gọn gàng, tôn dáng"
+            ],
+            [
+              "L",
+              "1m68 – 1m75",
+              "58 – 68 kg",
+              "Vai 52 / Dài 72",
+              "Suông thoải mái, phổ biến nhất"
+            ],
+            [
+              "XL",
+              "1m74 – 1m82",
+              "68 – 78 kg",
+              "Vai 54 / Dài 74",
+              "Oversize rủ vai chuẩn streetwear"
+            ],
+            [
+              "XXL",
+              "1m78 – 1m88",
+              "78 – 92 kg",
+              "Vai 56 / Dài 76",
+              "Rộng rãi tối đa, che khuyết điểm"
+            ]
+          ]
         },
         {
           "type": "heading",
-          "text": "Đặc quyền đổi size 7 ngày miễn phí tại Ninh Bình"
+          "text": "Cách đo 3 thông số tại nhà để chọn size chính xác 99%"
+        },
+        {
+          "type": "ordered-list",
+          "items": [
+            "<strong>Đo chiếc áo bạn đang mặc đẹp nhất:</strong> Trải phẳng chiếc áo lên bàn, đo chiều ngang ngực (dưới nách 2cm) và chiều dài từ cổ vai xuống gấu áo.",
+            "<strong>Đối chiếu theo ưu tiên chiều cao hay cân nặng:</strong> Nếu có bụng hoặc vai rộng ngang, hãy chọn theo cân nặng; nếu dáng mảnh cao, ưu tiên chọn theo chiều cao để áo không bị cộc.",
+            "<strong>Kiểm tra gu mặc cá nhân:</strong> Thích mặc gọn khi đi làm với <a href=\"/danh-muc/quan-dai\">quần âu</a> thì giữ đúng size; thích phối layer hoặc mặc giấu quần streetwear hãy tăng +1 size."
+          ]
+        },
+        {
+          "type": "image",
+          "src": "assets/images/showroom-flagship-ninhbinh.webp",
+          "alt": "Showroom Nguyen Tu Fashion Khánh Nhạc Ninh Bình hỗ trợ thử đồ và đổi size trực tiếp",
+          "caption": "Khách hàng có thể thử trực tiếp tại Showroom Khánh Nhạc hoặc dùng dịch vụ đổi size tận nhà 7 ngày"
+        },
+        {
+          "type": "heading",
+          "text": "Bảng chọn size Quần Jean, Quần Âu & Giày Sneakers"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Quần Jean / Quần Âu (Size 29–34):</strong> Size 29 (eo 74–76cm, 50–56kg), Size 30 (eo 77–79cm, 57–63kg), Size 31 (eo 80–82cm, 64–70kg), Size 32 (eo 83–85cm, 71–77kg), Size 34 (eo 86–90cm, 78–86kg).",
+            "<strong>Quần Short (Size M–XXL):</strong> Cạp chun co giãn dây rút linh hoạt ±4cm vòng bụng, chọn cùng size áo.",
+            "<strong>Giày Sneakers (Size 39–43):</strong> Đo chiều dài bàn chân từ gót đến đầu ngón dài nhất; xem chi tiết tại <a href=\"/bai-viet/cach-chon-size-giay-jordan-1-low-adidas-samba\">Hướng dẫn chọn size giày Jordan 1 Low &amp; Adidas Samba</a>."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Đặc quyền đổi size 7 ngày miễn phí tại Ninh Bình & Toàn quốc"
         },
         {
           "type": "paragraph",
-          "text": "Nếu nhận hàng mà không vừa ý hoặc muốn đổi size rộng/chật hơn, shipper Nguyen Tu Fashion sẽ đến tận nhà đổi size mới cho bạn trong vòng 24H mà bạn không cần phải ra bưu cục gửi hàng."
+          "html": "Dù bạn đặt online hay mua tặng người thân, <strong>Nguyen Tu Fashion</strong> luôn bảo vệ quyền lợi tối đa: 100% đơn hàng được <strong>đồng kiểm trước khi thanh toán</strong> và hỗ trợ <a href=\"/chinh-sach/doi-tra\">đổi size miễn phí trong 7 ngày</a> (chỉ cần giữ nguyên tem mác, chưa giặt tẩy). Tại Ninh Bình, shipper giao hàng đổi tận nơi chỉ trong 2–4 giờ."
         }
       ],
       "relatedProducts": [
@@ -2945,8 +3495,29 @@
         "nt-03",
         "nt-06"
       ],
-      "metaTitle": "Hướng Dẫn Chọn Size Áo Quần Streetwear Chuẩn Theo Kg",
-      "metaDescription": "Bảng hướng dẫn chọn size áo thun oversize, áo khoác gió, quần jean & sneaker theo chiều cao cân nặng chính xác tại Nguyen Tu Fashion Ninh Bình. Đổi size 7 ngày."
+      "metaTitle": "Hướng Dẫn Chọn Size Chuẩn Xác Tại Nguyen Tu Fashion (M–XXL)",
+      "metaDescription": "Bảng quy đổi size áo thun oversize, áo khoác gió, quần jean và giày sneakers chuẩn xác 99% theo chiều cao cân nặng tại Nguyen Tu Fashion Ninh Bình.",
+      "keywords": [
+        "bảng size áo thun oversize",
+        "cách chọn size streetwear",
+        "bảng size nguyen tu fashion",
+        "đổi size miễn phí 7 ngày"
+      ],
+      "updatedAt": "2026-12-14T08:00:00+07:00",
+      "faqs": [
+        {
+          "q": "Cao 1m70 nặng 62kg nên mặc áo thun oversize size M hay L?",
+          "a": "Với chiều cao 1m70 và cân nặng 62kg, Size L sẽ cho độ rũ vai đẹp chuẩn streetwear; nếu bạn thích mặc ôm gọn hơn để sơ vin hoặc mặc cùng quần âu thì chọn Size M."
+        },
+        {
+          "q": "Mua online mặc không vừa có được đổi size tận nhà không?",
+          "a": "Có. Trong vòng 7 ngày kể từ khi nhận hàng (còn nguyên tem mác, chưa qua giặt), bạn chỉ cần nhắn Zalo 0342.767.002 để shipper mang size mới đến đổi tận nơi."
+        },
+        {
+          "q": "Làm sao để kiểm tra size nhanh nhất trước khi bấm đặt hàng?",
+          "a": "Bạn hãy kéo thanh trượt chiều cao và cân nặng ở Bảng Tính Size Streetwear trên trang chủ hoặc dùng nút Bảng tính size ngay trong trang chi tiết từng sản phẩm."
+        }
+      ]
     },
     {
       "id": "art-04",
@@ -2956,27 +3527,90 @@
       "categoryName": "Cửa Hàng & Không Gian",
       "author": "Nguyen Tu Team",
       "publishDate": "01/10/2026",
-      "readTime": "4 phút đọc",
+      "readTime": "5 phút đọc",
       "views": 1820,
       "thumbnail": "assets/images/showroom-flagship-ninhbinh.webp",
       "excerpt": "Tọa lạc tại vị trí đắc địa Khánh Nhạc - Ninh Bình, showroom mang phong cách kiến trúc công nghiệp hiện đại, là điểm hẹn check-in và mua sắm lý tưởng của giới trẻ.",
       "content": [
         {
           "type": "paragraph",
-          "text": "Showroom Nguyen Tu Fashion tại Khánh Nhạc, Yên Khánh, Ninh Bình tự hào là một trong những không gian thời trang đường phố được đầu tư bài bản và hiện đại bậc nhất khu vực. Với diện tích trưng bày thoáng đãng cùng hệ thống ánh sáng chuẩn studio, mọi góc tại cửa hàng đều có thể trở thành background sống ảo cực chất."
+          "html": "Không chỉ dừng lại ở một cửa hàng trực tuyến, <strong>Nguyen Tu Fashion (EST. 2026)</strong> đầu tư bài bản không gian vật lý ngay tại <strong>Khánh Nhạc, Yên Khánh, Ninh Bình</strong>. Đây là điểm hẹn quen thuộc của cộng đồng yêu thích thời trang đường phố, nơi bạn có thể trực tiếp chạm tay vào từng thớ vải cotton 250gsm, kiểm tra đường thêu 3D và thử hàng chục phối đồ thực tế."
+        },
+        {
+          "type": "aeo-box",
+          "label": "⚡ THÔNG TIN SHOWROOM NGUYEN TU FASHION NINH BÌNH",
+          "text": "Showroom Nguyen Tu Fashion tọa lạc tại Khánh Nhạc, huyện Yên Khánh, tỉnh Ninh Bình; mở cửa từ 08:30 đến 22:00 tất cả các ngày trong tuần. Cửa hàng trưng bày hơn 50 mẫu áo thun, áo khoác gió, quần jean, tracksuit và sneakers đủ size, hỗ trợ thử đồ tại chỗ và giao hỏa tốc 2H toàn tỉnh."
+        },
+        {
+          "type": "heading",
+          "text": "Không gian trải nghiệm & thử đồ chuẩn studio tại Khánh Nhạc"
+        },
+        {
+          "type": "paragraph",
+          "html": "Showroom được thiết kế theo phong cách dark-luxury kết hợp đèn rọi studio giúp màu sắc vải và đường nét hình in hiện lên trung thực nhất. Hệ thống giá treo trưng bày khoa học từ <a href=\"/danh-muc/ao-khoac\">áo khoác gió Blokecore</a>, <a href=\"/danh-muc/ao-so-mi\">sơ mi denim</a> đến kệ <a href=\"/danh-muc/giay-sneaker\">sneakers</a> giúp bạn dễ dàng ướm thử trọn bộ outfit chỉ trong 10 phút."
         },
         {
           "type": "image",
           "src": "assets/images/showroom-flagship-ninhbinh.webp",
-          "caption": "Toàn cảnh không gian showroom thời trang Nguyen Tu Fashion Khánh Nhạc"
+          "alt": "Không gian trưng bày sản phẩm tại Showroom Nguyen Tu Fashion Khánh Nhạc Ninh Bình",
+          "caption": "Toàn cảnh Showroom Nguyen Tu Fashion tại Khánh Nhạc, Yên Khánh, Ninh Bình"
         },
         {
           "type": "heading",
-          "text": "Trải nghiệm thử đồ riêng tư & tư vấn chuyên nghiệp"
+          "text": "4 lý do giới trẻ Ninh Bình chọn mua sắm tại Showroom Nguyen Tu"
+        },
+        {
+          "type": "list",
+          "items": [
+            "<strong>Thử form thực tế, không lo lệch size:</strong> Có sẵn đủ cỡ M, L, XL, XXL và size quần 29–34, giày 39–43 để bạn so sánh trực tiếp trước gương toàn thân.",
+            "<strong>Stylist tư vấn phối đồ 1-1:</strong> Hỗ trợ gợi ý cách phối màu, chọn phụ kiện hợp dáng người đi học, đi tiệc hay chụp ảnh du lịch Ninh Bình.",
+            "<strong>Giá niêm yết minh bạch & nhiều ưu đãi địa phương:</strong> Áp dụng mã <code>NINHBINH</code> giảm 15% và mã <code>LUONGVANTUY</code> giảm 20% cho học sinh – sinh viên.",
+            "<strong>Thanh toán linh hoạt COD & VietQR:</strong> Mua tại quầy hoặc đặt trước trên web rồi qua lấy cực kỳ tiện lợi."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Dịch vụ giao hàng hỏa tốc 2H cho khách ở xa trong tỉnh"
         },
         {
           "type": "paragraph",
-          "text": "Phòng thử đồ rộng rãi với gương nịnh dáng toàn thân ánh sáng vàng ấm, cùng đội ngũ stylist trẻ trung nhiệt tình sẽ tư vấn giúp bạn tìm được set đồ ưng ý nhất."
+          "html": "Nếu bạn ở TP. Ninh Bình, Hoa Lư, Tam Điệp hay Kim Sơn mà chưa tiện ghé trực tiếp showroom, chỉ cần đặt hàng tại <a href=\"/products\">trang Sản Phẩm</a> hoặc nhắn Zalo <a href=\"tel:0342767002\">0342.767.002</a>. Đội ngũ giao hàng nội tỉnh xuất phát từ Khánh Nhạc sẽ giao tận tay trong vòng <strong>1–2 giờ</strong>, cho phép mở hộp đồng kiểm và đổi size miễn phí tại nhà trong 7 ngày."
+        },
+        {
+          "type": "table",
+          "caption": "Thời gian di chuyển & giao hỏa tốc từ Showroom Khánh Nhạc",
+          "headers": [
+            "Khu vực tại Ninh Bình",
+            "Thời gian giao hỏa tốc",
+            "Phí ship đơn từ 299K",
+            "Hỗ trợ đồng kiểm"
+          ],
+          "rows": [
+            [
+              "Khánh Nhạc & Yên Khánh",
+              "30 – 60 phút",
+              "Miễn phí (0₫)",
+              "Có, kiểm tra trước trả tiền"
+            ],
+            [
+              "TP. Ninh Bình & Hoa Lư",
+              "1 – 2 giờ",
+              "Miễn phí (0₫)",
+              "Có, kiểm tra trước trả tiền"
+            ],
+            [
+              "Tam Điệp, Yên Mô, Kim Sơn",
+              "2 – 4 giờ trong ngày",
+              "Miễn phí (0₫)",
+              "Có, kiểm tra trước trả tiền"
+            ],
+            [
+              "Gia Viễn, Nho Quan & Tỉnh khác",
+              "Trong ngày / 1–3 ngày COD",
+              "Miễn phí (0₫)",
+              "Có, đồng kiểm toàn quốc"
+            ]
+          ]
         }
       ],
       "relatedProducts": [
@@ -2984,8 +3618,29 @@
         "nt-05",
         "nt-01"
       ],
-      "metaTitle": "Showroom Nguyen Tu Fashion Khánh Nhạc Ninh Bình Có Gì?",
-      "metaDescription": "Khám phá không gian mua sắm streetwear hiện đại tại Showroom Nguyen Tu Fashion Khánh Nhạc, Yên Khánh, Ninh Bình. Thử đồ miễn phí, mở cửa 08:30-22:00 hàng ngày."
+      "metaTitle": "Khám Phá Showroom Nguyen Tu Fashion Khánh Nhạc Ninh Bình",
+      "metaDescription": "Ghé thăm Showroom Nguyen Tu Fashion tại Khánh Nhạc, Yên Khánh, Ninh Bình. Không gian mua sắm streetwear chuẩn studio, đủ size M-XXL, thử đồ thoải mái.",
+      "keywords": [
+        "showroom nguyen tu fashion",
+        "shop quần áo khánh nhạc",
+        "shop streetwear yên khánh ninh bình",
+        "mua áo khoác ninh bình"
+      ],
+      "updatedAt": "2026-12-14T08:00:00+07:00",
+      "faqs": [
+        {
+          "q": "Showroom Nguyen Tu Fashion Khánh Nhạc mở cửa đến mấy giờ tối?",
+          "a": "Showroom mở cửa xuyên suốt từ 08:30 sáng đến 22:00 tối tất cả các ngày trong tuần, kể cả Thứ 7, Chủ Nhật và các dịp lễ."
+        },
+        {
+          "q": "Đến thử đồ tại showroom rồi chưa mua ngay có sao không?",
+          "a": "Hoàn toàn thoải mái. Đội ngũ nhân viên luôn hoan nghênh bạn ghé thử size, trải nghiệm chất vải để tìm ra phom đồ ưng ý nhất."
+        },
+        {
+          "q": "Có thể đặt online giữ size trước rồi qua Showroom Khánh Nhạc lấy không?",
+          "a": "Có. Bạn có thể đặt trực tiếp trên website hoặc nhắn Zalo 0342.767.002 để shop giữ sẵn mẫu và size đúng theo khung giờ bạn ghé."
+        }
+      ]
     },
     {
       "id": "art-05",
@@ -2995,30 +3650,98 @@
       "categoryName": "Cẩm Nang Quần Áo",
       "author": "Kỹ Thuật May Mặc",
       "publishDate": "25/09/2026",
-      "readTime": "3 phút đọc",
+      "readTime": "5 phút đọc",
       "views": 1100,
       "thumbnail": "assets/images/products/ao-khoac-adidas-khuy-tau.webp",
       "excerpt": "Những mẹo đơn giản nhưng cực kỳ hữu ích giúp các hình in lụa không bị bong tróc, vải gió không bị mất lớp chống thấm và form áo luôn giữ được độ đứng đẹp.",
       "content": [
         {
           "type": "paragraph",
-          "text": "Để những bộ đồ streetwear yêu thích luôn giữ được màu sắc tươi mới và phom dáng nguyên vẹn sau nhiều lần giặt, việc bảo quản đúng cách đóng vai trò vô cùng quan trọng."
+          "html": "Một chiếc áo thun cotton 250gsm hay áo khoác gió 2 lớp dù vải tốt đến đâu nhưng nếu giặt sấy sai cách vẫn có thể bị bai cổ, nứt hình in hoặc giảm khả năng trượt nước sau vài tháng. Áp dụng đúng quy trình <strong>giặt và bảo quản áo streetwear</strong> dưới đây sẽ giúp tủ đồ của bạn giữ form như mới suốt nhiều năm."
+        },
+        {
+          "type": "aeo-box",
+          "label": "⚡ 4 NGUYÊN TẮC VÀNG GIẶT ÁO STREETWEAR KHÔNG HỎNG FORM",
+          "text": "Để áo streetwear luôn bền đẹp: (1) Lộn trái áo trước khi giặt và kéo kín khóa áo khoác, (2) Giặt nước lạnh dưới 30°C bằng túi giặt với chế độ nhẹ, (3) Không dùng thuốc tẩy mạnh hoặc nước xả làm mềm cho vải dù gió, (4) Phơi ngang hoặc dùng móc bản rộng trong bóng râm."
         },
         {
           "type": "heading",
-          "text": "1. Lộn trái áo trước khi giặt và phơi"
+          "text": "1. Lộn trái áo và phân loại trước khi cho vào máy giặt"
         },
         {
           "type": "paragraph",
-          "text": "Việc lộn trái giúp bề mặt hình in lụa và logo thêu không bị ma sát trực tiếp với lồng giặt hoặc ánh nắng gay gắt, giúp hình in không bị nứt vỡ theo thời gian."
+          "html": "Với các mẫu <a href=\"/danh-muc/ao-thun\">áo thun oversize thêu nổi</a> hoặc in họa tiết đồ họa, bước bắt buộc là lộn mặt trái ra ngoài trước khi giặt. Thao tác này ngăn ma sát trực tiếp giữa hình thêu/hình in với lồng giặt và khuy kéo của quần jean khác màu. Với <a href=\"/danh-muc/ao-khoac\">áo khoác gió</a> hoặc áo sơ mi denim, hãy kéo khóa và cài cúc đầy đủ trước khi cho vào túi giặt lưới."
         },
         {
           "type": "heading",
-          "text": "2. Không sử dụng nước nóng & chất tẩy mạnh"
+          "text": "2. Không sử dụng nước nóng, thuốc tẩy mạnh và sấy nhiệt cao"
         },
         {
           "type": "paragraph",
-          "text": "Chỉ nên giặt bằng nước lạnh hoặc nước ấm dưới 30 độ C. Nước nóng có thể làm co rút sợi vải cotton tự nhiên và làm giãn các sợi elastane đàn hồi."
+          "html": "Nước nóng trên 40°C làm sợi cotton tự nhiên co rút đột ngột và làm chảy lớp keo ép sau hình thêu/in lụa. Đặc biệt với áo khoác dù 2 lớp, tuyệt đối không đổ trực tiếp nước tẩy hoặc nước xả làm mềm vải quá nhiều vì sẽ làm bít lỗ thoáng khí và giảm độ cản gió nguyên bản của bề mặt vải."
+        },
+        {
+          "type": "image",
+          "src": "assets/images/products/ao-khoac-adidas-khuy-tau.webp",
+          "alt": "Áo khoác khuy tàu nỉ da lộn cần giặt nhẹ nước lạnh và phơi râm để giữ màu wash",
+          "caption": "Các dòng áo chất liệu nỉ da lộn và denim wash nên giặt nước lạnh và phơi trong bóng râm"
+        },
+        {
+          "type": "heading",
+          "text": "3. Bí quyết phơi áo không bị dão cổ và hằn vai"
+        },
+        {
+          "type": "ordered-list",
+          "items": [
+            "<strong>Không luồn móc qua cổ áo thun:</strong> Luôn luồn móc từ dưới gấu áo lên để phần bo cổ rib không bị kéo giãn mất dáng.",
+            "<strong>Dùng móc bản vai rộng cho áo khoác & sơ mi:</strong> Giúp phần cầu vai đứng phom tự nhiên thay vì bị chùng nhọn hai đầu vai.",
+            "<strong>Phơi ngang trên giá lưới với áo nỉ nặng:</strong> Áo nỉ dày ngấm nước rất nặng, vắt nhẹ rồi phơi ngang sẽ giữ chiều dài áo không bị chảy xệ.",
+            "<strong>Tránh ánh nắng gắt 11h–15h:</strong> Ánh nắng trực tiếp dễ làm bạc màu áo đen, đỏ mận burgundy và áo denim xanh wash."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Bảng hướng dẫn giặt riêng từng chất liệu tại Nguyen Tu Fashion"
+        },
+        {
+          "type": "table",
+          "caption": "Chế độ giặt & ủi chuẩn cho 4 nhóm chất liệu phổ biến",
+          "headers": [
+            "Chất liệu sản phẩm",
+            "Nhiệt độ nước",
+            "Chế độ giặt / Sấy",
+            "Lưu ý ủi & bảo quản"
+          ],
+          "rows": [
+            [
+              "Cotton 250gsm (Áo thun)",
+              "Dưới 30°C (Nước lạnh)",
+              "Túi giặt, vắt dưới 800 vòng, không sấy nóng",
+              "Ủi mặt trái nhiệt trung bình, tránh ủi đè lên hình in"
+            ],
+            [
+              "Dù gió 2 lớp (Blokecore)",
+              "Nước lạnh",
+              "Giặt tay hoặc chế độ đồ thể thao, không nước xả",
+              "Treo móc phơi râm, hầu như không cần ủi"
+            ],
+            [
+              "Denim Wash (Áo khoác, Jean)",
+              "Nước lạnh",
+              "Lộn trái, giặt riêng với đồ trắng, hạn chế giặt dày đặc",
+              "Phơi râm giữ màu wash, gấp gọn hoặc treo móc gỗ"
+            ],
+            [
+              "Nỉ Poly / Tracksuit",
+              "Dưới 30°C",
+              "Kéo khóa trước khi giặt, không chà bàn chải cứng",
+              "Dùng bàn ủi hơi nước ở nhiệt độ thấp"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "html": "Xem thêm cách giữ sạch phụ kiện đồng bộ tại bài viết <a href=\"/bai-viet/cach-ve-sinh-giay-sneaker-trang-khong-o-vang\">Cách vệ sinh giày Sneaker trắng &amp; Mũ lưỡi trai không ố vàng</a> hoặc ghé <a href=\"/products\">kho sản phẩm Nguyen Tu Fashion</a> để lựa chọn những item chất vải tuyển chọn bền bỉ nhất."
         }
       ],
       "relatedProducts": [
@@ -3026,8 +3749,29 @@
         "nt-04",
         "nt-06"
       ],
-      "metaTitle": "Cách Giặt & Bảo Quản Áo Thun In Lụa, Áo Khoác Gió Bền Màu",
-      "metaDescription": "Mẹo giặt và bảo quản áo thun cotton 250gsm in lụa và áo khoác gió 2 lớp không bong tróc hình in, không mất form, giữ màu luôn bền đẹp như mới."
+      "metaTitle": "Cách Giặt Và Bảo Quản Áo Streetwear Bền Form, Không Bong Tróc",
+      "metaDescription": "Hướng dẫn 5 bước giặt và bảo quản áo thun cotton 250gsm, áo khoác gió 2 lớp và áo denim đúng cách giúp không phai màu, không bai dão cổ áo.",
+      "keywords": [
+        "cách giặt áo streetwear",
+        "bảo quản áo thun oversize",
+        "cách giặt áo khoác gió",
+        "giữ form cổ áo thun"
+      ],
+      "updatedAt": "2026-12-14T08:00:00+07:00",
+      "faqs": [
+        {
+          "q": "Áo thun cotton 250gsm có bị co rút sau lần giặt đầu tiên không?",
+          "a": "Nếu giặt bằng nước lạnh dưới 30°C và phơi râm tự nhiên, áo thun cotton 250gsm đã xử lý chống co tại Nguyen Tu Fashion giữ form ổn định, không bị co ngắn."
+        },
+        {
+          "q": "Áo khoác gió 2 lớp bị dính bùn đất khi đi mưa có giặt máy được không?",
+          "a": "Có thể giặt máy ở chế độ nhẹ (Delicate) với nước lạnh sau khi kéo kín khóa và cho vào túi giặt; tránh dùng chất tẩy và không sấy nhiệt cao."
+        },
+        {
+          "q": "Làm sao để giữ màu đỏ mận burgundy hoặc đen của áo thun không bị bạc?",
+          "a": "Luôn lộn trái áo khi giặt và phơi ở nơi thoáng gió, tránh nắng gắt buổi trưa; có thể giặt riêng ở lần đầu tiên để bảo vệ sắc độ vải."
+        }
+      ]
     }
   ],
   "reviews": [

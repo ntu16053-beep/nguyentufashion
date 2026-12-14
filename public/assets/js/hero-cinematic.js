@@ -21,10 +21,22 @@
 (function () {
   'use strict';
 
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  function scheduleHeroStart() {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(initCinematicHero, { timeout: 1500 });
+    } else {
+      setTimeout(initCinematicHero, 700);
+    }
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCinematicHero);
+    document.addEventListener('DOMContentLoaded', scheduleHeroStart);
   } else {
-    initCinematicHero();
+    scheduleHeroStart();
   }
 
   function initCinematicHero() {
@@ -35,8 +47,9 @@
 
     if (!heroSection || !heroBgContainer) return;
 
-    // 1. Kiểm tra hoặc tái sử dụng Canvas
+    // 1. Kiểm tra hoặc tái sử dụng Canvas (trì hoãn đo kích thước qua rAF để tránh Forced Reflow)
     let canvas = document.getElementById('hero-cinematic-canvas');
+    const needsInsert = !canvas;
     if (!canvas) {
       canvas = document.createElement('canvas');
       canvas.id = 'hero-cinematic-canvas';
@@ -49,12 +62,6 @@
       canvas.style.pointerEvents = 'none';
       canvas.style.zIndex = '2';
       canvas.style.display = 'block';
-
-      if (heroOverlay && heroOverlay.nextSibling) {
-        heroBgContainer.insertBefore(canvas, heroOverlay.nextSibling);
-      } else {
-        heroBgContainer.appendChild(canvas);
-      }
     }
 
     const ctx = canvas.getContext('2d', { alpha: true });
@@ -63,28 +70,21 @@
     const NATIVE_IMG_W = 1024;
     const NATIVE_IMG_H = 384;
 
-    let width = 0;
-    let height = 0;
+    let width = 1024;
+    let height = 384;
     let dpr = 1;
     let isVisible = true;
     let animationFrameId = null;
+    let resizeRafId = null;
     let lastTime = performance.now();
-    let coverRect = { x: 0, y: 0, w: 0, h: 0 };
+    let coverRect = { x: 0, y: 0, w: 1024, h: 384 };
 
     // ==========================================================================
-    // TÍNH TOÁN VỊ TRÍ ẢNH COVER CHUẨN XÁC
+    // TÍNH TOÁN VỊ TRÍ ẢNH COVER CHUẨN XÁC (Read-before-write để tránh Forced Reflow)
     // ==========================================================================
-    function updateDimensions() {
+    function measureAndResize() {
+      resizeRafId = null;
       const rect = heroBgContainer.getBoundingClientRect();
-      width = Math.max(10, Math.floor(rect.width));
-      height = Math.max(10, Math.floor(rect.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.scale(dpr, dpr);
-
       let objPosX = 0.5;
       let objPosY = 0.5;
       if (heroBgImg) {
@@ -104,6 +104,17 @@
         }
       }
 
+      // Write phase after all DOM reads complete
+      width = Math.max(10, Math.floor(rect.width));
+      height = Math.max(10, Math.floor(rect.height));
+      const isMobile = window.innerWidth <= 768;
+      dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2);
+
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(dpr, dpr);
+
       const containerAspect = width / height;
       const imgAspect = NATIVE_IMG_W / NATIVE_IMG_H;
 
@@ -120,13 +131,26 @@
       }
     }
 
-    window.addEventListener('resize', updateDimensions, { passive: true });
-    updateDimensions();
+    function scheduleResize() {
+      if (resizeRafId) return;
+      resizeRafId = requestAnimationFrame(measureAndResize);
+    }
+
+    if (needsInsert) {
+      if (heroOverlay && heroOverlay.nextSibling) {
+        heroBgContainer.insertBefore(canvas, heroOverlay.nextSibling);
+      } else {
+        heroBgContainer.appendChild(canvas);
+      }
+    }
+
+    window.addEventListener('resize', scheduleResize, { passive: true });
+    scheduleResize();
 
     // ==========================================================================
     // 1. HỆ THỐNG CÁNH HOA ANH ĐÀO 3D (MỀM MẠI, TRONG SUỐT, TỰ NHIÊN)
     // ==========================================================================
-    const PETAL_COUNT = 28;
+    const PETAL_COUNT = window.innerWidth <= 768 ? 14 : 28;
     const petals = [];
 
     class SakuraPetal {

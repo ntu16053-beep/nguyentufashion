@@ -70,11 +70,19 @@
     const popup = document.getElementById('chat-popup-window');
     const pill = document.getElementById('chat-callout-pill');
 
+    let chatOpenTracked = false;
     toggleBtn.addEventListener('click', () => {
       popup.classList.toggle('active');
       if (pill) pill.style.display = 'none';
       if (popup.classList.contains('active')) {
         document.getElementById('chat-input-text').focus();
+        if (!chatOpenTracked && typeof window.ntTrackEvent === 'function') {
+          chatOpenTracked = true;
+          window.ntTrackEvent('generate_lead', {
+            method: 'chat_widget_open',
+            page_path: window.location.pathname
+          });
+        }
       }
     });
 
@@ -97,6 +105,12 @@
 
   // Handle Quick Buttons
   window.sendChatBotQuick = function (action) {
+    if (typeof window.ntTrackEvent === 'function') {
+      window.ntTrackEvent('generate_lead', {
+        method: 'chat_quick_' + action,
+        page_path: window.location.pathname
+      });
+    }
     if (action === 'size') {
       appendChatBubble('Tôi muốn tư vấn chọn size áo quần phù hợp', 'user');
       setTimeout(() => {
@@ -157,6 +171,12 @@
 
     input.value = '';
     appendChatBubble(text, 'user');
+    if (typeof window.ntTrackEvent === 'function') {
+      window.ntTrackEvent('generate_lead', {
+        method: 'chat_message',
+        page_path: window.location.pathname
+      });
+    }
 
     const lower = text.toLowerCase();
 

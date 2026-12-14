@@ -7,862 +7,13 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
-  // 1. DATA: PRODUCTS CATALOG
+  // 1. DATA: PRODUCTS CATALOG (reuses window.DEFAULT_PRODUCTS from common.js)
   // ==========================================
   let PRODUCTS = (window.ALL_PRODUCTS && window.ALL_PRODUCTS.length > 0)
     ? window.ALL_PRODUCTS.slice()
-    : (window.getStoredProducts ? window.getStoredProducts() : [
-    {
-      id: 'nt-01',
-      title: 'Áo Khoác Gió Adidas Argentina 2024/25 "AFA 3 Sao" Trắng',
-      category: 'jacket',
-      categoryName: 'Áo Khoác Gió Thể Thao',
-      price: 480000,
-      oldPrice: 580000,
-      rating: 5.0,
-      reviews: 186,
-      badge: 'hot',
-      isLocal: true,
-      image: 'assets/images/products/ao-khoac-argentina-trang.webp',
-      imageHover: 'assets/images/products/ao-khoac-argentina-trang.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#ffffff', '#75aadb', '#111111'],
-      description: 'Chất liệu vải dù gió 2 lớp cao cấp cản gió và chống nước nhẹ. Logo Adidas mạ vàng thêu nổi cùng huy hiệu AFA 3 sao World Cup danh giá. Phối sọc xanh lượn sóng biểu tượng hai bên tay áo.'
-    },
-    {
-      id: 'nt-02',
-      title: 'Bộ Quần Áo Thể Thao Tracksuit Adidas Argentina "AFA 3 Sao" Đen',
-      category: 'tracksuit',
-      categoryName: 'Bộ Nỉ Thể Thao',
-      price: 650000,
-      oldPrice: 790000,
-      rating: 4.9,
-      reviews: 214,
-      badge: 'sale',
-      isLocal: true,
-      image: 'assets/images/products/bo-the-thao-argentina-den.webp',
-      imageHover: 'assets/images/products/bo-the-thao-argentina-den.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#111111', '#ffffff'],
-      description: 'Nguyên bộ tracksuit thể thao gồm áo khoác kéo khóa cổ cao và quần dài thể thao bo gấu. Chất vải thun nỉ Poly dệt kim co giãn 4 chiều, giữ ấm tốt và tôn dáng cực đỉnh.'
-    },
-    {
-      id: 'nt-03',
-      title: 'Áo Khoác Gió FC Barcelona Retro Heritage Kem Phối Sọc Blaugrana',
-      category: 'jacket',
-      categoryName: 'Áo Khoác Gió Retro',
-      price: 490000,
-      oldPrice: 590000,
-      rating: 4.9,
-      reviews: 142,
-      badge: 'new',
-      isLocal: false,
-      image: 'assets/images/products/ao-khoac-barca-retro.webp',
-      imageHover: 'assets/images/products/ao-khoac-barca-retro.webp',
-      sizes: ['M', 'L', 'XL'],
-      colors: ['#f4f1ea', '#a50044', '#004d98'],
-      description: 'Phiên bản retro huyền thoại của FC Barcelona với sắc trắng kem vintage. Bo cổ và gấu dệt sọc Senyera đỏ vàng cùng phối màu Blaugrana biểu tượng. Phom suông rộng phóng khoáng.'
-    },
-    {
-      id: 'nt-04',
-      title: 'Áo Khoác Adidas Originals Kung Fu Tang Suit "Khuy Tàu" Xám Khói',
-      category: 'jacket',
-      categoryName: 'Áo Khoác Khuy Tàu',
-      price: 520000,
-      oldPrice: 650000,
-      rating: 5.0,
-      reviews: 168,
-      badge: 'hot',
-      isLocal: true,
-      image: 'assets/images/products/ao-khoac-adidas-khuy-tau.webp',
-      imageHover: 'assets/images/products/ao-khoac-adidas-khuy-tau.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#4b4f58', '#e5e5e5'],
-      description: 'Thiết kế độc bản giao thoa giữa võ thuật truyền thống Á Đông và phong cách đường phố đương đại. Điểm nhấn hàng nút khuy thắt sườn xám cài tàu thủ công trên nền nỉ da lộn wash xám khói.'
-    },
-    {
-      id: 'nt-05',
-      title: 'Áo Khoác Nỉ Adidas Originals Beckenbauer Retro Cổ Cao Kem Cacao',
-      category: 'jacket',
-      categoryName: 'Áo Khoác Nỉ Retro',
-      price: 470000,
-      oldPrice: 560000,
-      rating: 4.8,
-      reviews: 129,
-      badge: 'new',
-      isLocal: true,
-      image: 'assets/images/products/ao-khoac-adidas-beckenbauer-kem.webp',
-      imageHover: 'assets/images/products/ao-khoac-adidas-beckenbauer-kem.webp',
-      sizes: ['M', 'L', 'XL'],
-      colors: ['#f7f4ec', '#826656'],
-      description: 'Kiểu dáng Beckenbauer bất hủ với cổ bẻ cao dựng trụ, gam màu kem vintage kết hợp bo viền màu nâu Cacao Mocha ấm áp. Chất nỉ dệt dày dặn, sang trọng và chuẩn phom.'
-    },
-    {
-      id: 'nt-06',
-      title: 'Quần Short Dsquared2 "D2 Lettering" Phối Lá Phong Đỏ',
-      category: 'short',
-      categoryName: 'Quần Short Nam',
-      price: 350000,
-      oldPrice: 450000,
-      rating: 4.9,
-      reviews: 115,
-      badge: 'hot',
-      isLocal: true,
-      image: 'assets/images/products/quan-short-dsquared2-la-phong.webp',
-      imageHover: 'assets/images/products/quan-short-dsquared2-la-phong.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#111111', '#ffffff', '#dc2626'],
-      description: 'Quần short Dsquared2 chất thun da cá dày dặn, in tràn chữ D2 all-over cá tính điểm xuyết lá phong đỏ Canada đặc trưng. Lưng thun co giãn dây rút thoải mái khi đi chơi, dạo phố.'
-    },
-    {
-      id: 'nt-07',
-      title: 'Áo Sơ Mi Denim Louis Vuitton Damier Caro Xanh Nhạt',
-      category: 'shirt',
-      categoryName: 'Áo Sơ Mi Denim',
-      price: 420000,
-      oldPrice: 520000,
-      rating: 5.0,
-      reviews: 148,
-      badge: 'new',
-      isLocal: true,
-      image: 'assets/images/products/ao-so-mi-lv-damier-denim.webp',
-      imageHover: 'assets/images/products/ao-so-mi-lv-damier-denim.webp',
-      sizes: ['M', 'L', 'XL'],
-      colors: ['#7ba7cc', '#f5f5f5'],
-      description: 'Áo sơ mi cộc tay chất liệu denim dệt họa tiết ô cờ Damier Louis Vuitton kinh điển. Vải mềm mịn wash màu xanh khói nhẹ nhàng, cúc kim loại dập khắc tinh xảo.'
-    },
-    {
-      id: 'nt-08',
-      title: 'Quần Short Louis Vuitton Monogram Watercolor Loang Nước',
-      category: 'short',
-      categoryName: 'Quần Short Hè',
-      price: 360000,
-      oldPrice: 460000,
-      rating: 4.8,
-      reviews: 96,
-      badge: 'new',
-      isLocal: false,
-      image: 'assets/images/products/quan-short-lv-monogram-nuoc.webp',
-      imageHover: 'assets/images/products/quan-short-lv-monogram-nuoc.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#2563eb', '#ffffff'],
-      description: 'Họa tiết hoa Monogram phong cách màu nước (Watercolor) nghệ thuật trên nền vải dù poly cao cấp mát lạnh, nhanh khô. Rất hợp đi biển, du lịch hoặc dạo hè.'
-    },
-    {
-      id: 'nt-09',
-      title: 'Quần Short Dù Louis Vuitton Đỏ Mận Khóa Kéo Sau',
-      category: 'short',
-      categoryName: 'Quần Short Cao Cấp',
-      price: 380000,
-      oldPrice: 490000,
-      rating: 4.9,
-      reviews: 132,
-      badge: 'hot',
-      isLocal: true,
-      image: 'assets/images/products/quan-short-lv-do-man.webp',
-      imageHover: 'assets/images/products/quan-short-lv-do-man.webp',
-      sizes: ['M', 'L', 'XL'],
-      colors: ['#5a0d1d', '#ffffff'],
-      description: 'Tone màu đỏ mận (burgundy) sang trọng đồng điệu với thương hiệu NGUYEN TU FASHION. Túi sau viền khóa zip mạ bạc, chất dù vi dệt bóng mờ sang trọng, tặng kèm túi bọc đồ thời trang.'
-    },
-    {
-      id: 'nt-10',
-      title: 'Quần Short Thể Thao Louis Vuitton Đen Thêu Chữ Ký Cursive',
-      category: 'short',
-      categoryName: 'Quần Short Thể Thao',
-      price: 340000,
-      oldPrice: 430000,
-      rating: 4.9,
-      reviews: 165,
-      badge: 'sale',
-      isLocal: true,
-      image: 'assets/images/products/quan-short-lv-den-theu.webp',
-      imageHover: 'assets/images/products/quan-short-lv-den-theu.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#111111', '#38bdf8'],
-      description: 'Quần short màu đen basic cực dễ phối đồ với thêu chữ ký Louis Vuitton uốn lượn sau túi và trước ống quần. Dây rút kim loại cao cấp dập nổi logo.'
-    },
-    {
-      id: 'nt-11',
-      title: 'Áo Khoác Denim Louis Vuitton Đen Thêu Logo LV Ngực',
-      category: 'jacket',
-      categoryName: 'Áo Khoác Denim',
-      price: 490000,
-      oldPrice: 590000,
-      rating: 5.0,
-      reviews: 175,
-      badge: 'hot',
-      isLocal: true,
-      image: 'assets/images/products/ao-khoac-denim-lv-den.webp',
-      imageHover: 'assets/images/products/ao-khoac-denim-lv-den.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#1e1e1e', '#b45309'],
-      description: 'Chất liệu denim cotton dày dặn xử lý wash đen khói bụi bặm, form trucker jacket tôn dáng. Điểm nhấn logo LV thêu chỉ vàng đồng tinh tế trên túi ngực trái, khuy kim loại dập nổi sang trọng.'
-    },
-    {
-      id: 'nt-12',
-      title: 'Quần Âu Nam NGUYEN TU Slimfit Đen Co Giãn Cao Cấp',
-      category: 'pants',
-      categoryName: 'Quần Âu Nam',
-      price: 320000,
-      oldPrice: 420000,
-      rating: 4.9,
-      reviews: 198,
-      badge: 'best',
-      isLocal: true,
-      image: 'assets/images/products/quan-au-nam-den-slimfit.webp',
-      imageHover: 'assets/images/products/quan-au-nam-den-slimfit.webp',
-      sizes: ['29', '30', '31', '32', '34'],
-      colors: ['#111111'],
-      description: 'Dáng slimfit đứng ống trẻ trung, chất vải tuyết mưa nhập khẩu mềm mịn, co giãn 4 chiều chống nhăn nhàu tối đa. Hoàn hảo khi phối cùng sơ mi, blazer hoặc áo polo công sở.'
-    },
-    {
-      id: 'nt-13',
-      title: 'Quần Jean Louis Vuitton Monogram Denim Đen Trắng',
-      category: 'pants',
-      categoryName: 'Quần Jean Nam',
-      price: 450000,
-      oldPrice: 560000,
-      rating: 5.0,
-      reviews: 142,
-      badge: 'new',
-      isLocal: false,
-      image: 'assets/images/products/quan-jean-lv-monogram-den.webp',
-      imageHover: 'assets/images/products/quan-jean-lv-monogram-den.webp',
-      sizes: ['29', '30', '31', '32', '34'],
-      colors: ['#18181b', '#f4f4f5'],
-      description: 'Quần jean ống suông thời thượng dệt họa tiết Monogram LV trắng tương phản trên nền denim đen. Kỹ thuật in laser chuẩn sắc nét, cúc đồng dập chìm, phong cách streetwear sang chảnh.'
-    },
-    {
-      id: 'nt-14',
-      title: 'Quần Jean Louis Vuitton Xanh Khói Đắp Túi Monogram',
-      category: 'pants',
-      categoryName: 'Quần Jean Nam',
-      price: 430000,
-      oldPrice: 540000,
-      rating: 4.9,
-      reviews: 126,
-      badge: 'hot',
-      isLocal: true,
-      image: 'assets/images/products/quan-jean-lv-xanh-monogram-dui.webp',
-      imageHover: 'assets/images/products/quan-jean-lv-xanh-monogram-dui.webp',
-      sizes: ['29', '30', '31', '32', '34'],
-      colors: ['#60a5fa', '#e2e8f0'],
-      description: 'Chất bò denim cao cấp wash xanh khói cổ điển, điểm nhấn 2 mảng đắp túi đùi họa tiết LV Monogram dập vân nổi cực chất. Form regular ôm nhẹ tôn dáng chân, đường may chỉ vàng chắc chắn.'
-    },
-    {
-      id: 'nt-15',
-      title: 'Quần Jean Louis Vuitton Graffiti Họa Tiết Chữ All-Over',
-      category: 'pants',
-      categoryName: 'Quần Jean Nam',
-      price: 460000,
-      oldPrice: 580000,
-      rating: 4.9,
-      reviews: 153,
-      badge: 'new',
-      isLocal: false,
-      image: 'assets/images/products/quan-jean-lv-graffiti-chu.webp',
-      imageHover: 'assets/images/products/quan-jean-lv-graffiti-chu.webp',
-      sizes: ['29', '30', '31', '32', '34'],
-      colors: ['#0f172a', '#ffffff'],
-      description: 'Thiết kế đột phá với họa tiết chữ graffiti uốn lượn phong cách đường phố Paris kết hợp chữ thư pháp Nhật Bản Katakana trắng trên nền denim đen chàm. Cá tính, nổi bật giữa đám đông.'
-    },
-    {
-      id: 'nt-16',
-      title: 'Quần Short Louis Vuitton Trắng Kem Túi Dập Monogram',
-      category: 'short',
-      categoryName: 'Quần Short Hè',
-      price: 370000,
-      oldPrice: 480000,
-      rating: 4.9,
-      reviews: 112,
-      badge: 'new',
-      isLocal: true,
-      image: 'assets/images/products/quan-short-lv-trang-tui-monogram.webp',
-      imageHover: 'assets/images/products/quan-short-lv-trang-tui-monogram.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#f8fafc', '#e2e8f0'],
-      description: 'Chất thun nỉ da cá dệt mịn màu trắng kem thanh lịch, phối 2 túi ốp nổi bật với hoa văn Monogram dập vân tinh xảo. Lưng thun dây rút bọc đầu kim loại cao cấp dập logo Louis Vuitton.'
-    },
-    {
-      id: 'nt-17',
-      title: 'Quần Short Dù Louis Vuitton Đen Lưng Monogram Thêu Chim',
-      category: 'short',
-      categoryName: 'Quần Short Thể Thao',
-      price: 390000,
-      oldPrice: 510000,
-      rating: 5.0,
-      reviews: 184,
-      badge: 'hot',
-      isLocal: true,
-      image: 'assets/images/products/quan-short-lv-den-lung-monogram-theu-chim.webp',
-      imageHover: 'assets/images/products/quan-short-lv-den-lung-monogram-theu-chim.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#111111', '#d97706'],
-      description: 'Thiết kế độc đáo với bản lưng thun dệt hoa văn Louis Vuitton Monogram chìm sang trọng, túi sau thêu đàn chim vàng bay lượn kết hợp chữ ký Vuitton nghệ thuật. Vải dù poly 2 lớp chống nước nhẹ.'
-    },
-    {
-      id: 'nt-18',
-      title: 'Quần Short Dolce & Gabbana Pig King Bo Chun Cạp Sọc',
-      category: 'short',
-      categoryName: 'Quần Short Cao Cấp',
-      price: 360000,
-      oldPrice: 470000,
-      rating: 4.8,
-      reviews: 98,
-      badge: 'hot',
-      isLocal: false,
-      image: 'assets/images/products/quan-short-dg-chu-heo-king.webp',
-      imageHover: 'assets/images/products/quan-short-dg-chu-heo-king.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#111111', '#5a0d1d', '#ffffff'],
-      description: 'Set quần short D&G họa tiết chú heo vương miện hoàng gia Pig King trên túi sau phong cách hoạt hình sang chảnh. Cạp chun thể thao phối 3 sọc thể thao co giãn thoải mái, tag logo kim loại D&G.'
-    },
-    {
-      id: 'nt-19',
-      title: 'Quần Short Louis Vuitton Trắng Cạp Thun Đen Thêu Chữ Xanh',
-      category: 'short',
-      categoryName: 'Quần Short Hè',
-      price: 350000,
-      oldPrice: 450000,
-      rating: 4.9,
-      reviews: 139,
-      badge: 'new',
-      isLocal: true,
-      image: 'assets/images/products/quan-short-lv-trang-cap-den-theu-chu-xanh.webp',
-      imageHover: 'assets/images/products/quan-short-lv-trang-cap-den-theu-chu-xanh.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#ffffff', '#111111', '#059669'],
-      description: 'Tone trắng tương phản cạp chun đen co giãn thể thao, dây luồn in logo Louis Vuitton chạy dọc. Ống quần thêu chữ nổi Louis Vuitton xanh ngọc lục bảo trẻ trung, năng động khi đi dạo hoặc tập gym.'
-    },
-    {
-      id: 'nt-20',
-      title: 'Quần Short Gió Menfashion Đen Thêu Chữ Vàng Hoàng Gia',
-      category: 'short',
-      categoryName: 'Quần Short Gió',
-      price: 290000,
-      oldPrice: 380000,
-      rating: 4.8,
-      reviews: 156,
-      badge: 'sale',
-      isLocal: true,
-      image: 'assets/images/products/quan-short-gio-menfashion-den.webp',
-      imageHover: 'assets/images/products/quan-short-gio-menfashion-den.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#111111', '#eab308'],
-      description: 'Vải gió vi sợi siêu nhẹ, mát lạnh và nhanh khô. Form ống rộng ngang gối thoải mái vận động mùa hè. Điểm nhấn thêu chữ MENFASHION vàng kim sắc sảo, túi sâu có khóa kéo tiện lợi.'
-    },
-    {
-      id: 'nt-21',
-      title: 'Áo Thun Berluti Paris Trắng Chữ Ký Thêu Nổi Đen',
-      category: 'tee',
-      categoryName: 'Áo Thun Nam',
-      price: 320000,
-      oldPrice: 420000,
-      rating: 4.9,
-      reviews: 145,
-      badge: 'hot',
-      isLocal: true,
-      image: 'assets/images/products/ao-thun-berluti-trang-chu-den.webp',
-      imageHover: 'assets/images/products/ao-thun-berluti-trang-chu-den.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#ffffff', '#111111'],
-      description: 'Chất liệu cotton 100% 2 chiều 250gsm dày dặn, đứng phom và thấm hút mồ hôi cực tốt. Điểm nhấn chữ ký thương hiệu Berluti Paris thêu nổi sắc sảo trước ngực, phong cách tối giản thanh lịch.'
-    },
-    {
-      id: 'nt-22',
-      title: 'Áo Thun Louis Vuitton Trắng Classic Dập Vân Chìm Minimal',
-      category: 'tee',
-      categoryName: 'Áo Thun Nam',
-      price: 340000,
-      oldPrice: 450000,
-      rating: 5.0,
-      reviews: 178,
-      badge: 'best',
-      isLocal: true,
-      image: 'assets/images/products/ao-thun-lv-trang-classic-minimal.webp',
-      imageHover: 'assets/images/products/ao-thun-lv-trang-classic-minimal.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#ffffff'],
-      description: 'Thiết kế chuẩn mực quiet luxury của Louis Vuitton với tone trắng tinh khôi, cổ bo gân dày dặn chống dão. Vải cotton compact dệt họa tiết vân chìm cao cấp, cực kỳ dễ phối cùng mọi loại quần.'
-    },
-    {
-      id: 'nt-23',
-      title: 'Áo Thun Louis Vuitton Monogram All-Over Nâu Cà Phê',
-      category: 'tee',
-      categoryName: 'Áo Thun Cao Cấp',
-      price: 380000,
-      oldPrice: 490000,
-      rating: 4.9,
-      reviews: 162,
-      badge: 'new',
-      isLocal: false,
-      image: 'assets/images/products/ao-thun-lv-monogram-nau-coffee.webp',
-      imageHover: 'assets/images/products/ao-thun-lv-monogram-nau-coffee.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#451a03', '#78350f'],
-      description: 'Tone màu nâu mocha / cà phê trầm ấm sang trọng phủ trọn họa tiết hoa Monogram kinh điển của nhà mốt Louis Vuitton. Phom drop-shoulder vai trễ phóng khoáng theo xu hướng streetwear quốc tế.'
-    },
-    {
-      id: 'nt-24',
-      title: 'Áo Thun Louis Vuitton Xanh Navy Thêu Chữ Ký Vuitton & Logo Lưng',
-      category: 'tee',
-      categoryName: 'Áo Thun Nam',
-      price: 360000,
-      oldPrice: 470000,
-      rating: 5.0,
-      reviews: 195,
-      badge: 'hot',
-      isLocal: true,
-      image: 'assets/images/products/ao-thun-lv-xanh-navy-theu-vuitton.webp',
-      imageHover: 'assets/images/products/ao-thun-lv-xanh-navy-theu-vuitton.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#1e3a5f', '#ffffff', '#eab308'],
-      description: 'Sắc xanh navy tôn da, ngực áo thêu chữ ký cursive Vuitton trắng tinh tế, lưng áo in logo LV viền trắng cỡ lớn nổi bật kèm tab da vàng ở gáy áo chuẩn xịn. Cotton 100% co giãn thoáng khí.'
-    },
-    {
-      id: 'nt-25',
-      title: 'Áo Thun Louis Vuitton Đỏ Mận Thêu Hoa Floral NGUYEN TU Edition',
-      category: 'tee',
-      categoryName: 'Áo Thun Limited',
-      price: 390000,
-      oldPrice: 520000,
-      rating: 5.0,
-      reviews: 210,
-      badge: 'new',
-      isLocal: true,
-      image: 'assets/images/products/ao-thun-lv-do-man-theu-hoa-floral.webp',
-      imageHover: 'assets/images/products/ao-thun-lv-do-man-theu-hoa-floral.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#4e0d19', '#ffffff'],
-      description: 'Tone đỏ mận burgundy đồng điệu tuyệt đối với màu nhận diện của NGUYEN TU FASHION. Lưng áo thêu nổi 3D chữ thư pháp Louis Vuitton bao quanh hoa văn Floral sắc màu tinh xảo kèm tab da vàng signature.'
-    },
-    {
-      id: 'nt-26',
-      title: 'Áo Sơ Mi Cộc Tay Louis Vuitton Monogram Hoa Ren Khói Hawaii',
-      category: 'shirt',
-      categoryName: 'Áo Sơ Mi Hawaii',
-      price: 420000,
-      oldPrice: 540000,
-      rating: 5.0,
-      reviews: 168,
-      badge: 'hot',
-      isLocal: true,
-      image: 'assets/images/products/ao-so-mi-lv-monogram-hoa-ren-hawaii.webp',
-      imageHover: 'assets/images/products/ao-so-mi-lv-monogram-hoa-ren-hawaii.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#1e3a5f', '#f1f5f9'],
-      description: 'Chất lụa modal mềm rũ mát lạnh, dệt in họa tiết ren Monogram hoa lá trừu tượng tone xanh khói cổ điển phong cách resort Hawaii. Cổ bẻ mở phóng khoáng, cúc xà cừ sang trọng.'
-    },
-    {
-      id: 'nt-27',
-      title: 'Áo Sơ Mi Trắng Dài Tay Louis Vuitton Logo Glitch Pixel',
-      category: 'shirt',
-      categoryName: 'Áo Sơ Mi Công Sở',
-      price: 390000,
-      oldPrice: 490000,
-      rating: 4.9,
-      reviews: 142,
-      badge: 'new',
-      isLocal: true,
-      image: 'assets/images/products/ao-so-mi-lv-trang-dai-tay-logo-pixel.webp',
-      imageHover: 'assets/images/products/ao-so-mi-lv-trang-dai-tay-logo-pixel.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#ffffff', '#1e3a8a'],
-      description: 'Chất vải bamboo sợi tre kháng khuẩn, chống nhăn tự nhiên và thấm hút mồ hôi. Điểm nhấn logo LV thêu hiệu ứng glitch pixel màu xanh navy trước ngực tạo nét phá cách hiện đại cho áo sơ mi công sở.'
-    },
-    {
-      id: 'nt-28',
-      title: 'Áo Sơ Mi Trắng NGUYEN TU Cổ Đính Hoa Đá Ngọc Trai Dạ Tiệc',
-      category: 'shirt',
-      categoryName: 'Áo Sơ Mi Dạ Tiệc',
-      price: 450000,
-      oldPrice: 580000,
-      rating: 5.0,
-      reviews: 215,
-      badge: 'hot',
-      isLocal: true,
-      image: 'assets/images/products/ao-so-mi-trang-co-dinh-hoa-ngoc-trai.webp',
-      imageHover: 'assets/images/products/ao-so-mi-trang-co-dinh-hoa-ngoc-trai.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#ffffff'],
-      description: 'Tuyệt phẩm áo sơ mi tiệc cao cấp với hàng cúc giấu nẹp tinh tế, hai ve cổ được đính kết thủ công hoa đá và ngọc trai trắng lấp lánh sang trọng. Chuẩn phong thái lịch lãm cho các sự kiện, dạ tiệc đẳng cấp.'
-    },
-    {
-      id: 'nt-29',
-      title: 'Áo Sơ Mi Denim Louis Vuitton Cúc Ngọc Trai Thêu Cameo',
-      category: 'shirt',
-      categoryName: 'Áo Sơ Mi Denim',
-      price: 480000,
-      oldPrice: 590000,
-      rating: 5.0,
-      reviews: 186,
-      badge: 'best',
-      isLocal: false,
-      image: 'assets/images/products/ao-so-mi-denim-lv-cuc-ngoc-trai-theu-cameo.webp',
-      imageHover: 'assets/images/products/ao-so-mi-denim-lv-cuc-ngoc-trai-theu-cameo.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#1e293b', '#d97706', '#f8fafc'],
-      description: 'Chất liệu denim thô wash xanh chàm vintage dày dặn, có thể mặc riêng hoặc khoác ngoài (overshirt). Nổi bật với hàng cúc ngọc trai tròn viền bạc và các chi tiết thêu logo LV chỉ vàng kết hợp hình chân dung Cameo quý phái.'
-    },
-    {
-      id: 'nt-30',
-      title: 'Áo Sơ Mi Safari Louis Vuitton Kẻ Sọc Xanh Dây Rút Eo',
-      category: 'shirt',
-      categoryName: 'Áo Sơ Mi Safari',
-      price: 430000,
-      oldPrice: 550000,
-      rating: 4.9,
-      reviews: 154,
-      badge: 'new',
-      isLocal: true,
-      image: 'assets/images/products/ao-so-mi-lv-ke-soc-safari-day-rut-eo.webp',
-      imageHover: 'assets/images/products/ao-so-mi-lv-ke-soc-safari-day-rut-eo.webp',
-      sizes: ['M', 'L', 'XL', 'XXL'],
-      colors: ['#ffffff', '#2563eb'],
-      description: 'Form safari jacket/shirt độc đáo với 2 túi hộp ngực có nắp, kẻ sọc pinstripe thanh mảnh tôn chiều cao. Thiết kế dây rút eo thể thao tùy chỉnh độ ôm dáng, cúc kim loại dập nổi thương hiệu.'
-    },
-    {
-      id: 'nt-31',
-      title: 'Giày Sneaker Nike Air Jordan 1 Low Midnight Navy',
-      category: 'shoes',
-      categoryName: 'Giày Sneaker',
-      price: 850000,
-      oldPrice: 1100000,
-      rating: 5.0,
-      reviews: 248,
-      badge: 'hot',
-      isLocal: true,
-      image: 'assets/images/products/giay-nike-air-jordan-1-low-navy.webp',
-      imageHover: 'assets/images/products/giay-nike-air-jordan-1-low-navy.webp',
-      sizes: ['39', '40', '41', '42', '43'],
-      colors: ['#1e3a5f', '#ffffff', '#eab308'],
-      description: 'Phối màu Midnight Navy kinh điển với da hạt nhăn cao cấp kết hợp da trơn trắng tinh tế. Điểm nhấn logo thêu Jumpman vàng nổi bật trên lưỡi gà và logo Wings dập thêu sau gót. Đế đệm Air êm ái.'
-    },
-    {
-      id: 'nt-32',
-      title: 'Giày Sneaker Nike Air Jordan 1 Low Đỏ Mận Bordeaux NGUYEN TU Edition',
-      category: 'shoes',
-      categoryName: 'Giày Sneaker Limited',
-      price: 890000,
-      oldPrice: 1150000,
-      rating: 5.0,
-      reviews: 285,
-      badge: 'best',
-      isLocal: true,
-      image: 'assets/images/products/giay-nike-air-jordan-1-low-do-man-bordeaux.webp',
-      imageHover: 'assets/images/products/giay-nike-air-jordan-1-low-do-man-bordeaux.webp',
-      sizes: ['39', '40', '41', '42', '43'],
-      colors: ['#581c2b', '#ffffff', '#111111'],
-      description: 'Tone màu đỏ mận Bordeaux quý tộc đồng điệu tuyệt đối cùng nhận diện thương hiệu NGUYEN TU FASHION. Dấu Swoosh đen tương phản trên nền da trắng cao cấp, chuẩn phong cách quý ông đường phố.'
-    },
-    {
-      id: 'nt-33',
-      title: 'Giày Sneaker Nike Air Force 1 Low x Louis Vuitton Denim Monogram',
-      category: 'shoes',
-      categoryName: 'Giày Sneaker Luxury',
-      price: 980000,
-      oldPrice: 1350000,
-      rating: 5.0,
-      reviews: 320,
-      badge: 'hot',
-      isLocal: false,
-      image: 'assets/images/products/giay-nike-air-force-1-louis-vuitton-denim.webp',
-      imageHover: 'assets/images/products/giay-nike-air-force-1-louis-vuitton-denim.webp',
-      sizes: ['39', '40', '41', '42', '43'],
-      colors: ['#ffffff', '#1e3a8a'],
-      description: 'Siêu phẩm hợp tác huyền thoại giữa Nike và Louis Vuitton phong cách Virgil Abloh. Thân giày dập vân hoa Monogram trắng sữa kết hợp dấu Swoosh bằng vải denim dệt họa tiết LV xanh chàm độc bản.'
-    },
-    {
-      id: 'nt-34',
-      title: 'Giày Sneaker Nike Air Jordan 1 Low Vintage Navy Sail Đế Ngà',
-      category: 'shoes',
-      categoryName: 'Giày Sneaker',
-      price: 860000,
-      oldPrice: 1120000,
-      rating: 4.9,
-      reviews: 196,
-      badge: 'new',
-      isLocal: true,
-      image: 'assets/images/products/giay-nike-air-jordan-1-low-vintage-navy-sail.webp',
-      imageHover: 'assets/images/products/giay-nike-air-jordan-1-low-vintage-navy-sail.webp',
-      sizes: ['39', '40', '41', '42', '43'],
-      colors: ['#1e293b', '#fef3c7', '#d97706'],
-      description: 'Vibe vintage retro cổ điển với đế giữa màu vàng ngà (Aged Sail), thân giày da lộn phối da trơn màu kem vani và xanh navy đậm. Dây buộc dệt xơ cổ điển, logo Jumpman thêu chỉ vàng đồng sang trọng.'
-    },
-    {
-      id: 'nt-35',
-      title: 'Giày Sneaker Adidas Originals Samba OG Trắng Sọc Đen Đế Gum',
-      category: 'shoes',
-      categoryName: 'Giày Sneaker Retro',
-      price: 790000,
-      oldPrice: 990000,
-      rating: 4.9,
-      reviews: 340,
-      badge: 'hot',
-      isLocal: false,
-      image: 'assets/images/products/giay-adidas-samba-og-trang-soc-den.webp',
-      imageHover: 'assets/images/products/giay-adidas-samba-og-trang-soc-den.webp',
-      sizes: ['39', '40', '41', '42', '43'],
-      colors: ['#ffffff', '#111111', '#78350f'],
-      description: 'Đôi giày quốc dân đang làm mưa làm gió trong giới thời trang thế giới. Chất liệu da mềm cao cấp phối mũi da lộn chữ T màu xám tro, 3 sọc da đen răng cưa và đế cao su nâu gum bám đường cực tốt.'
-    },
-    {
-      id: 'nt-36',
-      title: 'Mũ Lưỡi Trai Louis Vuitton Monogram Hoa Ren Xanh Khói',
-      category: 'hat',
-      categoryName: 'Mũ & Nón Nam',
-      price: 280000,
-      oldPrice: 360000,
-      rating: 4.9,
-      reviews: 172,
-      badge: 'hot',
-      isLocal: true,
-      image: 'assets/images/products/mu-luoi-trai-lv-monogram-hoa-ren-denim.webp',
-      imageHover: 'assets/images/products/mu-luoi-trai-lv-monogram-hoa-ren-denim.webp',
-      sizes: ['Freesize'],
-      colors: ['#1e3a5f', '#f1f5f9'],
-      description: 'Chất liệu vải denim dệt họa tiết Monogram kết hợp hoa lá ren phong cách Hawaii, tone xoẹt tone hoàn hảo cùng áo sơ mi nt-26. Khóa kim loại dập nổi logo phía sau tùy chỉnh vòng đầu êm ái.'
-    },
-    {
-      id: 'nt-37',
-      title: 'Mũ Bucket Tai Bèo Louis Vuitton Denim Monogram Thêu Hoa',
-      category: 'hat',
-      categoryName: 'Mũ Bucket Nam',
-      price: 320000,
-      oldPrice: 420000,
-      rating: 5.0,
-      reviews: 198,
-      badge: 'best',
-      isLocal: true,
-      image: 'assets/images/products/mu-bucket-lv-denim-monogram-theu-hoa.webp',
-      imageHover: 'assets/images/products/mu-bucket-lv-denim-monogram-theu-hoa.webp',
-      sizes: ['Freesize'],
-      colors: ['#1e293b', '#f8fafc'],
-      description: 'Dáng mũ bucket vành tròn trẻ trung, chất vải jean denim xanh wash phủ kín logo LV Monogram kèm các bông hoa nổi 3D đa sắc màu. Vành nón may dập 4 đường chỉ chắc chắn, che nắng cực tốt khi du lịch, dạo phố.'
-    },
-    {
-      id: 'nt-38',
-      title: 'Mũ Lưỡi Trai Nike Heritage 86 Trắng Thêu Swoosh Đen',
-      category: 'hat',
-      categoryName: 'Mũ Thể Thao',
-      price: 220000,
-      oldPrice: 290000,
-      rating: 4.9,
-      reviews: 260,
-      badge: 'hot',
-      isLocal: true,
-      image: 'assets/images/products/mu-luoi-trai-nike-heritage-trang-swoosh-den.webp',
-      imageHover: 'assets/images/products/mu-luoi-trai-nike-heritage-trang-swoosh-den.webp',
-      sizes: ['Freesize'],
-      colors: ['#ffffff', '#111111'],
-      description: 'Mẫu nón kết quốc dân form mềm Heritage 86, chất vải 100% cotton twill thoáng mát, thấm hút mồ hôi. Logo Nike Swoosh thêu 3D nổi bật trước trán, quai cài kim loại mạ bạc chống rỉ sét.'
-    },
-    {
-      id: 'nt-39',
-      title: 'Mũ Lưỡi Trai Adidas Họa Tiết Hoa Cỏ Dại Sketch Màu Kem',
-      category: 'hat',
-      categoryName: 'Mũ Thể Thao',
-      price: 240000,
-      oldPrice: 320000,
-      rating: 4.8,
-      reviews: 135,
-      badge: 'new',
-      isLocal: false,
-      image: 'assets/images/products/mu-luoi-trai-adidas-hoa-co-sketch-kem.webp',
-      imageHover: 'assets/images/products/mu-luoi-trai-adidas-hoa-co-sketch-kem.webp',
-      sizes: ['Freesize'],
-      colors: ['#fef3c7', '#78350f'],
-      description: 'Tone màu kem vintage ấm áp điểm xuyết họa tiết hoa cỏ dại vẽ nét phác thảo (sketch) nghệ thuật. Logo Adidas 3 thanh dập nổi silicone màu trắng tinh tế, phù hợp cho cả đi chơi và thể thao golf.'
-    },
-    {
-      id: 'nt-40',
-      title: 'Mũ Lưỡi Trai Adidas Đồ Họa Zig-Zag Xanh Trắng Thể Thao',
-      category: 'hat',
-      categoryName: 'Mũ Thể Thao',
-      price: 250000,
-      oldPrice: 330000,
-      rating: 4.9,
-      reviews: 148,
-      badge: 'new',
-      isLocal: true,
-      image: 'assets/images/products/mu-luoi-trai-adidas-do-hoa-zig-zag-xanh-trang.webp',
-      imageHover: 'assets/images/products/mu-luoi-trai-adidas-do-hoa-zig-zag-xanh-trang.webp',
-      sizes: ['Freesize'],
-      colors: ['#1e3a8a', '#ffffff'],
-      description: 'Họa tiết ziczac hình khối đồ họa năng động xanh navy và trắng tương phản, chất vải poly tái chế nhẹ tênh chống tia UV. Khóa dán điều chỉnh nhanh phía sau cùng logo thêu chữ ký thể thao bên hông.'
-    },
-    {
-      id: 'nt-41',
-      title: 'Áo Thun Louis Vuitton Hộp Chữ Đồ Chơi Xếp Hình Trắng',
-      category: 'tee',
-      categoryName: 'Áo Thun Nam',
-      price: 380000,
-      oldPrice: 480000,
-      rating: 4.9,
-      reviews: 184,
-      badge: 'hot',
-      isLocal: true,
-      image: 'assets/images/products/ao-thun-lv-xep-hinh-building-blocks-trang.webp',
-      imageHover: 'assets/images/products/ao-thun-lv-xep-hinh-building-blocks-trang.webp',
-      sizes: ['M', 'L', 'XL', '2XL'],
-      colors: ['#ffffff', '#ec4899', '#3b82f6'],
-      description: 'Chất liệu 100% cotton 2 chiều 250gsm dày dặn, đứng phom. Điểm nhấn là họa tiết in đồ họa hộp chữ xếp hình Louis Vuitton đa sắc màu sáng tạo, phối cùng con súc sắc monogram rơi phía dưới trẻ trung, cá tính.'
-    },
-    {
-      id: 'nt-42',
-      title: 'Áo Thun Nike x Louis Vuitton Drip Swoosh Monogram',
-      category: 'tee',
-      categoryName: 'Áo Thun Nam',
-      price: 390000,
-      oldPrice: 490000,
-      rating: 5.0,
-      reviews: 245,
-      badge: 'best',
-      isLocal: true,
-      image: 'assets/images/products/ao-thun-nike-lv-drip-swoosh-monogram.webp',
-      imageHover: 'assets/images/products/ao-thun-nike-lv-drip-swoosh-monogram.webp',
-      sizes: ['M', 'L', 'XL', '2XL'],
-      colors: ['#111111', '#ffffff', '#78350f'],
-      description: 'Sự kết hợp bùng nổ giữa tinh thần thể thao Nike và sự xa xỉ của Louis Vuitton. Biểu tượng dấu Swoosh dệt họa tiết LV Monogram da nâu hiệu ứng sơn tan chảy (drip) độc đáo trên nền áo đen & trắng, tag cam sang trọng.'
-    },
-    {
-      id: 'nt-43',
-      title: 'Áo Thun Louis Vuitton Họa Tiết Phác Thảo Chim & Ruy Băng Kem',
-      category: 'tee',
-      categoryName: 'Áo Thun Nam',
-      price: 420000,
-      oldPrice: 520000,
-      rating: 4.9,
-      reviews: 167,
-      badge: 'new',
-      isLocal: true,
-      image: 'assets/images/products/ao-thun-lv-chim-va-ruy-bang-kem.webp',
-      imageHover: 'assets/images/products/ao-thun-lv-chim-va-ruy-bang-kem.webp',
-      sizes: ['M', 'L', 'XL', '2XL'],
-      colors: ['#fef3c7', '#1c1917'],
-      description: 'Thiết kế hội họa nghệ thuật đỉnh cao với dải ruy băng uốn lượn tạo hình logo LV lồng ghép đôi chim bồ câu tung cánh theo phong cách phác thảo nét chì than (charcoal sketch). Gam màu trắng kem vintage trang nhã.'
-    },
-    {
-      id: 'nt-44',
-      title: 'Áo Thun Polo Louis Vuitton Cổ Bẻ Xanh Navy Thêu Logo Ngực',
-      category: 'tee',
-      categoryName: 'Áo Polo Nam',
-      price: 450000,
-      oldPrice: 580000,
-      rating: 4.9,
-      reviews: 192,
-      badge: 'hot',
-      isLocal: false,
-      image: 'assets/images/products/ao-polo-lv-navy-theu-logo-nguc.webp',
-      imageHover: 'assets/images/products/ao-polo-lv-navy-theu-logo-nguc.webp',
-      sizes: ['M', 'L', 'XL', '2XL'],
-      colors: ['#1e293b', '#f1f5f9'],
-      description: 'Dáng áo polo cổ bẻ lịch lãm chuẩn quý ông streetwear, chất vải thun cá sấu pique cao cấp co giãn 4 chiều thoáng khí. Ngực áo thêu vi tính logo LV màu trắng bạc cách điệu cùng các đốm hoa monogram thanh lịch.'
-    },
-    {
-      id: 'nt-45',
-      title: 'Áo Thun Louis Vuitton Thêu Lưng Phong Cảnh Chùa & Núi Phú Sĩ',
-      category: 'tee',
-      categoryName: 'Áo Thun Nam',
-      price: 450000,
-      oldPrice: 590000,
-      rating: 5.0,
-      reviews: 215,
-      badge: 'best',
-      isLocal: true,
-      image: 'assets/images/products/ao-thun-lv-theu-lung-chua-nhat-ban-navy.webp',
-      imageHover: 'assets/images/products/ao-thun-lv-theu-lung-chua-nhat-ban-navy.webp',
-      sizes: ['M', 'L', 'XL', '2XL'],
-      colors: ['#1e293b', '#ffffff'],
-      description: 'Kiệt tác thời trang với bức tranh thêu chỉ nổi toàn bộ sau lưng mô phỏng phong cảnh chùa cổ 5 tầng và núi Phú Sĩ Nhật Bản phối cùng logo Paris LV. Form áo oversize rộng rủ phóng khoáng trên nền xanh navy đậm.'
-    },
-    {
-      id: 'nt-46',
-      title: 'Túi Trống Du Lịch Louis Vuitton Keepall Bandoulière 55 Monogram',
-      category: 'bag',
-      categoryName: 'Túi Du Lịch Nam',
-      price: 1250000,
-      oldPrice: 1650000,
-      rating: 5.0,
-      reviews: 142,
-      badge: 'best',
-      isLocal: true,
-      image: 'assets/images/products/tui-trong-lv-keepall-55-monogram-nau.webp',
-      imageHover: 'assets/images/products/tui-trong-lv-keepall-55-monogram-nau.webp',
-      sizes: ['55cm'],
-      colors: ['#78350f', '#d97706'],
-      description: 'Biểu tượng du lịch xa xỉ vượt thời gian kể từ năm 1930. Chất liệu Canvas Monogram phủ lớp chống thấm nước bền bỉ, quai xách đôi bằng da bò tự nhiên Vachetta may chỉ vàng nổi bật, phụ kiện khóa mạ vàng đồng sang trọng và dây đeo vai tháo rời linh hoạt.'
-    },
-    {
-      id: 'nt-47',
-      title: 'Túi Cầm Tay Clutch Louis Vuitton Toiletry Pouch 26 Monogram',
-      category: 'bag',
-      categoryName: 'Túi Clutch Cầm Tay',
-      price: 680000,
-      oldPrice: 890000,
-      rating: 4.9,
-      reviews: 188,
-      badge: 'hot',
-      isLocal: true,
-      image: 'assets/images/products/tui-clutch-lv-toiletry-pouch-monogram.webp',
-      imageHover: 'assets/images/products/tui-clutch-lv-toiletry-pouch-monogram.webp',
-      sizes: ['26cm'],
-      colors: ['#78350f', '#fef3c7'],
-      description: 'Mẫu clutch cầm tay dáng hộp rộng rãi size 26 đựng vừa iPad mini, điện thoại, ví tiền và mỹ phẩm tiện lợi. Họa tiết hoa monogram nâu huyền thoại, lót trong bằng da hạt cao cấp dễ dàng lau chùi, khóa kéo mạ vàng mượt mà.'
-    },
-    {
-      id: 'nt-48',
-      title: 'Balo Phượt Nam Louis Vuitton Christopher PM Monogram Eclipse Đen',
-      category: 'bag',
-      categoryName: 'Balo Nam Cao Cấp',
-      price: 1450000,
-      oldPrice: 1950000,
-      rating: 5.0,
-      reviews: 164,
-      badge: 'best',
-      isLocal: true,
-      image: 'assets/images/products/balo-lv-christopher-backpack-monogram-eclipse-den.webp',
-      imageHover: 'assets/images/products/balo-lv-christopher-backpack-monogram-eclipse-den.webp',
-      sizes: ['PM'],
-      colors: ['#1e293b', '#111111'],
-      description: 'Chiếc balo quân đội tái hiện phong cách dã ngoại sành điệu trong chất liệu Monogram Eclipse xám đen nam tính. Thiết kế nắp gập khóa bấm cài da thật, hai ngăn phụ tiện dụng bên hông và khoang chứa rộng có ngăn riêng cho laptop 15.6 inch.'
-    },
-    {
-      id: 'nt-49',
-      title: 'Balo Nam Louis Vuitton Discovery Monogram Denim Xanh Wash',
-      category: 'bag',
-      categoryName: 'Balo Nam Cao Cấp',
-      price: 1350000,
-      oldPrice: 1750000,
-      rating: 4.9,
-      reviews: 129,
-      badge: 'new',
-      isLocal: false,
-      image: 'assets/images/products/balo-lv-discovery-denim-monogram-xanh-wash.webp',
-      imageHover: 'assets/images/products/balo-lv-discovery-denim-monogram-xanh-wash.webp',
-      sizes: ['Standard'],
-      colors: ['#1e3a8a', '#ffffff'],
-      description: 'Chất vải Jean Denim xanh wash loang phủ kín hoa văn Monogram màu trắng bụi bặm, đậm chất streetwear giới trẻ. Form balo hình vòm ôm lưng êm ái với đệm mút lưới thoáng khí, phối quai da và khóa kéo khắc logo LV tinh xảo.'
-    },
-    {
-      id: 'nt-50',
-      title: 'Túi Đeo Chéo Nam Louis Vuitton S-Lock Messenger Da Taurillon Đen Nhám',
-      category: 'bag',
-      categoryName: 'Túi Đeo Chéo Nam',
-      price: 950000,
-      oldPrice: 1250000,
-      rating: 4.9,
-      reviews: 175,
-      badge: 'hot',
-      isLocal: true,
-      image: 'assets/images/products/tui-deo-cheo-lv-s-lock-messenger-da-taurillon-den.webp',
-      imageHover: 'assets/images/products/tui-deo-cheo-lv-s-lock-messenger-da-taurillon-den.webp',
-      sizes: ['Freesize'],
-      colors: ['#111111', '#1f2937'],
-      description: 'Kiểu dáng messenger hình hộp vuông vức thời thượng chế tác từ da bò Taurillon dập nổi vân Monogram sâu sắc nét. Điểm nhấn là khóa bấm S-Lock đen nhám lấy cảm hứng từ khóa rương cổ điển năm 1886 của hãng, quai đeo bản to dệt chữ Louis Vuitton nổi.'
-    }
-  ]);
+    : (window.getStoredProducts
+        ? window.getStoredProducts()
+        : (window.DEFAULT_PRODUCTS ? window.DEFAULT_PRODUCTS.slice() : []));
 
   // ==========================================
   // 2. STATE MANAGEMENT
@@ -979,11 +130,25 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (e) {}
   };
 
+  let visibleProductCount = 16;
+  let lastGridFilterKey = '';
+
+  window.loadMoreHomeProducts = () => {
+    visibleProductCount += 16;
+    renderProductGrid();
+  };
+
   const renderProductGrid = () => {
     const grid = document.getElementById('product-grid');
     if (!grid) return;
 
     syncDynamicProducts();
+
+    const filterKey = `${currentFilter}|${currentSort}`;
+    if (filterKey !== lastGridFilterKey) {
+      visibleProductCount = 16;
+      lastGridFilterKey = filterKey;
+    }
 
     let filtered = PRODUCTS.filter(p => {
       if (currentFilter === 'all') return true;
@@ -1008,8 +173,14 @@ document.addEventListener('DOMContentLoaded', () => {
       filtered.sort((a, b) => b.rating - a.rating);
     }
 
-    grid.innerHTML = filtered.map(p => {
+    const visibleList = filtered.slice(0, visibleProductCount);
+    const toThumb = (u) => (typeof window.getProductThumbUrl === 'function' ? window.getProductThumbUrl(u) : u);
+
+    grid.innerHTML = visibleList.map(p => {
       const isWishlisted = wishlist.includes(p.id);
+      const pUrl = window.getProductUrl ? window.getProductUrl(p) : '/san-pham/' + (p.slug || p.id);
+      const mainThumb = toThumb(p.image);
+      const hoverThumb = p.imageHover && p.imageHover !== p.image ? toThumb(p.imageHover) : '';
 
       return `
         <article class="product-card" data-id="${p.id}">
@@ -1023,9 +194,9 @@ document.addEventListener('DOMContentLoaded', () => {
               </svg>
             </button>
 
-            <a href="${window.getProductUrl ? window.getProductUrl(p) : '/san-pham/' + (p.slug || p.id)}" class="product-thumb-link">
-              <img class="product-img" src="${p.image}" alt="${p.title}" width="400" height="400" loading="lazy" decoding="async">
-              <img class="product-img-hover" src="${p.imageHover}" alt="${p.title} - ảnh phụ" width="400" height="400" loading="lazy" decoding="async">
+            <a href="${pUrl}" class="product-thumb-link">
+              <img class="product-img" src="${mainThumb}" alt="${p.title}" width="400" height="400" loading="lazy" decoding="async"${mainThumb !== p.image ? ` onerror="this.onerror=null;this.src='${p.image}'"` : ''}>
+              ${hoverThumb ? `<img class="product-img-hover" src="${hoverThumb}" alt="${p.title} - ảnh phụ" width="400" height="400" loading="lazy" decoding="async"${hoverThumb !== p.imageHover ? ` onerror="this.onerror=null;this.src='${p.imageHover}'"` : ''}>` : ''}
             </a>
 
             <div class="product-quick-actions">
@@ -1043,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="product-info">
             <span class="product-category">${p.categoryName || 'Streetwear'}</span>
             <h3 class="product-title" title="${p.title}">
-              <a href="${window.getProductUrl ? window.getProductUrl(p) : '/san-pham/' + (p.slug || p.id)}" style="color:inherit; text-decoration:none;">${p.title}</a>
+              <a href="${pUrl}" style="color:inherit; text-decoration:none;">${p.title}</a>
             </h3>
             
             <div class="product-meta">
@@ -1052,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ${p.oldPrice ? `<span class="price-old">${formatVND(p.oldPrice)}</span>` : ''}
               </div>
               <div class="product-rating">
-                <span>★</span> ${p.rating} <span style="color:#a3a3a3; font-size:0.6875rem">(${p.reviews})</span>
+                <span>★</span> ${p.rating} <span style="color:#d1d5db; font-size:0.6875rem">(${p.reviews})</span>
               </div>
             </div>
 
@@ -1063,6 +234,23 @@ document.addEventListener('DOMContentLoaded', () => {
         </article>
       `;
     }).join('');
+
+    // Render / update Load More button to keep initial DOM lightweight
+    const remaining = filtered.length - visibleList.length;
+    let loadMoreWrap = document.getElementById('home-load-more-wrap');
+    if (remaining > 0) {
+      if (!loadMoreWrap) {
+        loadMoreWrap = document.createElement('div');
+        loadMoreWrap.id = 'home-load-more-wrap';
+        loadMoreWrap.className = 'catalog-load-more-wrap';
+        const container = grid.closest('.catalog-scroll-container') || grid.parentNode;
+        container.insertAdjacentElement('afterend', loadMoreWrap);
+      }
+      loadMoreWrap.style.display = 'flex';
+      loadMoreWrap.innerHTML = `<button type="button" class="btn-load-more-catalog" onclick="window.loadMoreHomeProducts()">Xem Thêm Sản Phẩm (còn ${remaining} mẫu) ↓</button>`;
+    } else if (loadMoreWrap) {
+      loadMoreWrap.style.display = 'none';
+    }
 
     if (window.updateCatalogArrows) {
       setTimeout(window.updateCatalogArrows, 100);
@@ -1115,6 +303,22 @@ document.addEventListener('DOMContentLoaded', () => {
     saveState();
     openCartDrawer();
     showToast(`Đã thêm "${product.title}" vào giỏ hàng!`, '🔥');
+
+    if (typeof window.ntTrackEvent === 'function') {
+      const trackedPrice = Number(product.price) || 0;
+      window.ntTrackEvent('add_to_cart', {
+        currency: 'VND',
+        value: trackedPrice * qty,
+        items: [{
+          item_id: product.id,
+          item_name: product.title,
+          item_category: product.categoryName || product.category || 'Streetwear',
+          item_variant: size,
+          price: trackedPrice,
+          quantity: qty
+        }]
+      });
+    }
   };
 
   window.updateCartQty = (index, delta) => {
@@ -1122,8 +326,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const curQty = Math.max(1, Number(cart[index].qty || cart[index].quantity || 1));
     const newQty = curQty + delta;
     if (newQty <= 0) {
-      cart.splice(index, 1);
+      const removed = cart.splice(index, 1)[0];
       showToast('Đã xóa sản phẩm khỏi giỏ hàng', '🗑️');
+      if (removed && typeof window.ntTrackEvent === 'function') {
+        const p = Number(removed.price) || 0;
+        window.ntTrackEvent('remove_from_cart', {
+          currency: 'VND',
+          value: p * curQty,
+          items: [{
+            item_id: removed.productId || removed.id,
+            item_name: removed.title,
+            item_category: removed.category || 'Streetwear',
+            item_variant: removed.size || 'M',
+            price: p,
+            quantity: curQty
+          }]
+        });
+      }
     } else {
       cart[index].qty = newQty;
       cart[index].quantity = newQty;
@@ -1425,6 +644,21 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('checkout-modal').classList.add('active');
     document.body.style.overflow = 'hidden';
     updateCheckoutQR(finalTotal);
+
+    if (typeof window.ntTrackEvent === 'function') {
+      window.ntTrackEvent('begin_checkout', {
+        currency: 'VND',
+        value: finalTotal,
+        items: cart.map(it => ({
+          item_id: it.productId || it.id,
+          item_name: it.title,
+          item_category: it.category || 'Streetwear',
+          item_variant: it.size || 'M',
+          price: Number(it.price) || 0,
+          quantity: Math.max(1, Number(it.qty || it.quantity || 1))
+        }))
+      });
+    }
   };
 
   window.closeCheckoutModal = () => {
@@ -1484,6 +718,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const orderId = 'NT-NB' + Math.floor(1000 + Math.random() * 9000);
+
+    if (typeof window.ntTrackEvent === 'function') {
+      const orderTotal = cart.reduce((sum, item) => sum + ((Number(item.price) || 0) * Math.max(1, Number(item.qty || item.quantity || 1))), 0);
+      window.ntTrackEvent('purchase', {
+        transaction_id: orderId,
+        value: orderTotal,
+        currency: 'VND',
+        items: cart.map(it => ({
+          item_id: it.productId || it.id,
+          item_name: it.title,
+          item_category: it.category || 'Streetwear',
+          item_variant: it.size || 'M',
+          price: Number(it.price) || 0,
+          quantity: Math.max(1, Number(it.qty || it.quantity || 1))
+        }))
+      });
+    }
 
     // Success Screen
     const modalContent = document.getElementById('checkout-form-container');

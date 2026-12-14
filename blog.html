@@ -5,15 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Tạp Chí Streetwear & Cẩm Nang Phối Đồ | NGUYEN TU FASHION Ninh Bình</title>
   <meta name="description" content="Khám phá các xu hướng thời trang Streetwear mới nhất, mẹo phối đồ Blokecore, cẩm nang chọn size chuẩn xác từ Nguyen Tu Fashion Ninh Bình.">
-  <link rel="icon" type="image/png" href="/assets/images/logo.png">
+  <link rel="icon" type="image/png" href="/assets/images/favicon-64.png">
 
-  <!-- Google Fonts -->
+  <!-- Preload Hero Banner LCP -->
+  <link rel="preload" as="image" href="/assets/images/hero-banner-mobile.webp?v=15.0" media="(max-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/images/hero-banner.webp?v=15.0" media="(min-width: 769px)" fetchpriority="high">
+
+  <!-- Google Fonts (Non-render-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=11.0">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=11.0">
+  <link rel="stylesheet" href="/assets/css/style.min.css?v=13.0">
+  <link rel="stylesheet" href="/assets/css/pages.min.css?v=13.0">
 </head>
 <body>
 
@@ -86,7 +91,7 @@
       </button>
 
       <a href="/" class="brand-wrapper">
-        <img src="/assets/images/logo.png" alt="Nguyen Tu Fashion Logo" class="brand-logo-img" width="44" height="44">
+        <img src="/assets/images/logo-sm.webp" alt="Nguyen Tu Fashion Logo" class="brand-logo-img" width="44" height="44" decoding="async">
         <div class="brand-text">
           <span class="brand-name">NGUYENTU</span>
           <span class="brand-sub">FASHION • EST. 2026</span>
@@ -114,11 +119,11 @@
             <line x1="12" y1="22.08" x2="12" y2="12"></line>
           </svg>
         </a>
-        <button class="action-btn" title="Tìm kiếm" onclick="window.openSearchModal()">
+        <button class="action-btn" title="Tìm kiếm" aria-label="Tìm kiếm sản phẩm" onclick="window.openSearchModal()">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </button>
 
-        <a href="/products?filter=wishlist" class="action-btn" title="Yêu thích">
+        <a href="/products?filter=wishlist" class="action-btn" title="Yêu thích" aria-label="Danh sách yêu thích">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
           <span class="action-badge wishlist-count-badge" style="display:none;">0</span>
         </a>
@@ -126,7 +131,7 @@
         
         
 
-        <a href="/cart" class="action-btn" title="Giỏ hàng">
+        <a href="/cart" class="action-btn" title="Giỏ hàng" aria-label="Giỏ hàng">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
           <span class="action-badge cart-count-badge" style="display:none;">0</span>
         </a>
@@ -171,8 +176,8 @@
 
     <!-- Newsletter CTA Box -->
     <div class="blog-newsletter-card">
-      <span style="color:var(--accent-red); font-size:0.8125rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; display:block; margin-bottom:8px;">BẢN TIN NGUYEN TU STYLIST</span>
-      <h3 class="blog-newsletter-title">NHẬN VOUCHER 50.000₫ & XU HƯỚNG MỚI</h3>
+      <span style="color:var(--accent-red-text, #ff8fa0); font-size:0.8125rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; display:block; margin-bottom:8px;">BẢN TIN NGUYEN TU STYLIST</span>
+      <h2 class="blog-newsletter-title">NHẬN VOUCHER 50.000₫ & XU HƯỚNG MỚI</h2>
       <p class="blog-newsletter-desc">
         Đăng ký nhận bài viết phong cách hàng tuần và mã ưu đãi độc quyền dành riêng cho khách hàng thân thiết.
       </p>
@@ -202,16 +207,16 @@
       <div class="footer-top">
         <div>
           <a href="/" class="footer-brand-logo">
-            <img src="/assets/images/logo.png" alt="Logo NGUYENTU FASHION" class="footer-brand-img" width="44" height="44" loading="lazy" decoding="async">
+            <img src="/assets/images/logo-sm.webp" alt="Logo NGUYENTU FASHION" class="footer-brand-img" width="44" height="44" loading="lazy" decoding="async">
             <span class="footer-brand-name">NGUYENTU <span class="brand-fashion">FASHION</span></span>
           </a>
-          <p style="color:#9ca3af; font-size:0.875rem; line-height:1.6; max-width:320px;">
+          <p style="color:#d1d5db; font-size:0.875rem; line-height:1.6; max-width:320px;">
             Thương hiệu thời trang Streetwear phong cách giới trẻ hàng đầu Ninh Bình. Showroom trải nghiệm tại Khánh Nhạc, giao hỏa tốc 2H toàn tỉnh.
           </p>
         </div>
 
         <div>
-          <h4 class="footer-heading">Danh Mục</h4>
+          <h2 class="footer-heading">Danh Mục</h2>
           <ul class="footer-links">
             <li><a href="/danh-muc/ao-khoac">Áo Khoác Gió</a></li>
             <li><a href="/danh-muc/ao-thun">Áo Thun Streetwear</a></li>
@@ -222,24 +227,25 @@
         </div>
 
         <div>
-          <h4 class="footer-heading">Chính Sách</h4>
+          <h2 class="footer-heading">Chính Sách</h2>
           <ul class="footer-links">
+            <li><a href="/gioi-thieu">Giới Thiệu Nguyen Tu Fashion</a></li>
             <li><a href="/chinh-sach/doi-tra">Chính Sách Đổi Trả 7 Ngày</a></li>
-            <li><a href="/contact">Vận Chuyển Hỏa Tốc Ninh Bình</a></li>
-            <li><a href="/contact">Chính Sách Đồng Kiểm COD</a></li>
-            <li><a href="/contact">Bảo Hành & Đổi Size</a></li>
+            <li><a href="/chinh-sach/van-chuyen">Vận Chuyển Hỏa Tốc Ninh Bình</a></li>
+            <li><a href="/chinh-sach/thanh-toan">Thanh Toán VietQR &amp; COD</a></li>
+            <li><a href="/chinh-sach/cau-hoi-thuong-gap">Câu Hỏi Thường Gặp (FAQs)</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="footer-heading">Showroom Ninh Bình</h4>
-          <p style="font-size:0.875rem; color:#9ca3af; line-height:1.6; margin-bottom:8px;">
+          <h2 class="footer-heading">Showroom Ninh Bình</h2>
+          <p style="font-size:0.875rem; color:#d1d5db; line-height:1.6; margin-bottom:8px;">
             <a href="/contact" style="color:inherit; text-decoration:none;">📍 Khánh Nhạc, Yên Khánh, Ninh Bình</a>
           </p>
-          <p style="font-size:0.875rem; color:#9ca3af; margin-bottom:8px;">
+          <p style="font-size:0.875rem; color:#d1d5db; margin-bottom:8px;">
             📞 <a href="tel:0342767002" style="color:var(--accent-gold); font-weight:700; text-decoration:none;">0342.767.002</a>
           </p>
-          <p style="font-size:0.875rem; color:#9ca3af; margin-bottom:12px;">
+          <p style="font-size:0.875rem; color:#d1d5db; margin-bottom:12px;">
             🕒 08:30 - 22:00 hàng ngày
           </p>
           <div class="footer-socials">
@@ -258,23 +264,33 @@
   </footer>
 
   <!-- COMMON JS & CHAT WIDGET -->
-  <script src="/assets/js/common.js?v=7.0"></script>
-  <script src="/assets/js/chat-widget.js?v=2.0" defer></script>
+  <script src="/assets/js/common.min.js?v=9.0" defer></script>
+  <script src="/assets/js/chat-widget.min.js?v=3.0" defer></script>
 
   <!-- BLOG LOGIC -->
   <script>
-    let ALL_ARTICLES = [];
+    let ALL_ARTICLES = Array.isArray(window.__SSR_ARTICLES__) ? window.__SSR_ARTICLES__ : [];
     let currentBlogCategory = 'all';
 
     async function loadArticles() {
-      try {
-        const res = await fetch('/api/articles');
-        if (res.ok) {
-          const data = await res.json();
-          ALL_ARTICLES = data.articles || [];
+      const spotlightWrap = document.getElementById('blog-spotlight-wrap');
+      const hasSsrSpotlight = spotlightWrap && spotlightWrap.querySelector('[data-ssr="1"]');
+
+      // Already hydrated cleanly from SSR -> avoid DOM wipe & CLS
+      if (ALL_ARTICLES.length > 0 && hasSsrSpotlight) {
+        return;
+      }
+
+      if (ALL_ARTICLES.length === 0) {
+        try {
+          const res = await fetch('/api/articles');
+          if (res.ok) {
+            const data = await res.json();
+            ALL_ARTICLES = data.articles || [];
+          }
+        } catch (e) {
+          console.warn('Could not fetch articles from /api/articles');
         }
-      } catch (e) {
-        console.warn('Could not fetch articles from /api/articles');
       }
 
       if (!ALL_ARTICLES || ALL_ARTICLES.length === 0) {
@@ -297,10 +313,11 @@
       const list = ALL_ARTICLES.filter(a => (currentBlogCategory === 'all' || a.category === currentBlogCategory));
       const spotlightWrap = document.getElementById('blog-spotlight-wrap');
       const grid = document.getElementById('blog-grid-list');
+      const toThumb = (u) => (typeof window.getProductThumbUrl === 'function' ? window.getProductThumbUrl(u) : u);
 
       if (!list || list.length === 0) {
         spotlightWrap.innerHTML = '';
-        grid.innerHTML = '<p style="text-align:center; padding:40px; color:#888; grid-column:1/-1;">Chưa có bài viết trong danh mục này.</p>';
+        grid.innerHTML = '<p style="text-align:center; padding:40px; color:#d1d5db; grid-column:1/-1;">Chưa có bài viết trong danh mục này.</p>';
         return;
       }
 
@@ -308,11 +325,12 @@
       if (currentBlogCategory === 'all' && list.length > 0) {
         const top = list[0];
         const topUrl = window.getArticleUrl ? window.getArticleUrl(top) : `/bai-viet/${top.slug || top.id}`;
+        const topThumb = toThumb(top.thumbnail);
         spotlightWrap.innerHTML = `
           <article class="blog-spotlight-card">
             <div class="blog-spotlight-thumb">
               <a href="${topUrl}" aria-label="${top.title}">
-                <img src="${top.thumbnail}" alt="${top.title}" width="640" height="400" loading="lazy" decoding="async">
+                <img src="${topThumb}" alt="${top.title}" width="640" height="400" fetchpriority="high" decoding="async"${topThumb !== top.thumbnail ? ` onerror="this.onerror=null;this.src='${top.thumbnail}'"` : ''}>
               </a>
             </div>
             <div class="blog-spotlight-content">
@@ -330,7 +348,7 @@
               </p>
               <div class="blog-spotlight-footer">
                 <span class="blog-spotlight-author">Tác giả: <strong>${top.author}</strong> • ${top.publishDate}</span>
-                <a href="${topUrl}" class="btn btn-primary blog-spotlight-btn">Đọc Bài Viết →</a>
+                <a href="${topUrl}" class="btn btn-primary blog-spotlight-btn" aria-label="Đọc bài viết: ${top.title}">Đọc Bài Viết →</a>
               </div>
             </div>
           </article>
@@ -344,11 +362,12 @@
 
       grid.innerHTML = otherArticles.map(a => {
         const aUrl = window.getArticleUrl ? window.getArticleUrl(a) : `/bai-viet/${a.slug || a.id}`;
+        const aThumb = toThumb(a.thumbnail);
         return `
         <article class="blog-card">
           <div class="blog-card-thumb-wrap">
-            <a href="${aUrl}">
-              <img src="${a.thumbnail}" alt="${a.title}" width="480" height="300" loading="lazy" decoding="async">
+            <a href="${aUrl}" aria-label="${a.title}">
+              <img src="${aThumb}" alt="${a.title}" width="480" height="300" loading="lazy" decoding="async"${aThumb !== a.thumbnail ? ` onerror="this.onerror=null;this.src='${a.thumbnail}'"` : ''}>
             </a>
           </div>
           <div class="blog-card-body">
@@ -363,7 +382,7 @@
             <p class="blog-card-excerpt">${a.excerpt}</p>
             <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.06); padding-top:12px; margin-top:auto;">
               <span style="font-size:0.75rem; color:var(--text-muted);">${a.publishDate}</span>
-              <a href="${aUrl}" class="blog-card-readmore">Đọc Tiếp →</a>
+              <a href="${aUrl}" class="blog-card-readmore" aria-label="Đọc tiếp: ${a.title}">Đọc Tiếp →</a>
             </div>
           </div>
         </article>
@@ -383,7 +402,7 @@
     <!-- Drawer Header -->
     <div class="drawer-header">
       <a href="/" class="drawer-brand" onclick="window.closeMobileMenu()">
-        <img src="/assets/images/logo.png" alt="Logo" class="drawer-logo" width="40" height="40" loading="lazy">
+        <img src="/assets/images/logo-sm.webp" alt="Logo" class="drawer-logo" width="40" height="40" loading="lazy" decoding="async">
         <div class="drawer-brand-text">
           <span class="drawer-brand-name">NGUYENTU</span>
           <span class="drawer-brand-sub">FASHION • NINH BÌNH</span>

@@ -4,13 +4,24 @@
   "description": "Nguyen Tu Fashion - Streetwear E-Commerce Platform Ninh Binh",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "build:assets": "node scripts/optimize-assets.js && node scripts/build-assets.js"
   },
-  "keywords": ["streetwear", "fashion", "ecommerce", "ninh-binh", "vietqr"],
+  "keywords": [
+    "streetwear",
+    "fashion",
+    "ecommerce",
+    "ninh-binh",
+    "vietqr"
+  ],
   "author": "Nguyen Tu Fashion",
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6"
   }
 }

@@ -7,16 +7,16 @@
   <meta name="description" content="Quản lý và tra cứu tiến trình đơn hàng của bạn tại Nguyen Tu Fashion. Hỗ trợ hủy đơn hàng trực tuyến và đánh giá chất lượng sản phẩm.">
 
   <!-- Favicon & Brand Icons -->
-  <link rel="icon" type="image/png" href="/assets/images/logo.png">
+  <link rel="icon" type="image/png" href="/assets/images/favicon-64.png">
 
   <!-- Core Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;700;800;900&display=swap" rel="stylesheet"></noscript>
 
   <!-- Style Sheets -->
-  <link rel="stylesheet" href="/assets/css/style.css?v=11.0">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=11.0">
+  <link rel="stylesheet" href="/assets/css/style.min.css?v=13.0">
+  <link rel="stylesheet" href="/assets/css/pages.min.css?v=13.0">
 
   <style>
     /* ==========================================================================
@@ -757,7 +757,7 @@
       </button>
 
       <a href="/" class="brand-wrapper">
-        <img src="/assets/images/logo.png" alt="Nguyen Tu Fashion Logo" class="brand-logo-img" width="44" height="44">
+        <img src="/assets/images/logo-sm.webp" alt="Nguyen Tu Fashion Logo" class="brand-logo-img" width="44" height="44">
         <div class="brand-text">
           <span class="brand-name">NGUYENTU</span>
           <span class="brand-sub">FASHION • EST. 2026</span>
@@ -941,7 +941,7 @@
       </div>
 
       <div id="review-target-product" style="display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.04); padding:10px 14px; border-radius:8px; margin-bottom:18px;">
-        <img id="review-prod-img" src="/assets/images/products/ao-khoac-argentina-trang.webp" style="width:50px; height:60px; object-fit:cover; border-radius:4px; background:#240409;" width="300" height="300" loading="lazy" decoding="async">
+        <img id="review-prod-img" src="/assets/images/products/ao-khoac-argentina-trang.webp" alt="Ảnh sản phẩm đánh giá" style="width:50px; height:60px; object-fit:cover; border-radius:4px; background:#240409;" width="64" height="64" loading="lazy" decoding="async">
         <div>
           <h4 id="review-prod-title" style="font-size:0.9375rem; font-weight:700; color:#fff; margin-bottom:4px;">Áo Khoác Streetwear</h4>
           <span id="review-prod-meta" style="font-size:0.75rem; color:var(--text-muted);">Size: M • Mã đơn: NT-NB0000</span>
@@ -1043,16 +1043,16 @@
       <div class="footer-top">
         <div>
           <a href="/" class="footer-brand-logo">
-            <img src="/assets/images/logo.png" alt="Logo NGUYENTU FASHION" class="footer-brand-img" width="44" height="44" loading="lazy" decoding="async">
+            <img src="/assets/images/logo-sm.webp" alt="Logo NGUYENTU FASHION" class="footer-brand-img" width="44" height="44" loading="lazy" decoding="async">
             <span class="footer-brand-name">NGUYENTU <span class="brand-fashion">FASHION</span></span>
           </a>
-          <p style="color:#9ca3af; font-size:0.875rem; line-height:1.6; max-width:320px;">
+          <p style="color:#d1d5db; font-size:0.875rem; line-height:1.6; max-width:320px;">
             Thương hiệu thời trang Streetwear phong cách giới trẻ hàng đầu Ninh Bình. Showroom trải nghiệm tại Khánh Nhạc, giao hỏa tốc 2H toàn tỉnh.
           </p>
         </div>
 
         <div>
-          <h4 class="footer-heading">Danh Mục</h4>
+          <h2 class="footer-heading">Danh Mục</h2>
           <ul class="footer-links">
             <li><a href="/danh-muc/ao-khoac">Áo Khoác Gió</a></li>
             <li><a href="/danh-muc/ao-thun">Áo Thun Streetwear</a></li>
@@ -1063,24 +1063,25 @@
         </div>
 
         <div>
-          <h4 class="footer-heading">Chính Sách</h4>
+          <h2 class="footer-heading">Chính Sách</h2>
           <ul class="footer-links">
+            <li><a href="/gioi-thieu">Giới Thiệu Nguyen Tu Fashion</a></li>
             <li><a href="/chinh-sach/doi-tra">Chính Sách Đổi Trả 7 Ngày</a></li>
-            <li><a href="/contact">Vận Chuyển Hỏa Tốc Ninh Bình</a></li>
-            <li><a href="/contact">Chính Sách Đồng Kiểm COD</a></li>
-            <li><a href="/contact">Bảo Hành & Đổi Size</a></li>
+            <li><a href="/chinh-sach/van-chuyen">Vận Chuyển Hỏa Tốc Ninh Bình</a></li>
+            <li><a href="/chinh-sach/thanh-toan">Thanh Toán VietQR &amp; COD</a></li>
+            <li><a href="/chinh-sach/cau-hoi-thuong-gap">Câu Hỏi Thường Gặp (FAQs)</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="footer-heading">Showroom Ninh Bình</h4>
-          <p style="font-size:0.875rem; color:#9ca3af; line-height:1.6; margin-bottom:8px;">
+          <h2 class="footer-heading">Showroom Ninh Bình</h2>
+          <p style="font-size:0.875rem; color:#d1d5db; line-height:1.6; margin-bottom:8px;">
             <a href="/contact" style="color:inherit; text-decoration:none;">📍 Khánh Nhạc, Yên Khánh, Ninh Bình</a>
           </p>
-          <p style="font-size:0.875rem; color:#9ca3af; margin-bottom:8px;">
+          <p style="font-size:0.875rem; color:#d1d5db; margin-bottom:8px;">
             📞 <a href="tel:0342767002" style="color:var(--accent-gold); font-weight:700; text-decoration:none;">0342.767.002</a>
           </p>
-          <p style="font-size:0.875rem; color:#9ca3af; margin-bottom:12px;">
+          <p style="font-size:0.875rem; color:#d1d5db; margin-bottom:12px;">
             🕒 08:30 - 22:00 hàng ngày
           </p>
           <div class="footer-socials">
@@ -1120,8 +1121,8 @@
   </nav>
 
   <!-- COMMON JS & CHAT WIDGET -->
-  <script src="/assets/js/common.js?v=7.0"></script>
-  <script src="/assets/js/chat-widget.js?v=2.0" defer></script>
+  <script src="/assets/js/common.min.js?v=9.0" defer></script>
+  <script src="/assets/js/chat-widget.min.js?v=3.0" defer></script>
 
   <!-- ==========================================
        MY ORDERS PAGE JAVASCRIPT LOGIC

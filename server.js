@@ -114,7 +114,8 @@ app.use('/api', (req, res, next) => {
 
 // Serve static frontend assets only under /assets (all HTML pages go through SSR routes below)
 const staticAssetOptions = {
-  maxAge: '7d',
+  maxAge: '365d',
+  immutable: true,
   etag: true,
   lastModified: true
 };
@@ -360,6 +361,27 @@ async function readDB(options = {}) {
 
   if (IS_VERCEL) {
     const token = getGitHubToken();
+
+    // Fast path for public SSR & catalog reads: never block HTML TTFB on GitHub API!
+    // Serve warm memory cache or local disk snapshot immediately and refresh in background (SWR).
+    if (!forceFresh && !bypassShortCache) {
+      if (!memoryDbCache) {
+        memoryDbCache = readLocalDiskDB();
+        lastCacheSync = now;
+      }
+      if (token && (now - lastGitHubSync >= CACHE_TTL_MS) && !pendingGitHubRead) {
+        const bgPromise = fetchDBFromGitHub(token, { bypassEtag: false })
+          .catch(() => null)
+          .finally(() => {
+            if (pendingGitHubRead === bgPromise) {
+              pendingGitHubRead = null;
+            }
+          });
+        pendingGitHubRead = bgPromise;
+      }
+      return memoryDbCache;
+    }
+
     const shouldFetchGitHub = token && (
       bypassShortCache ||
       (forceFresh && (now - lastGitHubSync >= FRESH_COALESCE_MS)) ||
@@ -1847,22 +1869,34 @@ app.get('/google240b3b74e7d5f526.html', (req, res) => {
   res.send('google-site-verification: google240b3b74e7d5f526.html');
 });
 
-// robots.txt & dynamic sitemap.xml
+// robots.txt, llms.txt & dynamic sitemap.xml
+function setPublicSsrCache(res, sMaxAge = 300, swr = 86400) {
+  res.set('Cache-Control', `public, max-age=0, s-maxage=${sMaxAge}, stale-while-revalidate=${swr}`);
+}
+
 app.get('/robots.txt', (req, res) => {
   res.set('Content-Type', 'text/plain; charset=utf-8');
-  res.set('Cache-Control', 'public, max-age=3600');
+  res.set('Cache-Control', 'public, max-age=3600, s-maxage=3600');
   res.send(seo.generateRobotsTxt());
 });
+
+app.get('/llms.txt', asyncHandler(async (req, res) => {
+  const db = await readDB();
+  res.set('Content-Type', 'text/plain; charset=utf-8');
+  res.set('Cache-Control', 'public, max-age=3600, s-maxage=3600');
+  res.send(seo.generateLlmsTxt(db));
+}));
 
 app.get('/sitemap.xml', asyncHandler(async (req, res) => {
   const db = await readDB();
   res.set('Content-Type', 'application/xml; charset=utf-8');
-  res.set('Cache-Control', 'public, max-age=1800, s-maxage=1800');
+  res.set('Cache-Control', 'public, max-age=1800, s-maxage=1800, stale-while-revalidate=86400');
   res.send(seo.generateSitemapXml(db));
 }));
 
 app.get('/favicon.ico', (req, res) => {
-  res.sendFile(path.join(__dirname, 'assets', 'images', 'logo.png'));
+  res.set('Cache-Control', 'public, max-age=31536000, immutable');
+  res.sendFile(path.join(__dirname, 'assets', 'images', 'favicon-64.png'));
 });
 
 // Check custom 301 redirects recorded on slug changes
@@ -1923,6 +1957,7 @@ app.get(['/blog-detail', '/blog-detail.html', '/blog/:id'], asyncHandler(async (
 app.get('/', asyncHandler(async (req, res) => {
   const db = await readDB();
   res.set('Content-Type', 'text/html; charset=utf-8');
+  setPublicSsrCache(res);
   res.send(seo.renderHomePage(db));
 }));
 
@@ -1934,6 +1969,7 @@ app.get('/products', asyncHandler(async (req, res) => {
   }
   const db = await readDB();
   res.set('Content-Type', 'text/html; charset=utf-8');
+  setPublicSsrCache(res);
   res.send(seo.renderProductsPage(db, {
     categoryKey: (cat && seo.CATEGORY_BY_KEY[cat]) ? cat : 'all',
     query: req.query
@@ -1952,6 +1988,7 @@ app.get('/danh-muc/:slug', asyncHandler(async (req, res) => {
     return res.status(404).send(seo.render404Page(db));
   }
   res.set('Content-Type', 'text/html; charset=utf-8');
+  setPublicSsrCache(res);
   res.send(seo.renderProductsPage(db, { categoryKey: catMeta.key, query: req.query }));
 }));
 
@@ -1969,12 +2006,14 @@ app.get('/san-pham/:slug', asyncHandler(async (req, res) => {
     return res.redirect(301, seo.getProductUrl(product));
   }
   res.set('Content-Type', 'text/html; charset=utf-8');
+  setPublicSsrCache(res);
   res.send(seo.renderProductDetailPage(db, product));
 }));
 
 app.get('/blog', asyncHandler(async (req, res) => {
   const db = await readDB();
   res.set('Content-Type', 'text/html; charset=utf-8');
+  setPublicSsrCache(res);
   res.send(seo.renderBlogListPage(db));
 }));
 
@@ -1991,18 +2030,21 @@ app.get('/bai-viet/:slug', asyncHandler(async (req, res) => {
     return res.redirect(301, seo.getArticleUrl(article));
   }
   res.set('Content-Type', 'text/html; charset=utf-8');
+  setPublicSsrCache(res);
   res.send(seo.renderBlogDetailPage(db, article));
 }));
 
 app.get('/contact', asyncHandler(async (req, res) => {
   const db = await readDB();
   res.set('Content-Type', 'text/html; charset=utf-8');
+  setPublicSsrCache(res);
   res.send(seo.renderContactPage(db));
 }));
 
 app.get('/gioi-thieu', asyncHandler(async (req, res) => {
   const db = await readDB();
   res.set('Content-Type', 'text/html; charset=utf-8');
+  setPublicSsrCache(res);
   res.send(seo.renderPolicyPage(db, 'gioi-thieu'));
 }));
 
@@ -2011,12 +2053,14 @@ app.get('/chinh-sach/:slug', asyncHandler(async (req, res) => {
   const html = seo.renderPolicyPage(db, req.params.slug);
   res.set('Content-Type', 'text/html; charset=utf-8');
   if (!html) return res.status(404).send(seo.render404Page(db));
+  setPublicSsrCache(res);
   res.send(html);
 }));
 
 // Utility / Transactional Pages (noindex, follow)
 app.get('/cart', asyncHandler(async (req, res) => {
   const db = await readDB();
+  res.set('Cache-Control', 'private, no-store');
   res.set('Content-Type', 'text/html; charset=utf-8');
   res.send(seo.renderUtilityPage(db, 'cart.html', {
     title: 'Giỏ Hàng Của Bạn | Nguyen Tu Fashion',
@@ -2027,6 +2071,7 @@ app.get('/cart', asyncHandler(async (req, res) => {
 
 app.get('/checkout', asyncHandler(async (req, res) => {
   const db = await readDB();
+  res.set('Cache-Control', 'private, no-store');
   res.set('Content-Type', 'text/html; charset=utf-8');
   res.send(seo.renderUtilityPage(db, 'checkout.html', {
     title: 'Thanh Toán Đơn Hàng | Nguyen Tu Fashion',
@@ -2037,6 +2082,7 @@ app.get('/checkout', asyncHandler(async (req, res) => {
 
 app.get('/orders', asyncHandler(async (req, res) => {
   const db = await readDB();
+  res.set('Cache-Control', 'private, no-store');
   res.set('Content-Type', 'text/html; charset=utf-8');
   res.send(seo.renderUtilityPage(db, 'orders.html', {
     title: 'Tra Cứu Đơn Hàng | Nguyen Tu Fashion',
@@ -2048,11 +2094,13 @@ app.get('/orders', asyncHandler(async (req, res) => {
 app.get('/admin', asyncHandler(async (req, res) => {
   const db = await readDB();
   res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.set('X-Robots-Tag', 'noindex, nofollow');
   res.set('Content-Type', 'text/html; charset=utf-8');
   res.send(seo.renderUtilityPage(db, 'admin.html', {
     title: 'Quản Trị Hệ Thống | Nguyen Tu Fashion',
     description: 'Trang quản trị nội bộ Nguyen Tu Fashion.',
-    canonicalPath: '/admin'
+    canonicalPath: '/admin',
+    disableTracking: true
   }));
 }));
 

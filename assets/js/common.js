@@ -99,6 +99,40 @@
   };
 
 
+  // --------------------------------------------------------------------------
+  // 1B. GA4 ENHANCED E-COMMERCE & CONVERSION TRACKING HELPER
+  // --------------------------------------------------------------------------
+  window.ntTrackEvent = function (eventName, params = {}) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params);
+      } else if (Array.isArray(window.dataLayer)) {
+        window.dataLayer.push({ event: eventName, ...params });
+      }
+      if (typeof window.fbq === 'function') {
+        const fbMap = {
+          view_item: 'ViewContent',
+          add_to_cart: 'AddToCart',
+          begin_checkout: 'InitiateCheckout',
+          purchase: 'Purchase',
+          search: 'Search',
+          generate_lead: 'Lead'
+        };
+        const fbEvent = fbMap[eventName];
+        if (fbEvent) {
+          const fbPayload = { currency: params.currency || 'VND' };
+          if (params.value !== undefined) fbPayload.value = params.value;
+          if (params.search_term) fbPayload.search_string = params.search_term;
+          if (Array.isArray(params.items) && params.items.length > 0) {
+            fbPayload.content_ids = params.items.map(i => i.item_id).filter(Boolean);
+            fbPayload.content_type = 'product';
+          }
+          window.fbq('track', fbEvent, fbPayload);
+        }
+      }
+    } catch (e) {}
+  };
+
   // Toast Notification
   window.showToast = function (message, type = 'success', actionLink = null, actionText = null) {
     let container = document.getElementById('toast-container');
@@ -212,6 +246,20 @@
     window.saveCart(cart);
     window.showToast(`Đã thêm "${item ? item.title : 'sản phẩm'}" (${size}) vào giỏ hàng!`, 'success', 'cart.html', 'Xem Giỏ Hàng →');
 
+    const trackedPrice = item ? Number(item.price) || 0 : 450000;
+    window.ntTrackEvent('add_to_cart', {
+      currency: 'VND',
+      value: trackedPrice * quantity,
+      items: [{
+        item_id: productId,
+        item_name: item ? item.title : ('Sản phẩm ' + productId),
+        item_category: item ? (item.categoryName || item.category || 'Streetwear') : 'Streetwear',
+        item_variant: size,
+        price: trackedPrice,
+        quantity: quantity
+      }]
+    });
+
     // Trigger custom event for reactive UI update
     window.dispatchEvent(new CustomEvent('cartUpdated', { detail: { cart } }));
   };
@@ -221,6 +269,22 @@
     if (index >= 0 && index < cart.length) {
       const removed = cart.splice(index, 1)[0];
       window.saveCart(cart);
+      if (removed) {
+        const q = Math.max(1, Number(removed.quantity || removed.qty || 1));
+        const p = Number(removed.price) || 0;
+        window.ntTrackEvent('remove_from_cart', {
+          currency: 'VND',
+          value: p * q,
+          items: [{
+            item_id: removed.productId || removed.id,
+            item_name: removed.title,
+            item_category: removed.category || 'Streetwear',
+            item_variant: removed.size || 'M',
+            price: p,
+            quantity: q
+          }]
+        });
+      }
       if (!silent) {
         window.showToast(`Đã xóa sản phẩm khỏi giỏ hàng`, 'info');
       }
@@ -479,6 +543,7 @@
     if (modal) modal.classList.remove('active');
   };
 
+  let _searchTrackTimer = null;
   window.handleSearchInput = function (e) {
     const query = (e.target.value || '').toLowerCase().trim();
     const list = document.getElementById('search-results-list');
@@ -491,6 +556,13 @@
         </div>
       `;
       return;
+    }
+
+    clearTimeout(_searchTrackTimer);
+    if (query.length >= 2) {
+      _searchTrackTimer = setTimeout(() => {
+        window.ntTrackEvent('search', { search_term: query });
+      }, 600);
     }
 
     const items = window.ALL_PRODUCTS || [];
@@ -678,6 +750,17 @@
         if (e.target === modal) {
           modal.classList.remove('active');
         }
+      });
+    });
+
+    // Track Hotline & Zalo consultation leads globally
+    document.addEventListener('click', (e) => {
+      const link = e.target && e.target.closest ? e.target.closest('a[href^="tel:"], a[href*="zalo.me"]') : null;
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      window.ntTrackEvent('generate_lead', {
+        method: href.startsWith('tel:') ? 'hotline' : 'zalo',
+        page_path: window.location.pathname
       });
     });
   });
@@ -1235,6 +1318,20 @@
     }
   });
 
+  // Helper: map local product/editorial WebP images to lightweight thumbnails
+  window.getProductThumbUrl = function (imgUrl) {
+    if (!imgUrl || typeof imgUrl !== 'string') return '/assets/images/logo-sm.webp';
+    const trimmed = imgUrl.trim();
+    const norm = /^https?:\/\//i.test(trimmed) ? trimmed : ('/' + trimmed.replace(/^\/+/, ''));
+    if (/^\/assets\/images\/products\/([^/?#]+\.webp)$/i.test(norm)) {
+      return norm.replace(/^\/assets\/images\/products\//i, '/assets/images/products/thumbs/');
+    }
+    if (/^\/assets\/images\/(lookbook-spotlight|showroom-flagship-ninhbinh)\.webp$/i.test(norm)) {
+      return norm.replace(/\.webp$/i, '-sm.webp');
+    }
+    return norm;
+  };
+
   // Auto-inject missing Mobile Drawer & Mobile Bottom Nav on storefront pages
   function ensureMobileNavigationElements() {
     if (!document.querySelector('.header')) return; // Skip admin page
@@ -1251,7 +1348,7 @@
       drawer.innerHTML = `
         <div class="drawer-header">
           <a href="/" class="drawer-brand">
-            <img src="/assets/images/logo.png" alt="Logo Nguyen Tu Fashion" class="drawer-logo" width="40" height="40">
+            <img src="/assets/images/logo-sm.webp" alt="Logo Nguyen Tu Fashion" class="drawer-logo" width="40" height="40" loading="lazy" decoding="async">
             <div class="drawer-brand-text">
               <span class="drawer-brand-name">NGUYENTU</span>
               <span class="drawer-brand-sub">NINH BINH STREETWEAR</span>

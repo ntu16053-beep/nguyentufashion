@@ -5,15 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Danh Mục Sản Phẩm | NGUYEN TU FASHION Ninh Bình</title>
   <meta name="description" content="Khám phá bộ sưu tập Streetwear, Áo khoác gió thể thao, Áo thun oversize, Quần dù Parachute tại Nguyen Tu Fashion Ninh Bình.">
-  <link rel="icon" type="image/png" href="/assets/images/logo.png">
+  <link rel="icon" type="image/png" href="/assets/images/favicon-64.png">
 
-  <!-- Google Fonts: Be Vietnam Pro & Plus Jakarta Sans -->
+  <!-- Preload Hero Banner LCP -->
+  <link rel="preload" as="image" href="/assets/images/hero-banner-mobile.webp?v=15.0" media="(max-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/images/hero-banner.webp?v=15.0" media="(min-width: 769px)" fetchpriority="high">
+
+  <!-- Google Fonts (Non-render-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=11.0">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=11.0">
+  <link rel="stylesheet" href="/assets/css/style.min.css?v=13.0">
+  <link rel="stylesheet" href="/assets/css/pages.min.css?v=13.0">
 </head>
 <body>
 
@@ -86,7 +91,7 @@
       </button>
 
       <a href="/" class="brand-wrapper">
-        <img src="/assets/images/logo.png" alt="Nguyen Tu Fashion Logo" class="brand-logo-img" width="44" height="44">
+        <img src="/assets/images/logo-sm.webp" alt="Nguyen Tu Fashion Logo" class="brand-logo-img" width="44" height="44" decoding="async">
         <div class="brand-text">
           <span class="brand-name">NGUYENTU</span>
           <span class="brand-sub">FASHION • EST. 2026</span>
@@ -114,11 +119,11 @@
             <line x1="12" y1="22.08" x2="12" y2="12"></line>
           </svg>
         </a>
-        <button class="action-btn" title="Tìm kiếm" onclick="window.openSearchModal()">
+        <button class="action-btn" title="Tìm kiếm" aria-label="Tìm kiếm sản phẩm" onclick="window.openSearchModal()">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </button>
 
-        <a href="/products?filter=wishlist" class="action-btn" title="Yêu thích">
+        <a href="/products?filter=wishlist" class="action-btn" title="Yêu thích" aria-label="Danh sách yêu thích">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
           <span class="action-badge wishlist-count-badge" style="display:none;">0</span>
         </a>
@@ -126,7 +131,7 @@
         
         
 
-        <a href="/cart" class="action-btn" title="Giỏ hàng">
+        <a href="/cart" class="action-btn" title="Giỏ hàng" aria-label="Giỏ hàng">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
           <span class="action-badge cart-count-badge" style="display:none;">0</span>
         </a>
@@ -164,7 +169,7 @@
 
           <!-- Category Filter -->
           <div class="filter-group">
-            <h4 class="filter-group-title">Danh Mục</h4>
+            <h2 class="filter-group-title">Danh Mục</h2>
             <div class="filter-options-list">
               <label class="filter-check-item">
                 <input type="radio" name="catFilter" value="all" checked onchange="window.setCategoryFilter('all')">
@@ -211,7 +216,7 @@
 
           <!-- Price Range Filter -->
           <div class="filter-group">
-            <h4 class="filter-group-title">Khoảng Giá</h4>
+            <h2 class="filter-group-title">Khoảng Giá</h2>
             <div class="filter-options-list">
               <label class="filter-check-item">
                 <input type="radio" name="priceFilter" value="all" checked onchange="window.setPriceFilter('all')">
@@ -238,7 +243,7 @@
 
           <!-- Size Filter Chips -->
           <div class="filter-group">
-            <h4 class="filter-group-title">Kích Thước (Size)</h4>
+            <h2 class="filter-group-title">Kích Thước (Size)</h2>
             <div class="filter-chips-grid">
               <button class="filter-chip-btn active" data-size="all" onclick="window.setSizeFilter('all', this)">Tất cả</button>
               <button class="filter-chip-btn" data-size="M" onclick="window.setSizeFilter('M', this)">M</button>
@@ -250,7 +255,7 @@
 
           <!-- Badges Filter -->
           <div class="filter-group">
-            <h4 class="filter-group-title">Nhãn Đặc Biệt</h4>
+            <h2 class="filter-group-title">Nhãn Đặc Biệt</h2>
             <div class="filter-options-list">
               <label class="filter-check-item">
                 <input type="checkbox" value="hot" onchange="window.toggleBadgeFilter('hot', this)">
@@ -368,16 +373,16 @@
       <div class="footer-top">
         <div>
           <a href="/" class="footer-brand-logo">
-            <img src="/assets/images/logo.png" alt="Logo NGUYENTU FASHION" class="footer-brand-img" width="44" height="44" loading="lazy" decoding="async">
+            <img src="/assets/images/logo-sm.webp" alt="Logo NGUYENTU FASHION" class="footer-brand-img" width="44" height="44" loading="lazy" decoding="async">
             <span class="footer-brand-name">NGUYENTU <span class="brand-fashion">FASHION</span></span>
           </a>
-          <p style="color:#9ca3af; font-size:0.875rem; line-height:1.6; max-width:320px;">
+          <p style="color:#d1d5db; font-size:0.875rem; line-height:1.6; max-width:320px;">
             Thương hiệu thời trang Streetwear phong cách giới trẻ hàng đầu Ninh Bình. Showroom trải nghiệm tại Khánh Nhạc, giao hỏa tốc 2H toàn tỉnh.
           </p>
         </div>
 
         <div>
-          <h4 class="footer-heading">Danh Mục</h4>
+          <h2 class="footer-heading">Danh Mục</h2>
           <ul class="footer-links">
             <li><a href="/danh-muc/ao-khoac">Áo Khoác Gió</a></li>
             <li><a href="/danh-muc/ao-thun">Áo Thun Streetwear</a></li>
@@ -388,24 +393,25 @@
         </div>
 
         <div>
-          <h4 class="footer-heading">Chính Sách</h4>
+          <h2 class="footer-heading">Chính Sách</h2>
           <ul class="footer-links">
+            <li><a href="/gioi-thieu">Giới Thiệu Nguyen Tu Fashion</a></li>
             <li><a href="/chinh-sach/doi-tra">Chính Sách Đổi Trả 7 Ngày</a></li>
-            <li><a href="/contact">Vận Chuyển Hỏa Tốc Ninh Bình</a></li>
-            <li><a href="/contact">Chính Sách Đồng Kiểm COD</a></li>
-            <li><a href="/contact">Bảo Hành & Đổi Size</a></li>
+            <li><a href="/chinh-sach/van-chuyen">Vận Chuyển Hỏa Tốc Ninh Bình</a></li>
+            <li><a href="/chinh-sach/thanh-toan">Thanh Toán VietQR &amp; COD</a></li>
+            <li><a href="/chinh-sach/cau-hoi-thuong-gap">Câu Hỏi Thường Gặp (FAQs)</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="footer-heading">Showroom Ninh Bình</h4>
-          <p style="font-size:0.875rem; color:#9ca3af; line-height:1.6; margin-bottom:8px;">
+          <h2 class="footer-heading">Showroom Ninh Bình</h2>
+          <p style="font-size:0.875rem; color:#d1d5db; line-height:1.6; margin-bottom:8px;">
             <a href="/contact" style="color:inherit; text-decoration:none;">📍 Khánh Nhạc, Yên Khánh, Ninh Bình</a>
           </p>
-          <p style="font-size:0.875rem; color:#9ca3af; margin-bottom:8px;">
+          <p style="font-size:0.875rem; color:#d1d5db; margin-bottom:8px;">
             📞 <a href="tel:0342767002" style="color:var(--accent-gold); font-weight:700; text-decoration:none;">0342.767.002</a>
           </p>
-          <p style="font-size:0.875rem; color:#9ca3af; margin-bottom:12px;">
+          <p style="font-size:0.875rem; color:#d1d5db; margin-bottom:12px;">
             🕒 08:30 - 22:00 hàng ngày
           </p>
           <div class="footer-socials">
@@ -424,8 +430,8 @@
   </footer>
 
   <!-- COMMON JS & CHAT WIDGET -->
-  <script src="/assets/js/common.js?v=7.0"></script>
-  <script src="/assets/js/chat-widget.js?v=2.0" defer></script>
+  <script src="/assets/js/common.min.js?v=9.0" defer></script>
+  <script src="/assets/js/chat-widget.min.js?v=3.0" defer></script>
 
   <!-- CATALOG LOGIC -->
   <script>
@@ -435,6 +441,13 @@
     let currentBadges = [];
     let currentSort = 'featured';
     let currentFilterWishlist = false;
+    let catalogVisibleCount = 16;
+    let lastCatalogFilterKey = '';
+
+    window.loadMoreCatalogProducts = function () {
+      catalogVisibleCount += 16;
+      renderCatalog();
+    };
 
     // Parse URL Query Params & /danh-muc/<slug> SEO path
     function parseURLParams() {
@@ -622,10 +635,20 @@
       grid.style.display = 'grid';
       empty.style.display = 'none';
 
-      const wishlist = window.getWishlist();
+      const filterKey = `${currentCategory}|${currentPrice}|${currentSize}|${currentBadges.join(',')}|${currentSort}|${currentFilterWishlist}`;
+      if (filterKey !== lastCatalogFilterKey) {
+        catalogVisibleCount = 16;
+        lastCatalogFilterKey = filterKey;
+      }
 
-      grid.innerHTML = list.map(p => {
+      const wishlist = window.getWishlist();
+      const visibleList = list.slice(0, catalogVisibleCount);
+      const toThumb = (u) => (typeof window.getProductThumbUrl === 'function' ? window.getProductThumbUrl(u) : u);
+
+      grid.innerHTML = visibleList.map(p => {
         const isWish = wishlist.includes(p.id);
+        const pUrl = window.getProductUrl ? window.getProductUrl(p) : '/san-pham/' + (p.slug || p.id);
+        const pThumb = toThumb(p.image);
 
         return `
           <article class="product-card" data-id="${p.id}">
@@ -640,15 +663,15 @@
                 </svg>
               </button>
 
-              <a href="${window.getProductUrl ? window.getProductUrl(p) : '/san-pham/' + (p.slug || p.id)}" class="product-thumb-link">
-                <img src="${p.image}" alt="${p.title}" class="product-img" width="400" height="400" loading="lazy" decoding="async">
+              <a href="${pUrl}" class="product-thumb-link">
+                <img src="${pThumb}" alt="${p.title}" class="product-img" width="400" height="400" loading="lazy" decoding="async"${pThumb !== p.image ? ` onerror="this.onerror=null;this.src='${p.image}'"` : ''}>
               </a>
 
               <div class="product-quick-actions">
-                <button class="btn-quick-view" onclick="window.openQuickView ? window.openQuickView('${p.id}') : location.href='${window.getProductUrl ? window.getProductUrl(p) : '/san-pham/' + (p.slug || p.id)}'">
+                <button class="btn-quick-view" onclick="window.openQuickView ? window.openQuickView('${p.id}') : location.href='${pUrl}'">
                   Xem Nhanh
                 </button>
-                <button class="btn-add-cart-fast" onclick="window.addToCart ? window.addToCart('${p.id}', '${(p.sizes && p.sizes[0]) || 'M'}') : location.href='${window.getProductUrl ? window.getProductUrl(p) : '/san-pham/' + (p.slug || p.id)}'">
+                <button class="btn-add-cart-fast" onclick="window.addToCart ? window.addToCart('${p.id}', '${(p.sizes && p.sizes[0]) || 'M'}') : location.href='${pUrl}'">
                   + Thêm
                 </button>
               </div>
@@ -657,7 +680,7 @@
             <div class="product-info">
               <span class="product-category">${p.categoryName || 'Streetwear'}</span>
               <h3 class="product-title" title="${p.title}">
-                <a href="${window.getProductUrl ? window.getProductUrl(p) : '/san-pham/' + (p.slug || p.id)}">${p.title}</a>
+                <a href="${pUrl}">${p.title}</a>
               </h3>
               
               <div class="product-meta">
@@ -666,7 +689,7 @@
                   ${p.oldPrice ? `<span class="price-old">${window.formatVND(p.oldPrice)}</span>` : ''}
                 </div>
                 <div class="product-rating">
-                  <span>★</span> ${p.rating || 5.0} <span style="color:#a3a3a3; font-size:0.6875rem">(${p.reviews || 99})</span>
+                  <span>★</span> ${p.rating || 5.0} <span style="color:#d1d5db; font-size:0.6875rem">(${p.reviews || 99})</span>
                 </div>
               </div>
 
@@ -677,6 +700,23 @@
           </article>
         `;
       }).join('');
+
+      const remaining = list.length - visibleList.length;
+      let loadMoreWrap = document.getElementById('catalog-load-more-wrap');
+      if (remaining > 0) {
+        if (!loadMoreWrap) {
+          loadMoreWrap = document.createElement('div');
+          loadMoreWrap.id = 'catalog-load-more-wrap';
+          loadMoreWrap.className = 'catalog-load-more-wrap';
+          const container = grid.closest('.catalog-scroll-container') || grid.parentNode;
+          container.insertAdjacentElement('afterend', loadMoreWrap);
+        }
+        loadMoreWrap.style.display = 'flex';
+        loadMoreWrap.innerHTML = `<button type="button" class="btn-load-more-catalog" onclick="window.loadMoreCatalogProducts()">Xem Thêm Sản Phẩm (còn ${remaining} mẫu) ↓</button>`;
+      } else if (loadMoreWrap) {
+        loadMoreWrap.style.display = 'none';
+      }
+
       if (window.updateCatalogArrows) setTimeout(window.updateCatalogArrows, 100);
     }
 
@@ -803,7 +843,7 @@
     <!-- Drawer Header -->
     <div class="drawer-header">
       <a href="/" class="drawer-brand" onclick="window.closeMobileMenu()">
-        <img src="/assets/images/logo.png" alt="Logo" class="drawer-logo" width="40" height="40" loading="lazy">
+        <img src="/assets/images/logo-sm.webp" alt="Logo" class="drawer-logo" width="40" height="40" loading="lazy" decoding="async">
         <div class="drawer-brand-text">
           <span class="drawer-brand-name">NGUYENTU</span>
           <span class="drawer-brand-sub">FASHION • NINH BÌNH</span>
