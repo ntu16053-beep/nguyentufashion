@@ -13,7 +13,7 @@
 | **Showroom (NAP chuẩn)** | Khánh Nhạc, Yên Khánh, Ninh Bình • Hotline/Zalo: `0342.767.002` • Giờ mở cửa: `08:30 – 22:00` |
 | **Kiến trúc kỹ thuật** | Node.js / Express SSR ([server.js](file:///f:/bai 1/server.js), [lib/seo.js](file:///f:/bai 1/lib/seo.js)) + Vercel Serverless + GitHub `data/db.json` |
 | **Tự động hóa Blog** | GitHub Actions chạy `09:00 AM` (GMT+7) hàng ngày qua [publish-daily-article.js](file:///f:/bai 1/scripts/publish-daily-article.js) & [scheduled_articles.json](file:///f:/bai 1/data/scheduled_articles.json) |
-| **Lần cập nhật gần nhất** | `2026-12-15` (Đóng gói plugin `nguyentufashion` & chuẩn bị deploy Vercel) |
+| **Lần cập nhật gần nhất** | `2026-12-15` (Hoàn tất kết nối GA4 `G-LCCBWXXJ4X` ↔ GSC, deploy tracking `22a9daa`, xác nhận Realtime & đối chiếu đề Bài 2) |
 
 ---
 
@@ -21,7 +21,7 @@
 
 | Giai đoạn | Trọng tâm | Hoàn thành | Trạng thái |
 |---|---|---|---|
-| **Giai đoạn 1 (Tuần 1)** | Go-live Kỹ thuật, PageSpeed CWV, GSC – GA4 – Bing IndexNow | **5 / 9** | 🟡 Đang deploy lên Vercel |
+| **Giai đoạn 1 (Tuần 1)** | Go-live Kỹ thuật, PageSpeed CWV, GSC – GA4 – Bing IndexNow | **6 / 9** | 🟡 Đã xong GA4 ↔ GSC live |
 | **Giai đoạn 2 (Tuần 2–4)** | Topic Cluster 2 chiều, AI Vision Alt Text, Local SEO & Social Entity Stacking | **1 / 7** | 🟡 Đang triển khai |
 | **Giai đoạn 3 (Tháng 2)** | 4 Bài Pillar 2.000+ từ, mở rộng 12–15 bài Local/MOFU, săn Top 0 GSC | **0 / 3** | ⚪ Chờ thực hiện |
 | **Giai đoạn 4 (Tháng 3–4)** | Content Flywheel Social Signal, Backlink White-Hat & GEO AI-SOV | **0 / 6** | ⚪ Chờ thực hiện |
@@ -39,9 +39,9 @@
 - [ ] **[AI]** Chạy kiểm tra lại **Google PageSpeed Insights (Mobile & Desktop)** và **Rich Results Test** sau deploy trên 4 mẫu URL (`/`, `/danh-muc/ao-thun`, `/san-pham/...`, `/bai-viet/...`) — mục tiêu: **Mobile ≥ 93, LCP < 2.5s, CLS < 0.1, Accessibility ≥ 95, SEO 100**.
 
 #### 1.2. Kết nối Hệ sinh thái Đo lường (GSC – GA4 – Bing IndexNow)
-- [x] **[AI]** Xác minh GSC 2 lớp (`/google240b3b74e7d5f526.html` + `<meta name="google-site-verification">`) và cài sẵn 7 sự kiện GA4 E-commerce (`view_item`, `add_to_cart`, `remove_from_cart`, `begin_checkout`, `purchase`, `search`, `generate_lead`), tắt tracking trên `/admin`.
-- [ ] **[Admin]** Tạo Property GA4 + Web Stream → dán mã `G-XXXXXXXXXX` vào `/admin` (hoặc Vercel Env `GA4_MEASUREMENT_ID`) → kiểm tra sự kiện lên dữ liệu trong **GA4 DebugView** và bật **Key Events** cho `purchase`, `generate_lead`.
-- [ ] **[Admin]** Vào **Google Search Console** → gửi lại `sitemap.xml` (đã tích hợp `<image:image>`) → bấm *Request Indexing* cho `/`, 9 danh mục và `art-01` → `art-05`.
+- [x] **[AI]** Xác minh GSC 2 lớp (`/google240b3b74e7d5f526.html` + `<meta name="google-site-verification">`) và cài đủ 8 sự kiện GA4 E-commerce (`view_item`, `add_to_cart`, `remove_from_cart`, `view_cart`, `begin_checkout`, `purchase`, `search`, `generate_lead` — gồm cả `app.js` & `chat-widget.js`), tắt tracking trên `/admin`, đã push lên `origin/main` (commit `22a9daa`).
+- [x] **[AI + Admin]** Đã tạo Account/Property GA4 (`Nguyen Tu Fashion` / `nguyentufashion.online`, Stream `16544547720`, Measurement ID `G-LCCBWXXJ4X`), thêm `GA4_MEASUREMENT_ID` trên Vercel Production, liên kết GA4 ↔ GSC (`https://www.nguyentufashion.online/`), bật 4 **Key Events** (`purchase`, `add_to_cart`, `begin_checkout`, `generate_lead`) và xác nhận live trên **GA4 Realtime** (`page_view`, `view_item`, `add_to_cart`, `view_cart`, `begin_checkout`, `generate_lead`, `search` đều nhận HTTP `204`).
+- [ ] **[Admin]** Vào **Google Search Console** → Sitemap `/sitemap.xml` đã submit thành công (78 trang, trang chủ `/` đã index; 22 trang đang `Đã thu thập dữ liệu – hiện chưa được lập chỉ mục` do web mới) → tự tích CAPTCHA bấm *Request Indexing* cho `/products`, `/blog`, `/contact`, 9 danh mục và `art-01` → `art-05` nếu muốn đẩy nhanh index.
 - [ ] **[Admin]** Kết nối **Bing Webmaster Tools** (Import từ GSC hoặc dán `msvalidate.01` trong `/admin`) và gửi `sitemap.xml`.
 - [ ] **[AI]** Tích hợp giao thức **IndexNow API** vào `scripts/publish-daily-article.js` để mỗi 09:00 sáng khi tự động đăng bài mới sẽ ping tức thì tới Bing & Copilot.
 
@@ -83,26 +83,27 @@
 | **PSI Performance (Mobile / Desktop)** | `88` / `99` | *Chờ đo sau deploy* | `≥ 93` / `≥ 99` | `≥ 95` / `100` |
 | **Mobile LCP / CLS / TBT** | `3.8s` / `0.004` / `0ms` | *Chờ đo sau deploy* | `< 2.5s` / `< 0.1` / `0ms` | `< 2.0s` / `< 0.05` / `0ms` |
 | **PSI Accessibility / BP / SEO** | `85` / `100` / `100` | *Chờ đo sau deploy* | `≥ 95` / `100` / `100` | `100` / `100` / `100` |
-| **URLs Indexed (GSC)** | Chưa gửi lại Sitemap mới | *Chờ submit GSC* | `> 85%` Sitemap | `> 98%` Sitemap |
+| **URLs Indexed (GSC)** | 0 / 22 chưa index (11/12) | `/` đã index; Sitemap 78 URL (`Thành công`); 22 URL chờ index tự nhiên | `> 85%` Sitemap | `> 98%` Sitemap |
 | **Top 0 Featured Snippets** | `0` | `0` | `3 – 5 Snippets` | `15 – 30 Snippets` |
-| **GA4 E-commerce Events** | Chưa gắn `G-...` | Chờ nhập ID trong `/admin` | Đủ 7 sự kiện hoạt động | Tối ưu Conversion Rate |
+| **GA4 E-commerce Events** | Chưa gắn `G-...` | Live `G-LCCBWXXJ4X` (4 Key Events + 8 sự kiện đã test Realtime) | Đủ 8 sự kiện hoạt động | Tối ưu Conversion Rate |
 | **AI Citation (GEO)** | Chưa đo | Chưa đo | Xuất hiện `≥ 5` truy vấn | Trích dẫn nguồn `20–30+` truy vấn |
 
 ---
 
 ## 5. KHUYẾN NGHỊ CÁC BƯỚC TIẾP THEO (ƯU TIÊN CAO NHẤT)
 
-1. **Bước 1 (Admin — 5 phút, làm ngay sau khi deploy xong):**
-   - Tạo Web Stream trong **Google Analytics 4**, lấy mã `G-XXXXXXXXXX` và dán vào `/admin` → *Lưu Cấu Hình SEO & Tracking*.
-   - Vào **Google Search Console** → gửi `sitemap.xml` và bấm *Request Indexing* cho `/`, `/products`, `/danh-muc/ao-thun`, `/danh-muc/ao-khoac`.
-2. **Bước 2 (AI — Ngay sau khi deploy xong):**
-   - Chạy kiểm tra lại **Google PageSpeed Insights** trên `https://www.nguyentufashion.online/` để đối chiếu điểm Mobile, LCP, TTFB, Accessibility thực tế so với baseline `88 / 3.8s / 2300ms / 85`.
-3. **Bước 3 (AI — Sprint Kỹ thuật & Content tiếp theo):**
-   - Dọn 81 file `.png/.jpg` gốc dư thừa trong `public/assets/images/` (~22.2 MB) + tích hợp **Bing IndexNow** vào `scripts/publish-daily-article.js` + gắn **Internal Link 2 chiều** từ trang sản phẩm/danh mục sang bài hướng dẫn + viết **Bài Pillar #1**.
+1. **Bước 1 (Hoàn thiện nộp Bài 2 Kstudy trước 23:59 ngày 16/12/2026):**
+   - Dùng `/browser` lấy dữ liệu **Google Trends** & **Google Keyword Planner** (nếu Admin đăng nhập sẵn Google Ads) + phân tích 3–5 đối thủ cạnh tranh.
+   - Đóng gói bộ bài nộp hoàn chỉnh: **Báo cáo Audit + PageSpeed + GSC/GA4 (có ảnh minh chứng)** + **Bảng Excel SEO Content Plan 90 ngày (đủ 90 bài chi tiết: Search Intent, từ khóa chính/phụ, chủ đề & định hướng, H1–H2–H3, nguồn tham khảo)**.
+2. **Bước 2 (Admin — 3 phút trên GSC & Bing):**
+   - Tự tích CAPTCHA trong **GSC** để bấm *Request Indexing* cho `/products`, `/blog`, `/contact` (tùy chọn đẩy nhanh) và kết nối **Bing Webmaster Tools** (Import từ GSC).
+3. **Bước 3 (AI — Sau khi push gói tối ưu PageSpeed & Sprint tiếp theo):**
+   - Đo lại **Google PageSpeed Insights** trên 4 mẫu URL (`/`, `/danh-muc/ao-thun`, `/san-pham/...`, `/bai-viet/...`), dọn 81 file `.png/.jpg` dư thừa, tích hợp **IndexNow** và gắn **Internal Link 2 chiều**.
 
 ---
 
 ## 6. NHẬT KÝ THAY ĐỔI (CHANGELOG)
 
+- **15/12/2026 (00:37):** Hoàn tất kết nối live GA4 (`G-LCCBWXXJ4X`) ↔ GSC (`https://www.nguyentufashion.online/`), deploy commit `22a9daa` đo đủ 8 sự kiện E-commerce/Lead (kể cả `view_cart`, `app.js`, `chat-widget.js`), bật 4 Key Events trong GA4 Admin, xác nhận Realtime nhận dữ liệu và kiểm tra GSC Indexing (0 lỗi kỹ thuật, `/` đã index, 22 trang chờ index tự nhiên).
 - **15/12/2026:** Khởi tạo `docs/SEO-PROGRESS-TRACKER.md`, đóng gói plugin `nguyentufashion` (skills + rules + SOP playbook), đồng bộ dữ liệu `origin/main` và chuẩn bị push bản tối ưu lên Vercel.
 - **14/12/2026:** Hoàn tất Audit toàn diện On-Page, Technical, AEO/GEO & PageSpeed (Baseline Mobile 88 / LCP 3.8s / Acc 85 / TTFB 2.3s); triển khai Edge Cache SWR, nén Hero WebP, giảm 57% `app.min.js`, sửa contrast WCAG AA, thêm `/llms.txt`, AI crawler rules, Image Sitemap, JSON-LD nâng cao, Auto TOC + `aeo-box` + `FAQPage`, GA4 Enhanced E-commerce tracking, nâng cấp `art-01`..`art-23`, và lập `docs/SEO-AUDIT-AND-CONTENT-PLAN.md`.
