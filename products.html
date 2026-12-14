@@ -18,7 +18,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
   <link rel="stylesheet" href="/assets/css/style.min.css?v=13.0">
-  <link rel="stylesheet" href="/assets/css/pages.min.css?v=14.0">
+  <link rel="stylesheet" href="/assets/css/pages.min.css?v=15.0">
 </head>
 <body>
 
@@ -283,7 +283,8 @@
 
         <!-- CATALOG MAIN -->
         <section class="catalog-main">
-          
+          <h2 class="sr-only">Danh Sách Sản Phẩm Streetwear</h2>
+
           <!-- Toolbar -->
           <div class="catalog-toolbar">
             <div class="catalog-count-text">
@@ -363,7 +364,7 @@
     <div class="modal-card" style="max-width:560px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
         <div style="font-size:1.15rem; font-weight:800; text-transform:uppercase;">Tìm Kiếm Sản Phẩm</div>
-        <button onclick="window.closeSearchModal()" style="font-size:1.5rem; color:#fff;">&times;</button>
+        <button type="button" onclick="window.closeSearchModal()" aria-label="Đóng tìm kiếm" style="font-size:1.5rem; color:#fff;">&times;</button>
       </div>
       <input type="text" id="search-input" class="custom-input" placeholder="Tìm theo tên áo, quần, nón..." oninput="window.handleSearchInput(event)">
       <div id="search-results-list" style="margin-top:16px; max-height:360px; overflow-y:auto;"></div>

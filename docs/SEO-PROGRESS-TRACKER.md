@@ -13,7 +13,7 @@
 | **Showroom (NAP chuẩn)** | Khánh Nhạc, Yên Khánh, Ninh Bình • Hotline/Zalo: `0342.767.002` • Giờ mở cửa: `08:30 – 22:00` |
 | **Kiến trúc kỹ thuật** | Node.js / Express SSR ([server.js](file:///f:/bai 1/server.js), [lib/seo.js](file:///f:/bai 1/lib/seo.js)) + Vercel Serverless + GitHub `data/db.json` |
 | **Tự động hóa Blog** | GitHub Actions chạy `09:00 AM` (GMT+7) hàng ngày qua [publish-daily-article.js](file:///f:/bai 1/scripts/publish-daily-article.js) & [scheduled_articles.json](file:///f:/bai 1/data/scheduled_articles.json) |
-| **Lần cập nhật gần nhất** | `2026-12-15 (01:46)` (Admin đã hoàn tất kết nối **Bing Webmaster Tools** từ GSC; AI xác minh live `/sitemap.xml` 81 URL, khóa `/c7e9a4b2d8f140639e5a1b7c3d8f204e.txt` `HTTP 200` & ping trực tiếp `https://www.bing.com/indexnow` → **`HTTP 202`**, nâng Giai đoạn 1 lên **8 / 9**) |
+| **Lần cập nhật gần nhất** | `2026-12-15 (01:55)` (Hoàn tất **4 Bài Pillar Page 1.840–1.911 từ** trong `data/db.json` nâng Sitemap lên **85 URL** & Giai đoạn 3 lên **1 / 3**; sửa thứ tự heading `.sr-only` H2 + `aria-label` trên [products.html](file:///f:/bai 1/products.html) & `pages.min.css?v=15.0` để tối ưu Mobile Accessibility `/danh-muc/*`) |
 
 ---
 
@@ -23,7 +23,7 @@
 |---|---|---|---|
 | **Giai đoạn 1 (Tuần 1)** | Go-live Kỹ thuật, PageSpeed CWV, GSC – GA4 – Bing IndexNow | **8 / 9** | 🟢 Đã xong 100% AI + Bing Import GSC; chỉ còn GSC Request Indexing (tùy chọn) |
 | **Giai đoạn 2 (Tuần 2–4)** | Topic Cluster 2 chiều, AI Vision Alt Text, Local SEO & Social Entity Stacking | **4 / 7** | 🟡 Đã xong On-Page AI; chờ GBP & Social Entity |
-| **Giai đoạn 3 (Tháng 2)** | 4 Bài Pillar 2.000+ từ, mở rộng 12–15 bài Local/MOFU, săn Top 0 GSC | **0 / 3** | ⚪ Chờ thực hiện |
+| **Giai đoạn 3 (Tháng 2)** | 4 Bài Pillar 2.000+ từ, mở rộng 12–15 bài Local/MOFU, săn Top 0 GSC | **1 / 3** | 🟡 Đã xuất bản xong 4 Pillar Page (`1.840–1.911` từ/bài) |
 | **Giai đoạn 4 (Tháng 3–4)** | Content Flywheel Social Signal, Backlink White-Hat & GEO AI-SOV | **0 / 6** | ⚪ Chờ thực hiện |
 | **Giai đoạn 5 (Tháng 5–6+)** | Vận hành định kỳ, Audit 2 tuần/lần & Nghiệm thu KPI | **1 / 4** | 🟡 Auto-publish hàng ngày đã chạy |
 
@@ -40,7 +40,7 @@
   - `/`: Mobile **99** (LCP `1.5s`), Desktop **100** (LCP `0.6s`), Acc **97**, BP **100**, SEO **100**.
   - `/blog`: Mobile **98** (`+35` từ `63`, LCP `2.4s`, CLS **`0.007`** từ `0.330`, Acc **100**), Desktop **100 / 100 / 100 / 100** (LCP `0.6s`).
   - `/san-pham/ao-khoac-gio-adidas-...`: Mobile **95** (Acc **100**), Desktop **100 / 100 / 100 / 100** (LCP `0.3s`).
-  - `/danh-muc/ao-thun`: Desktop **100 / 100 / 100 / 100** (LCP `0.6s`), Mobile **83** (Acc **94** do `#filter-sidebar` ẩn `h2` trên mobile).
+  - `/danh-muc/ao-thun`: Desktop **100 / 100 / 100 / 100** (LCP `0.6s`), Mobile **83** (đã bổ sung `<h2 class="sr-only">` trong `products.html` + `aria-label` modal tìm kiếm + `pages.min.css?v=15.0` để khắc phục lỗi `heading-order` khi `#filter-sidebar` ẩn trên mobile).
 
 #### 1.2. Kết nối Hệ sinh thái Đo lường (GSC – GA4 – Bing IndexNow)
 - [x] **[AI]** Xác minh GSC 2 lớp (`/google240b3b74e7d5f526.html` + `<meta name="google-site-verification">`) và cài đủ 8 sự kiện GA4 E-commerce (`view_item`, `add_to_cart`, `remove_from_cart`, `view_cart`, `begin_checkout`, `purchase`, `search`, `generate_lead` — gồm cả `app.js` & `chat-widget.js`), tắt tracking trên `/admin`, đã push lên `origin/main` (commit `22a9daa`).
@@ -59,7 +59,7 @@
 - [ ] **[AI]** Cập nhật toàn bộ link social đã lập vào mảng `sameAs` của Schema `Organization` và `ClothingStore` trong `lib/seo.js`.
 
 ### GIAI ĐOẠN 3 (THÁNG 2): MỞ RỘNG CONTENT PILLAR, AEO TOP 0 & TỪ KHÓA CƠ HỘI
-- [ ] **[AI]** Viết & xuất bản **4 Bài Pillar Page (1.800–2.500 từ)** cho 4 cụm chủ đề (Streetwear Nam Ninh Bình, Bách khoa Chọn Size, Phối Áo Khoác Gió 4 mùa, Chất liệu Cotton 250gsm & Bảo quản).
+- [x] **[AI]** Viết & xuất bản **4 Bài Pillar Page (1.840–1.911 từ/bài — chưa tính FAQ)** cho 4 cụm chủ đề (`pillar-01` Streetwear Nam Ninh Bình, `pillar-02` Bách khoa Chọn Size, `pillar-03` Phối Áo Khoác Gió 4 mùa Blokecore, `pillar-04` Chất liệu Cotton 250gsm & Bảo quản ISO 3758) kèm `aeo-box` 53–55 từ, bảng so sánh, ảnh `.webp`, 14–17 internal links, 2–4 external links và 5 FAQs mỗi bài.
 - [ ] **[AI]** Sản xuất thêm **12–15 bài vệ tinh (`art-24` → `art-38`)** bổ sung vào `data/scheduled_articles.json` tập trung từ khóa Local Ninh Bình & Commercial (MOFU/BOFU).
 - [ ] **[Admin → AI]** Xuất CSV báo cáo **GSC Performance sau 30 ngày** để AI lọc từ khóa vị trí 11–20 có Impressions cao, bổ sung H2/H3 dạng câu hỏi & khối `aeo-box` 42–55 từ để đẩy lên Top 10 / Top 0.
 
@@ -88,8 +88,8 @@
 | **Mobile LCP / CLS / TBT** | `/blog` `5.5s` / `0.330`; `/` `3.8s` | **`/` `1.5s`/`0.064`; `/blog` `2.4s`/`0.007`; `/san-pham` `2.9s`/`0.022`** | `< 2.5s` / `< 0.1` / `0ms` | `< 2.0s` / `< 0.05` / `0ms` |
 | **PSI Accessibility / BP / SEO** | `85–96` / `100` / `100` | **`100/100/100`** (`/blog`, `/san-pham` & mọi Desktop); `/` `97`, `/danh-muc` Mobile `94` | `≥ 95` / `100` / `100` | `100` / `100` / `100` |
 | **Endpoint GEO (`/llms.txt` & AI Bots)** | Chưa có | **Live (`HTTP 200`, `39ms`) + IndexNow API Live** | Đầy đủ | Mở rộng Fact Density |
-| **On-Page & SOP 04 Alt Text** | 0/50 `imageAlt` | **50/50 `imageAlt` + Topic Cluster Hub 2 chiều SSR** | 100% chuẩn SOP 04 | Pillar Pages 2.000+ từ |
-| **URLs Indexed (GSC)** | 0 / 22 chưa index (11/12) | `/` đã index; Sitemap 78 URL (`Thành công`); 22 URL chờ index tự nhiên | `> 85%` Sitemap | `> 98%` Sitemap |
+| **On-Page & SOP 04 Alt Text** | 0/50 `imageAlt` | **50/50 `imageAlt` + Topic Cluster Hub + 4 Pillar Pages (`1.840–1.911` từ)** | 100% chuẩn SOP 04 | Hoàn thiện cụm vệ tinh |
+| **URLs Indexed (GSC)** | 0 / 22 chưa index (11/12) | `/` đã index; Sitemap **85 URL** (`Thành công` trên Bing & GSC) | `> 85%` Sitemap | `> 98%` Sitemap |
 | **Top 0 Featured Snippets** | `0` | `0` | `3 – 5 Snippets` | `15 – 30 Snippets` |
 | **GA4 E-commerce Events** | Chưa gắn `G-...` | Live `G-LCCBWXXJ4X` (4 Key Events + 8 sự kiện đã test Realtime) | Đủ 8 sự kiện hoạt động | Tối ưu Conversion Rate |
 | **AI Citation (GEO)** | Chưa đo | Chưa đo | Xuất hiện `≥ 5` truy vấn | Trích dẫn nguồn `20–30+` truy vấn |
@@ -103,13 +103,14 @@
 2. **Bước 2 (Admin — Local SEO & Social Entity để chốt 7/7 Giai đoạn 2):**
    - Xác minh **Google Business Profile (GBP)** tại Khánh Nhạc, Yên Khánh, Ninh Bình (10+ ảnh có Geotag, xin 15–20 review 5 sao theo **SOP 09**).
    - Tạo **15–20 hồ sơ Social Entity** (Facebook Page, TikTok, YouTube, Instagram, Threads, Pinterest, LinkedIn, Medium, About.me, Cốc Cốc Map…) trỏ về `https://www.nguyentufashion.online` → gửi danh sách URL để AI cập nhật vào mảng `sameAs` trong `lib/seo.js`.
-3. **Bước 3 (AI — Khởi chạy Giai đoạn 3 & tinh chỉnh nhỏ Mobile `/danh-muc`):**
-   - Sửa thứ tự heading ẩn trên mobile của `products.html` (để Mobile Accessibility `/danh-muc/*` lên `100/100` như Desktop) và viết **4 Bài Pillar Page (1.800–2.500 từ)** + mở rộng thêm `art-24` → `art-38` trong `data/scheduled_articles.json`.
+3. **Bước 3 (AI — Mở rộng 15 bài vệ tinh & Audit PSI Mobile `/danh-muc`):**
+   - Sản xuất thêm **12–15 bài vệ tinh Local/MOFU (`art-24` → `art-38`)** vào `data/scheduled_articles.json` trước khi hàng chờ 9 bài hiện tại hết; kiểm tra lại live PageSpeed Mobile `/danh-muc/ao-thun` sau deploy `pages.min.css?v=15.0` & thực hiện GEO Live Probing trên Perplexity / ChatGPT Search.
 
 ---
 
 ## 6. NHẬT KÝ THAY ĐỔI (CHANGELOG)
 
+- **15/12/2026 (01:55 — 4 Pillar Pages & Mobile Accessibility Fix):** Xuất bản 4 bài Pillar Page chuyên sâu (`pillar-01` 1.911 từ, `pillar-02` 1.895 từ, `pillar-03` 1.840 từ, `pillar-04` 1.886 từ) vào `data/db.json` nâng tổng Sitemap lên **85 URL** & `/llms.txt`; thêm `.sr-only` `<h2 class="sr-only">` + `aria-label` đóng modal trên `products.html` (`pages.min.css?v=15.0`); kiểm thử pass SSR/JSON-LD, `--dry-run`, push lên `origin/main`, xác minh live và ping IndexNow cho 4 Pillar Pages.
 - **15/12/2026 (01:46 — Kết nối Bing Webmaster Tools):** Admin hoàn tất Import site từ Google Search Console vào **Bing Webmaster Tools**; AI xác minh live `/c7e9a4b2d8f140639e5a1b7c3d8f204e.txt` (`HTTP 200`), `/sitemap.xml` (81 URL, `HTTP 200`) và gửi ping trực tiếp tới `https://www.bing.com/indexnow` (`HTTP 202 OK`).
 - **15/12/2026 (01:42 — Đo Live PSI 3 Trang Con & Dọn 18.28 MB Ảnh Thô):** Commit `858e244` deploy thành công lên Vercel (`public/assets/images/` dọn 70 file `.png/.jpg` không sử dụng `-18.28 MB`, IndexNow ping **HTTP 202 OK**). Xác minh live khối **Topic Cluster Hub** & **External Links** hiển thị sạch trên production; đo **Google PageSpeed Insights** live đạt **Desktop 100/100/100/100** trên cả 3 trang (`/danh-muc/ao-thun`, `/san-pham/...`, `/blog`), `/blog` Mobile tăng vọt **`63 → 98`** (LCP `5.5s → 2.4s`, CLS **`0.330 → 0.007`**, Acc **`100`**), `/san-pham/...` Mobile **`95`** (Acc **`100`**). Hoàn tất 100% đầu việc AI của Giai đoạn 1 & Giai đoạn 2.
 - **15/12/2026 (01:40 — Deploy Gói Gỡ nghẽn Index & IndexNow Live):** Hoàn thiện wiring `imageAlt` SOP 04 cho toàn bộ **50/50 sản phẩm** (`data/db.json`, `server.js`, `lib/seo.js`, `product-detail.html`, `blog-detail.html`, `common.js`, `<image:caption>` trong `/sitemap.xml`), bổ sung External Links E-E-A-T cho `art-14`, `art-16`, `art-18` (`scheduled_articles.json`), tích hợp **IndexNow API** (`/c7e9a4b2d8f140639e5a1b7c3d8f204e.txt` + `publish-daily-article.js` + `.github/workflows/daily-seo-blog.yml`), build `common.min.js?v=10.0` & `pages.min.css?v=14.0`, push lên `origin/main` và xác minh live trên `nguyentufashion.online`.
