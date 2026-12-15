@@ -388,7 +388,7 @@
         "html": "Nếu bạn dự định dùng sơ mi làm lớp khoác ngoài áo thun, hãy ưu tiên chọn <strong>nhỉnh hơn 1 size</strong> so với áo thun bên trong để phần nách và vai cử động thoải mái. Ghé xem toàn bộ bộ sưu tập <a href=\"/danh-muc/ao-so-mi\">Áo Sơ Mi Streetwear</a> tại Nguyen Tu Fashion nhé!"
       }
     ],
-    "status": "queued",
+    "status": "published",
     "faqs": [
       {
         "q": "Áo sơ mi denim dày có mặc khoác ngoài thay áo khoác mỏng được không?",
@@ -403,7 +403,8 @@
         "a": "Nếu muốn mặc rộng thoải mái khi mở phanh áo khoác ngoài, bạn nên chọn đúng size chuẩn streetwear hoặc tăng 1 size nếu vai rộng."
       }
     ],
-    "updatedAt": "2026-12-14T08:00:00+07:00"
+    "updatedAt": "2026-12-14T08:00:00+07:00",
+    "publishedAt": "2026-12-16T04:20:59+07:00"
   },
   {
     "id": "art-15",
