@@ -473,7 +473,7 @@
         "html": "Xem ngay tất cả mẫu <a href=\"/danh-muc/tui-balo\">Balo &amp; Túi Xách Nam</a> — giao hàng toàn quốc, đồng kiểm từng đường kim mũi chỉ trước khi thanh toán."
       }
     ],
-    "status": "queued",
+    "status": "published",
     "faqs": [
       {
         "q": "Balo LV Christopher PM tại Nguyen Tu Fashion có đựng vừa laptop không?",
@@ -488,7 +488,8 @@
         "a": "Chỉ cần dùng khăn mềm hơi ẩm lau nhẹ bề mặt và bảo quản nơi khô ráo, tránh ngâm trực tiếp vào nước."
       }
     ],
-    "updatedAt": "2026-12-14T08:00:00+07:00"
+    "updatedAt": "2026-12-14T08:00:00+07:00",
+    "publishedAt": "2026-12-16T20:15:59+07:00"
   },
   {
     "id": "art-16",
