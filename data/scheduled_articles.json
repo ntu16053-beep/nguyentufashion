@@ -546,7 +546,7 @@
         "html": "Xem thêm mẹo chăm sóc trang phục tại bài <a href=\"/bai-viet/cach-giat-va-bao-quan-ao-streetwear\">Cách giặt &amp; bảo quản áo thun in lụa, áo khoác gió luôn bền màu như mới</a>."
       }
     ],
-    "status": "queued",
+    "status": "published",
     "faqs": [
       {
         "q": "Vì sao giày sneaker trắng phơi nắng thường bị ố vàng viền keo?",
@@ -561,7 +561,8 @@
         "a": "Có nguy cơ cong gãy. Bạn nên ngâm nước ấm pha sữa tắm/xà phòng nhẹ 10 phút, chà nhẹ bằng bàn chải mềm và phơi râm giữ form."
       }
     ],
-    "updatedAt": "2026-12-14T08:00:00+07:00"
+    "updatedAt": "2026-12-14T08:00:00+07:00",
+    "publishedAt": "2026-12-17T15:10:05+07:00"
   },
   {
     "id": "art-17",
