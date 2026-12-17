@@ -13,6 +13,7 @@ const https = require('https');
 const crypto = require('crypto');
 const os = require('os');
 const seo = require('./lib/seo');
+const { createMcpRouter } = require('./lib/mcp');
 
 // ==========================================
 // 0. AUTO-LOAD .ENV CONFIGURATION
@@ -2118,9 +2119,14 @@ app.get('/admin', asyncHandler(async (req, res) => {
   }));
 }));
 
+// ==========================================
+// REMOTE MCP SERVER (ChatGPT / Gemini / Antigravity)
+// ==========================================
+app.use('/mcp', createMcpRouter({ readDB, writeDB, verifyAdminToken }));
+
 // Custom 404 Handler for unmatched routes
 app.use(asyncHandler(async (req, res) => {
-  if (req.path.startsWith('/api/')) {
+  if (req.path.startsWith('/api/') || req.path.startsWith('/mcp')) {
     return res.status(404).json({ success: false, message: 'API endpoint không tồn tại' });
   }
   const db = await readDB();
