@@ -13,8 +13,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
-  <link rel="stylesheet" href="/assets/css/style.min.css?v=13.0">
-  <link rel="stylesheet" href="/assets/css/pages.min.css?v=15.0">
+  <link rel="stylesheet" href="/assets/css/style.min.css?v=14.0">
+  <link rel="stylesheet" href="/assets/css/pages.min.css?v=16.0">
 </head>
 <body>
 
@@ -395,7 +395,7 @@
       </section>
 
       <!-- RELATED PRODUCTS -->
-      <section style="margin-top:60px;">
+      <section class="product-related-section" style="margin-top:60px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
           <div>
             <span style="color:var(--accent-red-text, #ff8fa0); font-size:0.8125rem; font-weight:800; text-transform:uppercase;">GỢI Ý TỪ STYLIST</span>
@@ -601,7 +601,7 @@
 
   <!-- COMMON JS & CHAT WIDGET -->
   <script src="/assets/js/common.min.js?v=10.0" defer></script>
-  <script src="/assets/js/chat-widget.min.js?v=3.0" defer></script>
+  <script src="/assets/js/chat-widget.min.js?v=4.0" defer></script>
 
   <!-- DETAIL PAGE LOGIC -->
   <script>
@@ -619,6 +619,32 @@
     let selectedSize = 'M';
     let selectedColor = '#111111';
     let selectedQty = 1;
+    let _lastRenderedSig = '';
+
+    function getProductRenderSig(p) {
+      if (!p) return '';
+      return `${p.id}|${p.price}|${p.oldPrice || ''}|${JSON.stringify(p.stock || {})}`;
+    }
+
+    function trackViewItemOnce(prod) {
+      if (!prod) return;
+      if (!window.__ntViewedProductId || window.__ntViewedProductId !== prod.id) {
+        window.__ntViewedProductId = prod.id;
+        if (typeof window.ntTrackEvent === 'function') {
+          window.ntTrackEvent('view_item', {
+            currency: 'VND',
+            value: Number(prod.price) || 0,
+            items: [{
+              item_id: prod.id,
+              item_name: prod.title,
+              item_category: prod.categoryName || prod.category || 'Streetwear',
+              price: Number(prod.price) || 0,
+              quantity: 1
+            }]
+          });
+        }
+      }
+    }
 
     async function initDetailPage() {
       const params = new URLSearchParams(window.location.search);
@@ -637,20 +663,29 @@
       }
       if (!prodId) prodId = 'nt-01';
 
-      // Hydrate immediately from SSR payload if available
-      if (window.__SSR_PRODUCT__) {
-        currentProduct = window.__SSR_PRODUCT__;
-        renderProductDetails(currentProduct);
-      }
-
-      await window.loadAllProducts();
-
       // Check if product was deleted
       let isDeleted = false;
       try {
         const deletedIds = JSON.parse(localStorage.getItem('nguyentu_deleted_product_ids') || '[]');
         if (deletedIds.includes(prodId)) isDeleted = true;
       } catch (e) {}
+
+      // Fast path: hydrate once from SSR payload & SSR related grid without blocking on /api/products
+      const relatedGrid = document.getElementById('related-product-grid');
+      const hasSsrRelated = relatedGrid && relatedGrid.querySelector('[data-ssr="1"]');
+      if (window.__SSR_PRODUCT__ && !isDeleted) {
+        currentProduct = window.__SSR_PRODUCT__;
+        if (window.applyPriceOverrides) {
+          window.applyPriceOverrides([currentProduct]);
+        }
+        renderProductDetails(currentProduct);
+        trackViewItemOnce(currentProduct);
+        if (hasSsrRelated) {
+          return;
+        }
+      }
+
+      await window.loadAllProducts();
 
       // Find by slug or id in all products or fetch by API
       let prod = window.__SSR_PRODUCT__ || null;
@@ -692,32 +727,20 @@
       }
 
       currentProduct = prod;
-      renderProductDetails(prod);
-      renderRelatedProducts(prod);
-
-      if (!window.__ntViewedProductId || window.__ntViewedProductId !== prod.id) {
-        window.__ntViewedProductId = prod.id;
-        if (typeof window.ntTrackEvent === 'function') {
-          window.ntTrackEvent('view_item', {
-            currency: 'VND',
-            value: Number(prod.price) || 0,
-            items: [{
-              item_id: prod.id,
-              item_name: prod.title,
-              item_category: prod.categoryName || prod.category || 'Streetwear',
-              price: Number(prod.price) || 0,
-              quantity: 1
-            }]
-          });
-        }
+      if (getProductRenderSig(prod) !== _lastRenderedSig) {
+        renderProductDetails(prod);
       }
+      if (!hasSsrRelated) {
+        renderRelatedProducts(prod);
+      }
+      trackViewItemOnce(prod);
     }
 
-    // Lắng nghe cập nhật giá mới ngay lập tức
+    // Lắng nghe cập nhật giá mới ngay lập tức (chỉ re-render khi giá/tồn kho thực sự thay đổi)
     window.addEventListener('productsUpdated', () => {
       if (currentProduct) {
         const updated = (window.ALL_PRODUCTS || []).find(p => p.id === currentProduct.id);
-        if (updated) {
+        if (updated && getProductRenderSig(updated) !== _lastRenderedSig) {
           currentProduct = updated;
           renderProductDetails(updated);
         }
@@ -726,6 +749,7 @@
 
     function renderProductDetails(p) {
       if (!p) return;
+      _lastRenderedSig = getProductRenderSig(p);
 
       document.title = p.metaTitle || `${p.title} | Nguyen Tu Fashion`;
       document.getElementById('breadcrumb-product-name').textContent = p.title;
@@ -763,9 +787,12 @@
         </ul>
       `;
 
-      // Main image & thumbs
+      // Main image & thumbs (preserve SSR LCP src to avoid re-fetch/re-layout)
       const mainImg = document.getElementById('detail-main-img');
-      mainImg.src = p.image;
+      const normMainSrc = /^https?:\/\/|^\//i.test(p.image) ? p.image : '/' + String(p.image || '').replace(/^\/+/, '');
+      if (mainImg.getAttribute('src') !== normMainSrc) {
+        mainImg.src = normMainSrc;
+      }
       mainImg.alt = p.imageAlt || p.title;
 
       const thumbStrip = document.getElementById('thumb-strip');
@@ -835,9 +862,14 @@
       const defaultSizeBtn = sizeRow.querySelector('.size-btn-pill.active') || sizeRow.querySelector('.size-btn-pill');
       window.selectSize(firstInStock, defaultSizeBtn);
 
-      // Reviews
+      // Defer hidden Reviews tab hydration to idle frame so main-thread TBT stays minimal
       if (typeof loadProductReviews === 'function') {
-        loadProductReviews(p.id);
+        const scheduleReviews = () => loadProductReviews(p.id);
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(scheduleReviews, { timeout: 1200 });
+        } else {
+          setTimeout(scheduleReviews, 150);
+        }
       }
     }
 
@@ -938,6 +970,9 @@
       document.querySelectorAll('.tab-content-panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById(`tab-pane-${tabKey}`).classList.add('active');
+      if (tabKey === 'reviews' && currentProduct && typeof loadProductReviews === 'function') {
+        loadProductReviews(currentProduct.id);
+      }
     };
 
     // Size Calculator in Modal

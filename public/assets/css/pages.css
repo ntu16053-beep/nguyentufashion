@@ -329,7 +329,7 @@ select option:hover {
   display: none;
   align-items: center;
   gap: 8px;
-  background: var(--accent-red);
+  background: var(--accent-red-btn, #c81e36);
   color: #ffffff;
   padding: 8px 16px;
   border-radius: var(--radius-sm);
@@ -2040,6 +2040,7 @@ select.custom-input option:hover,
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  visibility: hidden;
   opacity: 0;
   pointer-events: none;
   transform: translateY(20px) scale(0.95);
@@ -2047,6 +2048,7 @@ select.custom-input option:hover,
 }
 
 .chat-popup-window.active {
+  visibility: visible;
   opacity: 1;
   pointer-events: all;
   transform: translateY(0) scale(1);
@@ -2166,25 +2168,30 @@ select.custom-input option:hover,
   background: rgba(0, 0, 0, 0.3);
   border-top: 1px solid var(--border-light);
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 10px;
 }
 
 .chat-input-field {
   flex: 1;
+  min-height: 44px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-full);
-  padding: 8px 14px;
+  padding: 10px 14px;
   color: #ffffff;
   font-size: 0.8125rem;
   outline: none;
 }
 
 .chat-send-action-btn {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
   border-radius: 50%;
-  background: var(--accent-red);
+  background: var(--accent-red-btn, #c81e36);
   border: none;
   color: #ffffff;
   display: flex;
@@ -3623,6 +3630,12 @@ body.has-sticky-bar .floating-chat-container,
 /* ==========================================================================
    5. TWO-WAY TOPIC CLUSTER HUB (INTERNAL LINKING WIDGET)
    ========================================================================== */
+.product-related-section,
+.topic-cluster-hub {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 560px;
+}
+
 .topic-cluster-hub {
   margin-top: 48px;
 }

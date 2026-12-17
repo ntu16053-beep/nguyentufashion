@@ -1884,6 +1884,8 @@ app.get(`/${INDEXNOW_KEY}.txt`, (req, res) => {
 // robots.txt, llms.txt & dynamic sitemap.xml
 function setPublicSsrCache(res, sMaxAge = 300, swr = 86400) {
   res.set('Cache-Control', `public, max-age=0, s-maxage=${sMaxAge}, stale-while-revalidate=${swr}`);
+  res.set('CDN-Cache-Control', `public, s-maxage=${sMaxAge}, stale-while-revalidate=${swr}`);
+  res.set('Vercel-CDN-Cache-Control', `public, s-maxage=${sMaxAge}, stale-while-revalidate=${swr}`);
 }
 
 app.get('/robots.txt', (req, res) => {

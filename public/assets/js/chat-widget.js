@@ -19,14 +19,14 @@
         ⚡ Tư Vấn Size & Outfit 24/7
       </div>
 
-      <button class="floating-chat-btn" id="floating-chat-toggle" title="Chat & Tư Vấn">
+      <button type="button" class="floating-chat-btn" id="floating-chat-toggle" title="Chat & Tư Vấn" aria-label="Mở hộp thoại tư vấn chọn size và phối đồ">
         <span class="chat-online-badge"></span>
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
         </svg>
       </button>
 
-      <div class="chat-popup-window" id="chat-popup-window">
+      <div class="chat-popup-window" id="chat-popup-window" aria-hidden="true">
         <div class="chat-header">
           <div class="chat-header-user">
             <div class="chat-avatar-mini">NT</div>
@@ -35,7 +35,7 @@
               <span><span style="width:7px; height:7px; background:var(--accent-green); border-radius:50%; display:inline-block;"></span> Stylist &amp; CSKH Trực Tuyến</span>
             </div>
           </div>
-          <button class="chat-close-btn" id="chat-close-btn" title="Đóng">&times;</button>
+          <button type="button" class="chat-close-btn" id="chat-close-btn" title="Đóng" aria-label="Đóng hộp thoại chat">&times;</button>
         </div>
 
         <div class="chat-body-stream" id="chat-body-stream">
@@ -52,9 +52,9 @@
         </div>
 
         <div class="chat-footer-input">
-          <input type="text" id="chat-input-text" class="chat-input-field" placeholder="Nhập câu hỏi (VD: cao 1m72 nặng 64kg mặc size gì?)..." onkeydown="if(event.key==='Enter') window.sendChatMessage();">
-          <button class="chat-send-action-btn" onclick="window.sendChatMessage()" title="Gửi">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <input type="text" id="chat-input-text" class="chat-input-field" aria-label="Nhập câu hỏi tư vấn chọn size hoặc sản phẩm" placeholder="Nhập câu hỏi (VD: cao 1m72 nặng 64kg mặc size gì?)..." onkeydown="if(event.key==='Enter') window.sendChatMessage();">
+          <button type="button" class="chat-send-action-btn" onclick="window.sendChatMessage()" title="Gửi" aria-label="Gửi tin nhắn tư vấn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="22" y1="2" x2="11" y2="13"></line>
               <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
             </svg>
@@ -72,9 +72,10 @@
 
     let chatOpenTracked = false;
     toggleBtn.addEventListener('click', () => {
-      popup.classList.toggle('active');
+      const isOpen = popup.classList.toggle('active');
+      popup.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
       if (pill) pill.style.display = 'none';
-      if (popup.classList.contains('active')) {
+      if (isOpen) {
         document.getElementById('chat-input-text').focus();
         if (!chatOpenTracked && typeof window.ntTrackEvent === 'function') {
           chatOpenTracked = true;
@@ -88,6 +89,7 @@
 
     closeBtn.addEventListener('click', () => {
       popup.classList.remove('active');
+      popup.setAttribute('aria-hidden', 'true');
     });
   }
 

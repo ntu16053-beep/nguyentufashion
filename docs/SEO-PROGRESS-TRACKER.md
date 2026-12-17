@@ -13,7 +13,8 @@
 | **Showroom (NAP chuẩn)** | Khánh Nhạc, Yên Khánh, Ninh Bình • Hotline/Zalo: `0342.767.002` • Giờ mở cửa: `08:30 – 22:00` |
 | **Kiến trúc kỹ thuật** | Node.js / Express SSR ([server.js](file:///f:/bai 1/server.js), [lib/seo.js](file:///f:/bai 1/lib/seo.js)) + Vercel Serverless + GitHub `data/db.json` |
 | **Tự động hóa Blog** | GitHub Actions chạy `09:00 AM` (GMT+7) hàng ngày qua [publish-daily-article.js](file:///f:/bai 1/scripts/publish-daily-article.js) & [scheduled_articles.json](file:///f:/bai 1/data/scheduled_articles.json) |
-| **Lần cập nhật gần nhất** | `2026-12-15 (01:55)` (Hoàn tất **4 Bài Pillar Page 1.840–1.911 từ** trong `data/db.json` nâng Sitemap lên **85 URL** & Giai đoạn 3 lên **1 / 3**; sửa thứ tự heading `.sr-only` H2 + `aria-label` trên [products.html](file:///f:/bai 1/products.html) & `pages.min.css?v=15.0` để tối ưu Mobile Accessibility `/danh-muc/*`) |
+| **Kế hoạch 30 ngày & Skill điều phối** | [SEO-30-DAY-PLAN.md](file:///f:/bai%201/docs/SEO-30-DAY-PLAN.md) (`18/12/2026–17/01/2027`, `22` đầu việc) • Skill [oc-spa-Seo](file:///f:/bai%201/.agents/skills/oc-spa-Seo/SKILL.md) |
+| **Lần cập nhật gần nhất** | `2026-12-18 (01:20)` (Hoàn tất **Sprint 1A** Kế hoạch 30 Ngày `4/22` — `W1`, `W2`, `W3`, `C2`: `/blog` HTML `229,18 → 77,97 KiB`, tối ưu Edge Cache & TBT `/san-pham/*`, sửa 3 lỗi A11y & cập nhật Meta CTR) |
 
 ---
 
@@ -36,21 +37,22 @@
 - [x] **[AI]** Tối ưu Edge Cache SWR (`s-maxage=300, stale-while-revalidate=86400`), non-blocking `readDB()` trên Vercel, nén `hero-banner.webp` (`48.9 KiB`) & `hero-banner-mobile.webp` (`28.8 KiB`), bỏ `pages.min.css` khỏi `index.html`, giảm `app.min.js` còn `27.9 KiB` (-57%), sửa contrast WCAG AA và gắn `defer` toàn bộ `common.min.js`.
 - [x] **[AI]** Rà soát & dọn **70 file `.png/.jpg` thô không sử dụng (`-18.28 MB`)** trong `public/assets/images/` (giữ lại `favicon-64.png`, `logo.png` cho Schema và 9 ảnh có tham chiếu đơn hàng lịch sử `db.orders`/admin để tránh 100% lỗi ảnh gãy) — đã deploy commit `858e244`.
 - [x] **[AI]** Commit & Push bản tối ưu hiện tại lên `origin/main` để Vercel tự động deploy lên `https://www.nguyentufashion.online`.
-- [x] **[AI]** Chạy kiểm tra lại **Google PageSpeed Insights (Mobile & Desktop)** sau deploy trên cả 4 nhóm trang:
-  - `/`: Mobile **99** (LCP `1.5s`), Desktop **100** (LCP `0.6s`), Acc **97**, BP **100**, SEO **100**.
-  - `/blog`: Mobile **98** (`+35` từ `63`, LCP `2.4s`, CLS **`0.007`** từ `0.330`, Acc **100**), Desktop **100 / 100 / 100 / 100** (LCP `0.6s`).
-  - `/san-pham/ao-khoac-gio-adidas-...`: Mobile **95** (Acc **100**), Desktop **100 / 100 / 100 / 100** (LCP `0.3s`).
-  - `/danh-muc/ao-thun`: Desktop **100 / 100 / 100 / 100** (LCP `0.6s`), Mobile **83** (đã bổ sung `<h2 class="sr-only">` trong `products.html` + `aria-label` modal tìm kiếm + `pages.min.css?v=15.0` để khắc phục lỗi `heading-order` khi `#filter-sidebar` ẩn trên mobile).
+- [x] **[AI]** Chạy kiểm tra lại **Google PageSpeed Insights (Mobile & Desktop)** sau deploy trên cả 5 nhóm trang (`18/12/2026`, Lighthouse `13.8.0`):
+  - `/`: Mobile **100** (LCP `1,7s`, Acc `97`), Desktop **99** (LCP `0,8s`, Acc `97`), BP **100**, SEO **100**.
+  - `/danh-muc/ao-thun`: Mobile **96** (`+13` từ `83`, LCP `2,9s`, Acc **`96`** — đã xác nhận PASS 100% `heading-order` & `aria-label` sau `v=15.0`), Desktop **100 / 100 / 100 / 100** (LCP `0,6s`).
+  - `/san-pham/ao-khoac-gio-adidas-...`: Mobile **97** (LCP `2,6s`, Acc **100**), Desktop **71** (LCP `0,5s`, **TBT `930 ms`**, Acc **100**; `x-vercel-cache: MISS`).
+  - `/blog`: Mobile **91** (LCP `3,4s`, Acc **100** — phát hiện HTML `229,18 KiB` do `window.__SSR_ARTICLES__`), Desktop **99** (LCP `0,7s`, Acc **100**).
+  - `/bai-viet/cam-nang-streetwear-...` (Pillar 1.911 từ): Mobile **99** (LCP `2,0s`, Acc `94`), Desktop **100** (LCP `0,7s`, TBT `0ms`, Acc `94`), BP **100**, SEO **100**.
 
 #### 1.2. Kết nối Hệ sinh thái Đo lường (GSC – GA4 – Bing IndexNow)
 - [x] **[AI]** Xác minh GSC 2 lớp (`/google240b3b74e7d5f526.html` + `<meta name="google-site-verification">`) và cài đủ 8 sự kiện GA4 E-commerce (`view_item`, `add_to_cart`, `remove_from_cart`, `view_cart`, `begin_checkout`, `purchase`, `search`, `generate_lead` — gồm cả `app.js` & `chat-widget.js`), tắt tracking trên `/admin`, đã push lên `origin/main` (commit `22a9daa`).
 - [x] **[AI + Admin]** Đã tạo Account/Property GA4 (`Nguyen Tu Fashion` / `nguyentufashion.online`, Stream `16544547720`, Measurement ID `G-LCCBWXXJ4X`), thêm `GA4_MEASUREMENT_ID` trên Vercel Production, liên kết GA4 ↔ GSC (`https://www.nguyentufashion.online/`), bật 4 **Key Events** (`purchase`, `add_to_cart`, `begin_checkout`, `generate_lead`) và xác nhận live trên **GA4 Realtime** (`page_view`, `view_item`, `add_to_cart`, `view_cart`, `begin_checkout`, `generate_lead`, `search` đều nhận HTTP `204`).
-- [ ] **[Admin]** Vào **Google Search Console** → Sitemap `/sitemap.xml` đã submit thành công (78 trang, trang chủ `/` đã index; 22 trang đang `Đã thu thập dữ liệu – hiện chưa được lập chỉ mục` do web mới) → tự tích CAPTCHA bấm *Request Indexing* cho `/products`, `/blog`, `/contact`, 9 danh mục và `art-01` → `art-05` nếu muốn đẩy nhanh index.
+- [ ] **[Admin]** Theo dõi & đẩy index trên **Google Search Console**: Sitemap `/sitemap.xml` đã đọc thành công (`17/12`, **88 URL**); hiện có **22 trang đã index**, **56 trang** đang `Đã phát hiện thấy – hiện chưa được lập chỉ mục` (`0` lỗi chất lượng), **20** Product/Merchant/Review snippets & **24** Breadcrumbs hợp lệ, Performance `1` click / `25` imp / pos `5,7` (`10–15/12`) → bấm *Request Indexing* cho `/danh-muc/bo-the-thao`, `/danh-muc/ao-khoac`, `/danh-muc/giay-sneaker`, `/products`, `/blog` & `pillar-01`, đồng thời xóa property gõ sai `wwwnguyentufashion.online`.
 - [x] **[Admin]** Kết nối **Bing Webmaster Tools** (đã Import từ GSC thành công; đã xác minh live `/sitemap.xml` 81 URL & `POST https://www.bing.com/indexnow` → `HTTP 202`).
 - [x] **[AI]** Tích hợp giao thức **IndexNow API** vào `scripts/publish-daily-article.js` & `.github/workflows/daily-seo-blog.yml` (key `/c7e9a4b2d8f140639e5a1b7c3d8f204e.txt` qua `server.js` + `public/`) để mỗi 09:00 sáng sau deploy sẽ ping tức thì tới Bing & Copilot.
 
 ### GIAI ĐOẠN 2 (TUẦN 2–4): CHUẨN HÓA ON-PAGE, TOPIC CLUSTER & LOCAL ENTITY
-- [x] **[AI]** Nâng cấp `art-01` → `art-05` + enrich `art-06` → `art-23` với Auto TOC, `aeo-box`, `table`/`ordered-list` và `FAQPage` JSON-LD + Accordion (12 bài `art-01`–`art-12` đã xuất bản, 11 bài `art-13`–`art-23` đang chờ auto-publish lúc 09:00 sáng).
+- [x] **[AI]** Nâng cấp `art-01` → `art-05` + enrich `art-06` → `art-23` với Auto TOC, `aeo-box`, `table`/`ordered-list` và `FAQPage` JSON-LD + Accordion (16 bài `art-01`–`art-16` + 4 Pillar đã xuất bản trên `origin/main` tính đến `18/12`, 7 bài `art-17`–`art-23` đang chờ auto-publish lúc 09:00 sáng).
 - [x] **[AI]** Nâng cấp **Internal Link 2 chiều (Topic Cluster Hub):** tự động hiển thị khối *"Bài viết phối đồ & chọn size liên quan"* trên trang danh mục (`products.html` / `/danh-muc/*`) & chi tiết sản phẩm (`product-detail.html`), và *"Bài viết cùng chuyên mục"* ở cuối `blog-detail.html` (SSR đầy đủ từ `lib/seo.js` + CSS `.topic-cluster-hub` trong `pages.min.css?v=14.0`).
 - [x] **[AI]** Kiểm toán **Image SEO & AI Vision (SOP 04)** cho 50/50 sản phẩm trong `data/db.json` (bổ sung `imageAlt` giàu ngữ cảnh 15–25 từ kèm chất liệu, màu sắc & thực thể Ninh Bình, đồng bộ vào SSR HTML, `og:image:alt`, Image Sitemap `/sitemap.xml` và client grids).
 - [x] **[AI]** Bổ sung **19 External Links uy tín** (`target="_blank" rel="noopener noreferrer"` tới nguồn chuẩn GSM, ISO 3758, Denim, Camp Shirt, Windbreaker, Suede, Cotton, Blokecore, Gorpcore, Adidas Samba, Air Jordan) vào 8 bài đã xuất bản (`art-01`, `art-02`, `art-05`, `art-07`, `art-08`, `art-10`, `art-11`, `art-12`) và 3 bài hàng chờ (`art-14`, `art-16`, `art-18`) để tăng E-E-A-T.
@@ -83,32 +85,44 @@
 
 | Chỉ số | Baseline (14/12/2026) | Hiện trạng Live | Mục tiêu Tháng 1–3 | Mục tiêu Tháng 4–6 |
 |---|---|---|---|---|
-| **TTFB Trang chủ (`/`)** | `2,300 ms` (`MISS`) | **`297 ms` (`HIT`)** | `< 250 ms` (`HIT` / `STALE`) | `< 200 ms` |
-| **PSI Performance (Mobile / Desktop)** | `63–99` / `84–100` | **`99/100` (`/`), `98/100` (`/blog`), `95/100` (`/san-pham`), `83/100` (`/danh-muc`)** | `≥ 93` / `≥ 99` | `≥ 95` / `100` |
-| **Mobile LCP / CLS / TBT** | `/blog` `5.5s` / `0.330`; `/` `3.8s` | **`/` `1.5s`/`0.064`; `/blog` `2.4s`/`0.007`; `/san-pham` `2.9s`/`0.022`** | `< 2.5s` / `< 0.1` / `0ms` | `< 2.0s` / `< 0.05` / `0ms` |
-| **PSI Accessibility / BP / SEO** | `85–96` / `100` / `100` | **`100/100/100`** (`/blog`, `/san-pham` & mọi Desktop); `/` `97`, `/danh-muc` Mobile `94` | `≥ 95` / `100` / `100` | `100` / `100` / `100` |
+| **TTFB & Edge Cache (`/`, `/danh-muc`, `/blog`, `/bai-viet`)** | `2,300 ms` (`MISS`) | **Warm `86–186 ms` (`HIT`/`STALE`)** (`/` `116 ms`, `/danh-muc` `86 ms`, `/bai-viet` `99 ms`, `/blog` `186 ms`); riêng `/san-pham/...` **`MISS` `513–569 ms`** | `< 250 ms` (`HIT` / `STALE`) | `< 200 ms` |
+| **PSI Performance (Mobile / Desktop)** | `63–99` / `84–100` | **`100/99` (`/`), `96/100` (`/danh-muc`), `97/71` (`/san-pham`), `91/99` (`/blog`), `99/100` (`/bai-viet` Pillar)** (`18/12`) | `≥ 95` / `≥ 99` | `≥ 98` / `100` |
+| **Mobile LCP / CLS / TBT** | `/blog` `5.5s` / `0.330`; `/` `3.8s` | **`/` `1,7s`/`0.004`/`30ms`; `/danh-muc` `2,9s`/`0.012`; `/san-pham` `2,6s`/`0.022`; `/blog` `3,4s`/`0.003`; `/bai-viet` `2,0s`/`0.001`** | `< 2.5s` / `< 0.1` / `< 50ms` | `< 2.0s` / `< 0.05` / `0ms` |
+| **PSI Accessibility / BP / SEO** | `85–96` / `100` / `100` | **BP `100` & SEO `100` trên 5/5 trang**; Acc: **`100`** (`/san-pham`, `/blog`), **`97`** (`/`), **`96`** (`/danh-muc` Mobile / `100` Desktop), **`94`** (`/bai-viet` Pillar) | `100` / `100` / `100` | `100` / `100` / `100` |
 | **Endpoint GEO (`/llms.txt` & AI Bots)** | Chưa có | **Live (`HTTP 200`, `39ms`) + IndexNow API Live** | Đầy đủ | Mở rộng Fact Density |
 | **On-Page & SOP 04 Alt Text** | 0/50 `imageAlt` | **50/50 `imageAlt` + Topic Cluster Hub + 4 Pillar Pages (`1.840–1.911` từ)** | 100% chuẩn SOP 04 | Hoàn thiện cụm vệ tinh |
-| **URLs Indexed (GSC)** | 0 / 22 chưa index (11/12) | `/` đã index; Sitemap **85 URL** (`Thành công` trên Bing & GSC) | `> 85%` Sitemap | `> 98%` Sitemap |
+| **URLs Indexed (GSC)** | 0 / 22 chưa index (11/12) | **22** đã index / **56** chưa index (`14/12`); Sitemap **88 URL** (`72` ảnh, đọc `17/12`); **1** click / **25** imp / pos **5,7**; **20** Product & Merchant snippets hợp lệ | `> 85%` Sitemap | `> 98%` Sitemap |
 | **Top 0 Featured Snippets** | `0` | `0` | `3 – 5 Snippets` | `15 – 30 Snippets` |
-| **GA4 E-commerce Events** | Chưa gắn `G-...` | Live `G-LCCBWXXJ4X` (4 Key Events + 8 sự kiện đã test Realtime) | Đủ 8 sự kiện hoạt động | Tối ưu Conversion Rate |
+| **GA4 E-commerce Events** | Chưa gắn `G-...` | Live `G-LCCBWXXJ4X`: **37** users tổng (**6** user VN / `55,56%` engaged, `1p28s`), **243** events, **16** key events (`13` `generate_lead`, `2` `add_to_cart`, `1` `begin_checkout`, `0` `purchase`) | Đủ 8 sự kiện hoạt động | Tối ưu Conversion Rate |
 | **AI Citation (GEO)** | Chưa đo | Chưa đo | Xuất hiện `≥ 5` truy vấn | Trích dẫn nguồn `20–30+` truy vấn |
 
 ---
 
 ## 5. KHUYẾN NGHỊ CÁC BƯỚC TIẾP THEO (ƯU TIÊN CAO NHẤT)
 
-1. **Bước 1 (Admin — 2 phút tùy chọn trên GSC để chốt 9/9 Giai đoạn 1):**
-   - Vào **Google Search Console** → tự tích CAPTCHA bấm *Request Indexing* cho `/products`, `/blog`, `/contact` và các danh mục chính (nếu muốn đẩy nhanh index; không bắt buộc vì Sitemap 81 URL đã nộp và Bing/IndexNow đã đồng bộ).
+1. **Bước 1 (Admin — Đẩy index GSC & dọn GA4/Ads trong tuần `18/12–25/12`):**
+   - Vào **GSC** → bấm *Request Indexing* cho `/danh-muc/bo-the-thao`, `/danh-muc/ao-khoac`, `/danh-muc/giay-sneaker`, `/products`, `/blog`, `/cam-nang-streetwear-nam-ninh-binh-tu-a-den-z`; xóa property gõ sai `wwwnguyentufashion.online` và xác minh Domain Property `nguyentufashion.online` qua DNS TXT.
+   - Trong **GA4**, tạo bộ lọc **Internal Traffic** cho IP cửa hàng/admin và kiểm tra trải nghiệm thật luồng `/cart → /checkout` trên Safari/Chrome Mobile (`purchase` hiện = `0`).
+   - *(Tùy chọn)* Tạo tài khoản Google Ads phụ ở Chế độ chuyên gia (không tạo chiến dịch) nếu muốn mở khóa **Keyword Planner** mà không chạy quảng cáo.
 2. **Bước 2 (Admin — Local SEO & Social Entity để chốt 7/7 Giai đoạn 2):**
-   - Xác minh **Google Business Profile (GBP)** tại Khánh Nhạc, Yên Khánh, Ninh Bình (10+ ảnh có Geotag, xin 15–20 review 5 sao theo **SOP 09**).
-   - Tạo **15–20 hồ sơ Social Entity** (Facebook Page, TikTok, YouTube, Instagram, Threads, Pinterest, LinkedIn, Medium, About.me, Cốc Cốc Map…) trỏ về `https://www.nguyentufashion.online` → gửi danh sách URL để AI cập nhật vào mảng `sameAs` trong `lib/seo.js`.
-3. **Bước 3 (AI — Mở rộng 15 bài vệ tinh & Audit PSI Mobile `/danh-muc`):**
-   - Sản xuất thêm **12–15 bài vệ tinh Local/MOFU (`art-24` → `art-38`)** vào `data/scheduled_articles.json` trước khi hàng chờ 9 bài hiện tại hết; kiểm tra lại live PageSpeed Mobile `/danh-muc/ao-thun` sau deploy `pages.min.css?v=15.0` & thực hiện GEO Live Probing trên Perplexity / ChatGPT Search.
+   - Xác minh **Google Business Profile (GBP)** tại Khánh Nhạc, Yên Khánh, Ninh Bình (10+ ảnh có Geotag, xin 15–20 review 5 sao theo **SOP 09**) để gỡ nút thắt độ tin cậy cho `56` URL chưa index.
+   - Tạo **15–20 hồ sơ Social Entity** (Facebook Page, TikTok, YouTube, Instagram, Threads, Pinterest...) trỏ về `https://www.nguyentufashion.online` → gửi danh sách URL để AI cập nhật vào `sameAs` trong `lib/seo.js`.
+3. **Bước 3 (AI — Nạp gấp 15 bài vệ tinh `art-24` → `art-38` trước 25/12 & Re-audit PSI):**
+   - Hàng chờ hiện còn `7` bài (`art-17`→`art-23`, cạn vào `25/12`): ưu tiên số 1 tiếp theo là thực thi **`C1`** — viết ngay `art-24`→`art-38` đánh trúng sóng **Google Trends tháng 12/2026** (`bộ thể thao nam mùa đông`, `adidas samba og +50%`, `nike jordan 1 low`, `áo khoác gió nam cao cấp`, `phong cách streetwear +100%`, `áo khoác jean nam` & Local Ninh Bình).
+   - Sau khi Vercel deploy xong bản vá `W1–W3` & `C2`, chạy re-audit **PageSpeed Insights live** (`T8`) xác nhận `/blog` LCP `< 2,5s`, `/san-pham/*` Desktop TBT `< 150 ms` & `HIT` Edge Cache, và **Acc `100/100`** trên 5/5 mẫu trang, rồi triển khai tiếp `W4` (hoãn 3D/preload LCP danh mục) & `W6` (chuẩn hóa `view_item`/CRO giỏ hàng).
 
 ---
 
 ## 6. NHẬT KÝ THAY ĐỔI (CHANGELOG)
+
+- **18/12/2026 (01:20 — Sprint 1A P0 Technical & CTR `W1`, `W2`, `W3`, `C2`):** Đồng bộ `origin/main` (`08a6a80`, hàng chờ `7` bài `art-17`→`art-23`); thực thi `W1` thu gọn `window.__SSR_ARTICLES__` đưa HTML `/blog` từ `229,18 KiB → 77,97 KiB`; thực thi `W2` thêm `CDN-Cache-Control`/`Vercel-CDN-Cache-Control` SWR trong `server.js`, preload ảnh chính + SSR `#related-product-grid` trong `lib/seo.js`, bỏ double-render/fetch & defer reviews trong `product-detail.html`, gắn `content-visibility: auto` trong `pages.css`; thực thi `W3` sửa `<h3>` + contrast giá `#shop-the-look-section` (`blog-detail.html`), `.mobile-filter-trigger` `#c81e36`, chat widget `44x44px` + `visibility: hidden` + `aria-*` (`style.css`, `pages.css`, `chat-widget.js`); thực thi `C2` tối ưu Meta CTR cho `/gioi-thieu`, `nt-32`, `nt-03`, `nt-06`, `art-04` và bổ sung 3 internal link `quan-short-dsquared2`. Build `style.min.css?v=14.0`, `pages.min.css?v=16.0`, `chat-widget.min.js?v=4.0`, pass toàn bộ kiểm thử SSR/JSON-LD & `--dry-run`. Tiến độ Kế hoạch 30 Ngày đạt **`4 / 22` (`18%`)**, Tuần 1 **`4 / 8`**.
+
+- **18/12/2026 (01:05 — Đóng gói Skill `oc-spa-Seo` & Bảng Theo Dõi Kế Hoạch 30 Ngày):** Chuyển hóa toàn bộ các báo cáo audit/đề xuất + Cẩm nang SEO–GEO–AEO (12 chuyên đề Kstudy K0826, 9 SOP Master Prompts, 15 Pre-Publish Quality Gates, Toolstack 7 nhóm) thành Skill xuyên suốt dự án tại [oc-spa-Seo/SKILL.md](file:///f:/bai%201/.agents/skills/oc-spa-Seo/SKILL.md) kèm 3 tài liệu `references/`, đồng thời khởi tạo bảng theo dõi thực thi 30 ngày (`22` đầu việc `W1–W8`, `C1–C6`, `T1–T8`) tại [SEO-30-DAY-PLAN.md](file:///f:/bai%201/docs/SEO-30-DAY-PLAN.md).
+
+- **18/12/2026 (00:50 — Audit PageSpeed Insights Live 5 Nhóm Trang & Hợp nhất Bản Audit Tổng):** Đo trực tiếp `pagespeed.web.dev` (Lighthouse `13.8.0`) cả Mobile & Desktop cho 5 nhóm trang (`/` Mobile `100` / Desktop `99`, `/danh-muc/ao-thun` Mobile `96` & PASS `heading-order` / Desktop `100`, `/san-pham/...` Mobile `97` / Desktop `71` TBT `930 ms`, `/blog` Mobile `91` LCP `3,4s` / Desktop `99`, Pillar `pillar-01` Mobile `99` / Desktop `100`); đo TTFB & xác định nguyên nhân `/blog` HTML phình `229,18 KiB` (`lib/seo.js:1345`) + `/san-pham/...` `MISS` Edge Cache; hợp nhất toàn bộ Audit On-Page + PSI + GSC + GA4 + Ads + Trends + Kế hoạch 90 ngày vào [SEO-AUDIT-AND-CONTENT-PLAN.md](file:///f:/bai%201/docs/SEO-AUDIT-AND-CONTENT-PLAN.md).
+
+- **18/12/2026 (00:46 — Xuất bản Báo cáo PDF Tổng hợp Trực quan Web & SEO 11 Trang):** Tổng hợp toàn bộ dữ liệu từ các bản audit (`SEO-AUDIT-AND-CONTENT-PLAN.md`, `SEO-PROGRESS-TRACKER.md`, `SEO-HEALTH-REPORT-2026-12-18.md`, `docs/nop-bai-2/`, `minh-chung-ahrefs-chu-thich.png` và `data/db.json`) thành bản báo cáo PDF trực quan 11 trang (`1.44 MB`) với 15 biểu đồ/minh họa vector SVG & ảnh minh chứng tại [Bao-Cao-Tong-Hop-Web-SEO-NguyenTuFashion-2026-12-18.pdf](file:///f:/bai%201/docs/Bao-Cao-Tong-Hop-Web-SEO-NguyenTuFashion-2026-12-18.pdf), kèm đề xuất khuyến nghị chi tiết cho Website (UX/CRO Checkout Mobile, Desktop TBT `<150ms`, bổ sung SKU Bộ thể thao, lọc Bot/IP GA4) và SEO–AEO–GEO (Request Indexing, Meta CTR, nạp `art-24`→`art-38`, GBP/Social `sameAs`, Disavow `linkzivo.shop` & GEO Probing).
+- **18/12/2026 (00:15 — Báo cáo Hiện trạng GSC, GA4, Google Trends & Ads qua Browser Audit):** Thu thập dữ liệu thực tế qua `/browser`: GSC đạt **22 trang đã index** / 56 trang chờ crawl (0 lỗi chất lượng), Sitemap **88 URL**, `1` click / `25` imp / pos `5,7`, **20** Product & Merchant snippets hợp lệ; GA4 ghi nhận `37` users (phát hiện ~84% nhiễu bot US-EU, nhóm VN `6` users đạt `55,56%` engaged & `16` key events, `0` `purchase`); Keyword Planner bị chặn bởi wizard chiến dịch nháp (trích xuất được `25` từ khóa quét tự động); Google Trends xác nhận sóng mùa đông mạnh ở `bộ thể thao nam` (Ninh Bình/Nam Định dẫn đầu), `giày adidas samba` (`+250%` samba jane, `+50%` samba og), `jordan 1 low`, `áo khoác gió nam` & `streetwear nam` (`+100%`). Xuất báo cáo [SEO-HEALTH-REPORT-2026-12-18.md](file:///f:/bai%201/docs/SEO-HEALTH-REPORT-2026-12-18.md) và cập nhật hàng chờ `origin/main` còn `7` bài (`art-17`–`art-23`).
 
 - **15/12/2026 (01:55 — 4 Pillar Pages & Mobile Accessibility Fix):** Xuất bản 4 bài Pillar Page chuyên sâu (`pillar-01` 1.911 từ, `pillar-02` 1.895 từ, `pillar-03` 1.840 từ, `pillar-04` 1.886 từ) vào `data/db.json` nâng tổng Sitemap lên **85 URL** & `/llms.txt`; thêm `.sr-only` `<h2 class="sr-only">` + `aria-label` đóng modal trên `products.html` (`pages.min.css?v=15.0`); kiểm thử pass SSR/JSON-LD, `--dry-run`, push lên `origin/main`, xác minh live và ping IndexNow cho 4 Pillar Pages.
 - **15/12/2026 (01:46 — Kết nối Bing Webmaster Tools):** Admin hoàn tất Import site từ Google Search Console vào **Bing Webmaster Tools**; AI xác minh live `/c7e9a4b2d8f140639e5a1b7c3d8f204e.txt` (`HTTP 200`), `/sitemap.xml` (81 URL, `HTTP 200`) và gửi ping trực tiếp tới `https://www.bing.com/indexnow` (`HTTP 202 OK`).
