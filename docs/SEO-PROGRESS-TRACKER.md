@@ -14,7 +14,7 @@
 | **Kiến trúc kỹ thuật** | Node.js / Express SSR ([server.js](file:///f:/bai 1/server.js), [lib/seo.js](file:///f:/bai 1/lib/seo.js)) + Vercel Serverless + GitHub `data/db.json` |
 | **Tự động hóa Blog** | GitHub Actions chạy `09:00 AM` (GMT+7) hàng ngày qua [publish-daily-article.js](file:///f:/bai 1/scripts/publish-daily-article.js) & [scheduled_articles.json](file:///f:/bai 1/data/scheduled_articles.json) |
 | **Kế hoạch 30 ngày & Skill điều phối** | [SEO-30-DAY-PLAN.md](file:///f:/bai%201/docs/SEO-30-DAY-PLAN.md) (`18/12/2026–17/01/2027`, `22` đầu việc) • Skill [oc-spa-Seo](file:///f:/bai%201/.agents/skills/oc-spa-Seo/SKILL.md) |
-| **Lần cập nhật gần nhất** | `2026-12-18 (01:20)` (Hoàn tất **Sprint 1A** Kế hoạch 30 Ngày `4/22` — `W1`, `W2`, `W3`, `C2`: `/blog` HTML `229,18 → 77,97 KiB`, tối ưu Edge Cache & TBT `/san-pham/*`, sửa 3 lỗi A11y & cập nhật Meta CTR) |
+| **Lần cập nhật gần nhất** | `2026-12-18 (01:28)` (Hoàn tất **`C1`** Kế hoạch 30 Ngày `5/22`: nạp 15 bài vệ tinh `art-24`→`art-38` pass 15/15 Quality Gates, nâng hàng chờ auto-publish lên **22 bài** tới `09/01/2027`) |
 
 ---
 
@@ -24,7 +24,7 @@
 |---|---|---|---|
 | **Giai đoạn 1 (Tuần 1)** | Go-live Kỹ thuật, PageSpeed CWV, GSC – GA4 – Bing IndexNow | **8 / 9** | 🟢 Đã xong 100% AI + Bing Import GSC; chỉ còn GSC Request Indexing (tùy chọn) |
 | **Giai đoạn 2 (Tuần 2–4)** | Topic Cluster 2 chiều, AI Vision Alt Text, Local SEO & Social Entity Stacking | **4 / 7** | 🟡 Đã xong On-Page AI; chờ GBP & Social Entity |
-| **Giai đoạn 3 (Tháng 2)** | 4 Bài Pillar 2.000+ từ, mở rộng 12–15 bài Local/MOFU, săn Top 0 GSC | **1 / 3** | 🟡 Đã xuất bản xong 4 Pillar Page (`1.840–1.911` từ/bài) |
+| **Giai đoạn 3 (Tháng 2)** | 4 Bài Pillar 2.000+ từ, mở rộng 12–15 bài Local/MOFU, săn Top 0 GSC | **2 / 3** | 🟢 Đã xong 4 Pillar Page + 15 bài vệ tinh `art-24`→`art-38` (hàng chờ 22 bài); chờ báo cáo GSC 30 ngày |
 | **Giai đoạn 4 (Tháng 3–4)** | Content Flywheel Social Signal, Backlink White-Hat & GEO AI-SOV | **0 / 6** | ⚪ Chờ thực hiện |
 | **Giai đoạn 5 (Tháng 5–6+)** | Vận hành định kỳ, Audit 2 tuần/lần & Nghiệm thu KPI | **1 / 4** | 🟡 Auto-publish hàng ngày đã chạy |
 
@@ -62,7 +62,7 @@
 
 ### GIAI ĐOẠN 3 (THÁNG 2): MỞ RỘNG CONTENT PILLAR, AEO TOP 0 & TỪ KHÓA CƠ HỘI
 - [x] **[AI]** Viết & xuất bản **4 Bài Pillar Page (1.840–1.911 từ/bài — chưa tính FAQ)** cho 4 cụm chủ đề (`pillar-01` Streetwear Nam Ninh Bình, `pillar-02` Bách khoa Chọn Size, `pillar-03` Phối Áo Khoác Gió 4 mùa Blokecore, `pillar-04` Chất liệu Cotton 250gsm & Bảo quản ISO 3758) kèm `aeo-box` 53–55 từ, bảng so sánh, ảnh `.webp`, 14–17 internal links, 2–4 external links và 5 FAQs mỗi bài.
-- [ ] **[AI]** Sản xuất thêm **12–15 bài vệ tinh (`art-24` → `art-38`)** bổ sung vào `data/scheduled_articles.json` tập trung từ khóa Local Ninh Bình & Commercial (MOFU/BOFU).
+- [x] **[AI]** Sản xuất thêm **15 bài vệ tinh (`art-24` → `art-38`)** bổ sung vào `data/scheduled_articles.json` tập trung sóng Google Trends mùa đông (Tracksuit, Samba OG, Jordan 1 Low, Áo khoác gió, Layer Denim) & Local Ninh Bình – Nam Định – Hà Nam – Thanh Hóa (pass 15/15 tiêu chí Pre-Publish & `--dry-run`, hàng chờ đạt 22 bài).
 - [ ] **[Admin → AI]** Xuất CSV báo cáo **GSC Performance sau 30 ngày** để AI lọc từ khóa vị trí 11–20 có Impressions cao, bổ sung H2/H3 dạng câu hỏi & khối `aeo-box` 42–55 từ để đẩy lên Top 10 / Top 0.
 
 ### GIAI ĐOẠN 4 (THÁNG 3–4): SOCIAL SIGNALS, BACKLINK AN TOÀN & GEO (AI SEARCH)
@@ -107,13 +107,16 @@
 2. **Bước 2 (Admin — Local SEO & Social Entity để chốt 7/7 Giai đoạn 2):**
    - Xác minh **Google Business Profile (GBP)** tại Khánh Nhạc, Yên Khánh, Ninh Bình (10+ ảnh có Geotag, xin 15–20 review 5 sao theo **SOP 09**) để gỡ nút thắt độ tin cậy cho `56` URL chưa index.
    - Tạo **15–20 hồ sơ Social Entity** (Facebook Page, TikTok, YouTube, Instagram, Threads, Pinterest...) trỏ về `https://www.nguyentufashion.online` → gửi danh sách URL để AI cập nhật vào `sameAs` trong `lib/seo.js`.
-3. **Bước 3 (AI — Nạp gấp 15 bài vệ tinh `art-24` → `art-38` trước 25/12 & Re-audit PSI):**
-   - Hàng chờ hiện còn `7` bài (`art-17`→`art-23`, cạn vào `25/12`): ưu tiên số 1 tiếp theo là thực thi **`C1`** — viết ngay `art-24`→`art-38` đánh trúng sóng **Google Trends tháng 12/2026** (`bộ thể thao nam mùa đông`, `adidas samba og +50%`, `nike jordan 1 low`, `áo khoác gió nam cao cấp`, `phong cách streetwear +100%`, `áo khoác jean nam` & Local Ninh Bình).
-   - Sau khi Vercel deploy xong bản vá `W1–W3` & `C2`, chạy re-audit **PageSpeed Insights live** (`T8`) xác nhận `/blog` LCP `< 2,5s`, `/san-pham/*` Desktop TBT `< 150 ms` & `HIT` Edge Cache, và **Acc `100/100`** trên 5/5 mẫu trang, rồi triển khai tiếp `W4` (hoãn 3D/preload LCP danh mục) & `W6` (chuẩn hóa `view_item`/CRO giỏ hàng).
+3. **Bước 3 (AI — Re-audit PSI Live `T8` & Triển khai `W4` / `W6` Tuần 2):**
+   - Chạy re-audit **PageSpeed Insights live** (`T8`) trên bản vừa deploy (`c0029f9`) để xác nhận `/blog` LCP `< 2,5s`, `/san-pham/*` Desktop TBT `< 150 ms` & `HIT` Edge Cache, và **Acc `100/100`** trên 5/5 mẫu trang.
+   - Tiếp tục triển khai **`W4`** (hoãn `clothing-rack.js`/`hero-cinematic.js` tới tương tác đầu tiên, xử lý `Forced reflow` `common.min.js`, preload ảnh sản phẩm #1 trên `/danh-muc/*`) và **`W6`** (chuẩn hóa `view_item` & CRO ngăn kéo giỏ hàng).
+   - Chạy **GEO Live Probing #1** (`T8`) đo chỉ số AI Citation trên Perplexity/ChatGPT Search/Google AI Overviews.
 
 ---
 
 ## 6. NHẬT KÝ THAY ĐỔI (CHANGELOG)
+
+- **18/12/2026 (01:28 — Hoàn tất `C1` Nạp 15 Bài Vệ Tinh `art-24`→`art-38`):** Bổ sung 15 bài SEO–AEO–GEO Đợt 1 vào `data/scheduled_articles.json` phủ sóng Google Trends mùa đông (Tracksuit, Samba OG vs Jordan 1 Low, Jordan Đỏ Mận chơi Tết, Áo khoác gió 2 lớp, Layer Denim) và Local SEO toàn tỉnh Ninh Bình + Nam Định, Hà Nam, Thanh Hóa. 15/15 bài pass strict Quality Gates (`metaTitle` 53–58, `metaDescription` 147–155, `aeo-box` 46–52 từ, 3 JSON-LD hợp lệ, ảnh `.webp` trên đĩa) & `--dry-run`, nâng hàng chờ từ `7` lên **`22` bài** (đủ auto-publish tới `09/01/2027`). Tiến độ 30 ngày đạt **`5 / 22` (`22.7%`)**, Tuần 1 **`5 / 8`**, Giai đoạn 3 đạt **`2 / 3`**.
 
 - **18/12/2026 (01:20 — Sprint 1A P0 Technical & CTR `W1`, `W2`, `W3`, `C2`):** Đồng bộ `origin/main` (`08a6a80`, hàng chờ `7` bài `art-17`→`art-23`); thực thi `W1` thu gọn `window.__SSR_ARTICLES__` đưa HTML `/blog` từ `229,18 KiB → 77,97 KiB`; thực thi `W2` thêm `CDN-Cache-Control`/`Vercel-CDN-Cache-Control` SWR trong `server.js`, preload ảnh chính + SSR `#related-product-grid` trong `lib/seo.js`, bỏ double-render/fetch & defer reviews trong `product-detail.html`, gắn `content-visibility: auto` trong `pages.css`; thực thi `W3` sửa `<h3>` + contrast giá `#shop-the-look-section` (`blog-detail.html`), `.mobile-filter-trigger` `#c81e36`, chat widget `44x44px` + `visibility: hidden` + `aria-*` (`style.css`, `pages.css`, `chat-widget.js`); thực thi `C2` tối ưu Meta CTR cho `/gioi-thieu`, `nt-32`, `nt-03`, `nt-06`, `art-04` và bổ sung 3 internal link `quan-short-dsquared2`. Build `style.min.css?v=14.0`, `pages.min.css?v=16.0`, `chat-widget.min.js?v=4.0`, pass toàn bộ kiểm thử SSR/JSON-LD & `--dry-run`. Tiến độ Kế hoạch 30 Ngày đạt **`4 / 22` (`18%`)**, Tuần 1 **`4 / 8`**.
 

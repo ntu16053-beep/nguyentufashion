@@ -11,14 +11,14 @@
 | Nhóm công việc | Số đầu việc | Đã hoàn thành | Tỷ lệ | Trạng thái |
 |---|---:|---:|---:|---|
 | **Nhóm 1: Kỹ thuật Web (`W1–W8`)** | 8 | 3 | 37.5% | 🟢 Đã xong P0 `W1–W3` (HTML `/blog`, `/san-pham` TBT/Cache, A11y); còn `W5` test Mobile |
-| **Nhóm 2: SEO Content (`C1–C6`)** | 6 | 1 | 16.7% | 🔴 Khẩn cấp `C1` (`art-24..38` trước `25/12`); đã xong `C2` Meta CTR |
+| **Nhóm 2: SEO Content (`C1–C6`)** | 6 | 2 | 33.3% | 🟢 Đã xong P0 `C1` (22 bài chờ tới `09/01/2027`) & `C2` Meta CTR |
 | **Nhóm 3: Kết nối Công cụ (`T1–T8`)** | 8 | 0 | 0% | 🟡 Sẵn sàng triển khai Tuần 1 (`T1`, `T2`, `T3`) |
-| **TỔNG CỘNG 30 NGÀY** | **22** | **4** | **18%** | **Tuần hiện tại: Tuần 1 (`18/12–24/12`)** |
+| **TỔNG CỘNG 30 NGÀY** | **22** | **5** | **22.7%** | **Tuần hiện tại: Tuần 1 (`18/12–24/12`)** |
 
 ### Tiến Độ Theo 4 Tuần
 | Tuần triển khai | Mốc thời gian | Trọng tâm chính | Mã việc thuộc tuần | Hoàn thành |
 |---|---|---|---|---|
-| **Tuần 1** | `18/12 – 24/12/2026` | Fix PSI/HTML/A11y, Test Checkout, Nạp `art-24..38`, GSC + GA4 + mở GBP | `W1`, `W2`, `W3`, `W5`, `C1`, `C2`, `T1`, `T2` | **4 / 8** |
+| **Tuần 1** | `18/12 – 24/12/2026` | Fix PSI/HTML/A11y, Test Checkout, Nạp `art-24..38`, GSC + GA4 + mở GBP | `W1`, `W2`, `W3`, `W5`, `C1`, `C2`, `T1`, `T2` | **5 / 8** |
 | **Tuần 2** | `25/12 – 31/12/2026` | 7–10 SKU Bộ thể thao, Hoãn 3D/Preload LCP, CRO Giỏ hàng, GBP + 15 Social `sameAs`, Re-PSI | `W4`, `W6`, `W7`, `T3`, `T4`, `T5`, `T8` | **0 / 7** |
 | **Tuần 3** | `01/01 – 08/01/2027` | Nạp `art-39..50` (Tết 2027), Fact Density, Video Flywheel, Disavow/Alerts, GEO Probing #1 | `W8`, `C3`, `C4`, `C5`, `T6`, `T7` | **0 / 6** |
 | **Tuần 4** | `09/01 – 17/01/2027` | Săn Top 0 GSC (`17/01`), Outreach 20 đối tác, Re-PSI & GEO Probing #2, Nghiệm thu 30 ngày | `C6` (+ tổng kết `T3`, `T6`, `T8`) | **0 / 1** |
@@ -38,7 +38,7 @@
 - [ ] **`W8` [P2 | AI | Tuần 3]:** Bổ sung `srcset`/resize cho `lookbook-spotlight.webp`, `showroom-flagship-ninhbinh.webp`, ảnh rack; inline CSS critical above-the-fold giảm `80–150 ms` render-blocking. *(Mọi thay đổi frontend chạy đủ `optimize-assets.js` & `build-assets.js`.)*
 
 ### NHÓM 2: SEO CONTENT (Blog Auto-Publish, AEO/GEO, Meta CTR & Content Flywheel)
-- [ ] **`C1` [P0 | AI | Tuần 1 — Trước 25/12]:** Đồng bộ `origin/main`, viết & nạp gấp **15 bài vệ tinh Đợt 1 (`art-24` → `art-38`)** vào [scheduled_articles.json](file:///f:/bai%201/data/scheduled_articles.json) (đón sóng Bộ thể thao mùa đông `art-24..25`, Samba OG vs Jordan 1 Low & Jordan Đỏ Mận chơi Tết `art-26..27`, Áo khoác gió 2 lớp & Layer áo thun trắng + jean `art-28..29`, Local Ninh Bình – Tam Điệp – Yên Khánh – Gia Viễn – Nho Quan – Kim Sơn – Nam Định – Hà Nam – Thanh Hóa `art-30..38`), pass 15/15 tiêu chí Pre-Publish & `--dry-run`.
+- [x] **`C1` [P0 | AI | Tuần 1 — Trước 25/12]:** Đã đồng bộ `origin/main`, viết & nạp **15 bài vệ tinh Đợt 1 (`art-24` → `art-38`)** vào [scheduled_articles.json](file:///f:/bai%201/data/scheduled_articles.json) (Bộ thể thao mùa đông `art-24..25`, Samba OG vs Jordan 1 Low & Jordan Đỏ Mận chơi Tết `art-26..27`, Áo khoác gió 2 lớp & Layer áo thun trắng + jean `art-28..29`, Local Ninh Bình – Tam Điệp – Yên Khánh – Gia Viễn – Hoa Lư – Nho Quan – Kim Sơn – Yên Mô – Nam Định – Hà Nam – Thanh Hóa `art-30..38`), pass nghiêm ngặt 15/15 tiêu chí Pre-Publish (`metaTitle` 53–58, `metaDescription` 147–155, `aeo-box` 46–52 từ, 3 JSON-LD hợp lệ) & `--dry-run`, nâng hàng chờ lên **22 bài** (đủ tới `09/01/2027`).
 - [x] **`C2` [P0 | AI | Tuần 1]:** Viết lại `metaTitle` (54–60 ký tự) / `metaDescription` (146–154 ký tự) tối ưu CTR kèm giá bán, *"Ship 2H Ninh Bình"*, *"Đổi size 7 ngày"* cho `/gioi-thieu` (`lib/seo.js`), `nt-32` (`jordan-1-low-do-man`), `art-04` (`kham-pha-showroom-nguyen-tu-khanh-nhac`), `nt-03` (`ao-khoac-gio-fc-barcelona`), `nt-06` (`quan-short-dsquared2`) và bổ sung 3 internal link tới `quan-short-dsquared2` (`danh-muc/quan-short`, `pillar-01`, `art-06`).
 - [ ] **`C3` [P1 | AI | Tuần 3 — Trước 09/01]:** Nạp tiếp **12 bài Đợt 2 (`art-39` → `art-50`)** đón cao điểm Tết Nguyên Đán 2027 (Áo khoác khuy tàu chơi Tết, Quần jean ống rộng `#1 Nam Định`, Outfit du xuân Bái Đính–Tràng An, Combo Tết `< 1 triệu`, Quà Valentine sớm).
 - [ ] **`C4` [P1 | AI + Admin | Tuần 3]:** Bơm **Fact Density** (số liệu chọn size thực tế từ đơn hàng khách Ninh Bình) vào `pillar-01` → `pillar-04` và `/llms.txt`; chuẩn hóa 100% khối `aeo-box` đứng độc lập RAG-Ready.
@@ -74,5 +74,6 @@
 
 ## 4. NHẬT KÝ CẬP NHẬT TIẾN ĐỘ 30 NGÀY
 
+- **`18/12/2026 (01:28 — Hoàn tất C1: Nạp 15 bài vệ tinh art-24..art-38):** Viết và nạp 15 bài SEO–AEO–GEO Đợt 1 (`art-24` → `art-38`) vào `data/scheduled_articles.json` đón sóng Google Trends mùa đông & phủ Local SEO Ninh Bình + 3 tỉnh lân cận (Nam Định, Hà Nam, Thanh Hóa); 15/15 bài pass strict Quality Gates (`metaTitle` 53–58, `metaDescription` 147–155, `aeo-box` 46–52 từ, 3 JSON-LD hợp lệ, ảnh `.webp` tồn tại trên đĩa) & `--dry-run`, nâng hàng chờ từ `7` lên **`22` bài** (đủ tới `09/01/2027`). Tiến độ 30 ngày đạt **`5 / 22` (`22.7%`)**, Tuần 1 **`5 / 8`**.
 - **`18/12/2026 (01:20 — Sprint 1A P0 Technical & CTR):** Đồng bộ `origin/main` (`08a6a80`, hàng chờ còn `7` bài `art-17`→`art-23`), hoàn thành `W1` (`/blog` HTML giảm từ `229,18 KiB → 77,97 KiB`), `W2` (`CDN-Cache-Control`/`Vercel-CDN-Cache-Control` SWR, SSR `#related-product-grid`, preload ảnh chính, bỏ double-render `product-detail.html`, defer reviews, `content-visibility: auto`), `W3` (sửa `<h3>` & contrast `#shop-the-look-section`, `.mobile-filter-trigger` `#c81e36`, chat widget `44x44px` + `visibility: hidden` + `aria-*`), và `C2` (tối ưu Meta CTR `/gioi-thieu`, `nt-32`, `nt-03`, `nt-06`, `art-04` + 3 internal link `quan-short-dsquared2`); build `style.min.css?v=14.0`, `pages.min.css?v=16.0`, `chat-widget.min.js?v=4.0`, pass toàn bộ kiểm thử SSR/JSON-LD & `--dry-run`.
 - **`18/12/2026 (01:05)`:** Khởi tạo Kế hoạch Tổng thể 30 ngày (`22` đầu việc thuộc 3 nhóm `W1–W8`, `C1–C6`, `T1–T8`) và kết nối xuyên suốt với Skill [oc-spa-Seo](file:///f:/bai%201/.agents/skills/oc-spa-Seo/SKILL.md).
