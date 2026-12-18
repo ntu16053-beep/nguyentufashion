@@ -635,7 +635,7 @@
         "html": "Đặc biệt, bạn hoàn toàn yên tâm khi mua làm quà tặng vì Nguyen Tu Fashion hỗ trợ <a href=\"/chinh-sach/doi-tra\">đổi size miễn phí trong 7 ngày</a> và <a href=\"/chinh-sach/van-chuyen\">giao hỏa tốc 2H tại Ninh Bình</a> (nhắn Zalo <strong>0342.767.002</strong> để được tư vấn chọn size bí mật theo chiều cao/cân nặng của anh ấy!)."
       }
     ],
-    "status": "queued",
+    "status": "published",
     "faqs": [
       {
         "q": "Mua áo làm quà tặng nếu bạn trai mặc không vừa có đổi được không?",
@@ -650,7 +650,8 @@
         "a": "Có, sản phẩm được đóng gói chỉn chu sạch đẹp, phù hợp mang đi tặng sinh nhật hoặc dịp kỷ niệm."
       }
     ],
-    "updatedAt": "2026-12-14T08:00:00+07:00"
+    "updatedAt": "2026-12-14T08:00:00+07:00",
+    "publishedAt": "2026-12-18T14:52:05+07:00"
   },
   {
     "id": "art-18",
