@@ -710,7 +710,7 @@
         "html": "Hãy nhìn phần <strong>bo cổ (rib cổ)</strong>: áo chất lượng cao luôn có bản bo cổ dày 2–2.5cm dệt khít và đường may móc xích gia cố dọc vai. Bạn có thể xem tận tay chất vải tại <a href=\"/contact\">Showroom Khánh Nhạc</a> hoặc khám phá ngay các mẫu <a href=\"/danh-muc/ao-thun\">Áo Thun Nam Nguyen Tu Fashion</a>."
       }
     ],
-    "status": "queued",
+    "status": "published",
     "faqs": [
       {
         "q": "Áo thun streetwear oversize nên chọn cotton 2 chiều hay 4 chiều?",
@@ -725,7 +725,8 @@
         "a": "Vải cotton compact được xử lý bề mặt giúp hạn chế tối đa xù lông khi giặt nước lạnh và lộn trái áo."
       }
     ],
-    "updatedAt": "2026-12-14T08:00:00+07:00"
+    "updatedAt": "2026-12-14T08:00:00+07:00",
+    "publishedAt": "2026-12-19T14:34:10+07:00"
   },
   {
     "id": "art-19",
