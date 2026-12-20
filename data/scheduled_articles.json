@@ -781,7 +781,7 @@
         "html": "Cần đồ gấp cho tiệc cuối tuần tại Ninh Bình? Đặt ngay tại <a href=\"/danh-muc/ao-so-mi\">Nguyen Tu Fashion</a> để nhận <a href=\"/chinh-sach/van-chuyen\">ship hỏa tốc 2H</a> và kiểm tra hàng trước khi thanh toán!"
       }
     ],
-    "status": "queued",
+    "status": "published",
     "faqs": [
       {
         "q": "Đi đám cưới mặc quần âu đen đi giày sneakers trắng có bị thiếu lịch sự không?",
@@ -796,7 +796,8 @@
         "a": "Bạn có thể khoác ngoài chiếc Áo Khoác Denim Đen hoặc Áo Khoác Khuy Tàu Xám Khói để giữ ấm mà vẫn cực kỳ phong cách."
       }
     ],
-    "updatedAt": "2026-12-14T08:00:00+07:00"
+    "updatedAt": "2026-12-14T08:00:00+07:00",
+    "publishedAt": "2026-12-20T14:43:49+07:00"
   },
   {
     "id": "art-20",
