@@ -1891,21 +1891,21 @@ function setPublicSsrCache(res, sMaxAge = 300, swr = 86400) {
 
 app.get('/robots.txt', (req, res) => {
   res.set('Content-Type', 'text/plain; charset=utf-8');
-  res.set('Cache-Control', 'public, max-age=3600, s-maxage=3600');
+  setPublicSsrCache(res, 3600, 86400);
   res.send(seo.generateRobotsTxt());
 });
 
 app.get('/llms.txt', asyncHandler(async (req, res) => {
   const db = await readDB();
   res.set('Content-Type', 'text/plain; charset=utf-8');
-  res.set('Cache-Control', 'public, max-age=3600, s-maxage=3600');
+  setPublicSsrCache(res, 3600, 86400);
   res.send(seo.generateLlmsTxt(db));
 }));
 
 app.get('/sitemap.xml', asyncHandler(async (req, res) => {
   const db = await readDB();
   res.set('Content-Type', 'application/xml; charset=utf-8');
-  res.set('Cache-Control', 'public, max-age=1800, s-maxage=1800, stale-while-revalidate=86400');
+  setPublicSsrCache(res, 1800, 86400);
   res.send(seo.generateSitemapXml(db));
 }));
 
