@@ -912,7 +912,7 @@
         "html": "Khám phá trọn bộ <a href=\"/danh-muc/mu-non\">Mũ &amp; Nón Streetwear</a> tại Nguyen Tu Fashion với giá cực tốt và giao nhanh 2H tại Ninh Bình."
       }
     ],
-    "status": "queued",
+    "status": "published",
     "faqs": [
       {
         "q": "Mũ lưỡi trai freesize có vừa với người đầu nhỏ hoặc đầu to không?",
@@ -927,7 +927,8 @@
         "a": "Bạn nên dùng khăn ẩm pha chút sữa tắm lau viền thấm mồ hôi bên trong ngay sau khi đội về và phơi nơi thoáng gió."
       }
     ],
-    "updatedAt": "2026-12-14T08:00:00+07:00"
+    "updatedAt": "2026-12-14T08:00:00+07:00",
+    "publishedAt": "2026-12-22T15:35:18+07:00"
   },
   {
     "id": "art-22",
