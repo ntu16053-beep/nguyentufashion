@@ -979,7 +979,7 @@
         "html": "Ghé ngay <a href=\"/products\">cửa hàng online Nguyen Tu Fashion</a> sắm đủ combo trước chuyến đi — Freeship toàn Ninh Bình cho đơn từ 299K và ship COD toàn quốc siêu nhanh!"
       }
     ],
-    "status": "queued",
+    "status": "published",
     "faqs": [
       {
         "q": "Nên mang túi gì cho chuyến đi 3 ngày 2 đêm gọn nhẹ nhất?",
@@ -994,7 +994,8 @@
         "a": "Đây là các gam màu trung tính dễ ghép đôi với cả quần jean dài lẫn quần short dù, giúp bạn chụp ảnh đẹp ở mọi bối cảnh."
       }
     ],
-    "updatedAt": "2026-12-14T08:00:00+07:00"
+    "updatedAt": "2026-12-14T08:00:00+07:00",
+    "publishedAt": "2026-12-23T15:28:01+07:00"
   },
   {
     "id": "art-23",
