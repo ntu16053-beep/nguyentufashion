@@ -1046,7 +1046,7 @@
         "html": "Dù bạn theo đuổi phong cách tối giản hay cá tính, hãy ghé <a href=\"/products\">Nguyen Tu Fashion Ninh Bình</a> để chọn ngay các item chuẩn phom nhất — hỗ trợ đồng kiểm và <a href=\"/chinh-sach/doi-tra\">đổi size miễn phí trong 7 ngày</a>!"
       }
     ],
-    "status": "queued",
+    "status": "published",
     "faqs": [
       {
         "q": "Mặc chỉ hai màu đen và trắng có bị đơn điệu nhàm chán không?",
@@ -1061,7 +1061,8 @@
         "a": "Áo thun trắng Classic Minimal, Áo thun Berluti chữ ký đen, Áo khoác Denim LV đen, Quần âu đen Slimfit và Quần jean LV Monogram đen trắng."
       }
     ],
-    "updatedAt": "2026-12-14T08:00:00+07:00"
+    "updatedAt": "2026-12-14T08:00:00+07:00",
+    "publishedAt": "2026-12-24T15:26:57+07:00"
   },
   {
     "id": "art-24",
