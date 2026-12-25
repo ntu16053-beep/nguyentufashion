@@ -1083,7 +1083,7 @@
       "nt-01",
       "nt-35"
     ],
-    "status": "queued",
+    "status": "published",
     "updatedAt": "2026-12-18",
     "content": [
       {
@@ -1181,7 +1181,8 @@
         "q": "Mua bộ thể thao tại Nguyen Tu Fashion có được đổi size nếu không vừa không?",
         "a": "Nguyen Tu Fashion hỗ trợ đổi size miễn phí trong 7 ngày và cho đồng kiểm 100% khi nhận hàng. Khu vực Ninh Bình hỗ trợ giao đổi tận nhà trong 2–4 giờ."
       }
-    ]
+    ],
+    "publishedAt": "2026-12-25T15:43:10+07:00"
   },
   {
     "id": "art-25",
