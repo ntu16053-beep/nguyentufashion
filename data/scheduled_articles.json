@@ -1203,7 +1203,7 @@
       "nt-35",
       "nt-38"
     ],
-    "status": "queued",
+    "status": "published",
     "updatedAt": "2026-12-18",
     "content": [
       {
@@ -1273,7 +1273,8 @@
         "q": "Có thể mua lẻ phụ kiện phối cùng tracksuit tại Nguyen Tu Fashion không?",
         "a": "Có. Showroom Khánh Nhạc và website có đủ áo thun trắng, mũ lưỡi trai, túi đeo chéo và giày sneaker; đơn từ 299K được Freeship toàn Ninh Bình."
       }
-    ]
+    ],
+    "publishedAt": "2026-12-26T15:18:49+07:00"
   },
   {
     "id": "art-26",
