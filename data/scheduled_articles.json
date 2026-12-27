@@ -1295,7 +1295,7 @@
       "nt-31",
       "nt-34"
     ],
-    "status": "queued",
+    "status": "published",
     "updatedAt": "2026-12-18",
     "content": [
       {
@@ -1396,7 +1396,8 @@
         "q": "Nguyen Tu Fashion có đủ size từ 39 đến 44 cho cả hai mẫu không?",
         "a": "Có. Cả Adidas Samba OG và các phối màu Jordan 1 Low đều sẵn size 39–44, hỗ trợ đồng kiểm khi nhận và đổi size miễn phí trong 7 ngày."
       }
-    ]
+    ],
+    "publishedAt": "2026-12-27T15:24:28+07:00"
   },
   {
     "id": "art-27",
