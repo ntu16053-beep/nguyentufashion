@@ -1418,7 +1418,7 @@
       "nt-12",
       "nt-25"
     ],
-    "status": "queued",
+    "status": "published",
     "updatedAt": "2026-12-18",
     "content": [
       {
@@ -1483,7 +1483,8 @@
         "q": "Làm sao giữ phần mũi da giày Jordan 1 Low ít bị gãy nếp?",
         "a": "Bạn nên dùng miếng lót chống gãy mũi (shoe shield) khi đi nhiều và nhét giấy giữ form sau khi sử dụng, tránh phơi giày trực tiếp dưới nắng gắt."
       }
-    ]
+    ],
+    "publishedAt": "2026-12-28T16:28:42+07:00"
   },
   {
     "id": "art-28",
