@@ -1505,7 +1505,7 @@
       "nt-04",
       "nt-05"
     ],
-    "status": "queued",
+    "status": "published",
     "updatedAt": "2026-12-18",
     "content": [
       {
@@ -1606,7 +1606,8 @@
         "q": "Đặt áo khoác gió tại Ninh Bình bao lâu nhận được hàng?",
         "a": "Khách tại Khánh Nhạc, Yên Khánh và TP. Ninh Bình nhận hỏa tốc 30–120 phút, Freeship đơn từ 299K và được đồng kiểm trước khi thanh toán."
       }
-    ]
+    ],
+    "publishedAt": "2026-12-29T16:14:11+07:00"
   },
   {
     "id": "art-29",
