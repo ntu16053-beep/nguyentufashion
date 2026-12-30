@@ -3449,6 +3449,12 @@ body.has-sticky-bar .floating-chat-container,
   color: #ffffff;
 }
 
+#article-body-container h2[id],
+#article-body-container h3[id],
+.article-faq-section[id] {
+  scroll-margin-top: 105px;
+}
+
 .article-toc {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-light);

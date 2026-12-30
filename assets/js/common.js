@@ -1403,6 +1403,37 @@
       document.body.appendChild(bottomNav);
     }
   }
+  // Bảo vệ toàn cục cho liên kết neo (#id) trên mọi trang có <base href="/"> (như /bai-viet/*, /san-pham/*, /danh-muc/*)
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!anchor) return;
+    const rawHref = (anchor.getAttribute('href') || '').trim();
+    if (!rawHref) return;
+    if (rawHref === '#') {
+      e.preventDefault();
+      return;
+    }
+    let frag = '';
+    if (rawHref.startsWith('#')) {
+      frag = rawHref.slice(1);
+    } else if (anchor.hash && anchor.origin === window.location.origin && anchor.pathname === window.location.pathname && anchor.search === window.location.search) {
+      frag = anchor.hash.slice(1);
+    }
+    if (!frag) return;
+    let decodedId = frag;
+    try { decodedId = decodeURIComponent(frag); } catch (_) {}
+    const targetEl = document.getElementById(decodedId) || document.getElementById(frag);
+    if (targetEl) {
+      e.preventDefault();
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const cleanUrl = window.location.pathname + window.location.search + '#' + frag;
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', cleanUrl);
+      }
+    }
+  });
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', ensureMobileNavigationElements);
   } else {

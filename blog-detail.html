@@ -13,7 +13,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
   <link rel="stylesheet" href="/assets/css/style.min.css?v=14.0">
-  <link rel="stylesheet" href="/assets/css/pages.min.css?v=16.0">
+  <link rel="stylesheet" href="/assets/css/pages.min.css?v=17.0">
 </head>
 <body>
 
@@ -292,7 +292,7 @@
   </footer>
 
   <!-- COMMON JS & CHAT WIDGET -->
-  <script src="/assets/js/common.min.js?v=10.0" defer></script>
+  <script src="/assets/js/common.min.js?v=11.0" defer></script>
   <script src="/assets/js/chat-widget.min.js?v=4.0" defer></script>
 
   <script>
@@ -394,7 +394,7 @@
             } else if (item.type === 'paragraph') {
               return `<p>${item.html || esc(item.text)}</p>`;
             } else if (item.type === 'aeo-box') {
-              const lbl = item.label || '⚡ TRẢ LỜI NHANH (TÓM TẮT)';
+              const lbl = item.label || item.title || '⚡ TRẢ LỜI NHANH (TÓM TẮT)';
               return `<aside class="article-aeo-box" aria-label="Tóm tắt trả lời nhanh"><div class="aeo-box-label">${esc(lbl)}</div><p>${item.html || esc(item.text)}</p></aside>`;
             } else if (item.type === 'list' && Array.isArray(item.items)) {
               return `<ul class="article-list">${item.items.map(li => `<li>${li}</li>`).join('')}</ul>`;
@@ -418,8 +418,12 @@
           blocksHtml = `<p>${esc(content)}</p>`;
         }
 
+        if (Array.isArray(art.faqs) && art.faqs.length > 0 && !tocItems.some(t => /faq|cau-hoi-thuong-gap/i.test(t.id))) {
+          tocItems.push({ level: 2, id: 'cau-hoi-thuong-gap', text: 'Câu Hỏi Thường Gặp (FAQ)' });
+        }
+        const pagePath = window.location.pathname + window.location.search;
         const tocHtml = tocItems.length >= 2
-          ? `<nav class="article-toc" aria-label="Mục lục bài viết"><div class="article-toc-title">📑 Mục Lục Bài Viết</div><ol class="article-toc-list">${tocItems.map(it => `<li class="toc-item toc-level-${it.level}"><a href="#${esc(it.id)}">${esc(it.text)}</a></li>`).join('')}</ol></nav>`
+          ? `<nav class="article-toc" aria-label="Mục lục bài viết"><div class="article-toc-title">📑 Mục Lục Bài Viết</div><ol class="article-toc-list">${tocItems.map(it => `<li class="toc-item toc-level-${it.level}"><a href="${esc(pagePath)}#${esc(it.id)}">${esc(it.text)}</a></li>`).join('')}</ol></nav>`
           : '';
         const faqHtml = Array.isArray(art.faqs) && art.faqs.length > 0
           ? `<section class="article-faq-section" id="cau-hoi-thuong-gap"><h2>Câu Hỏi Thường Gặp (FAQ)</h2><div class="article-faq-list">${art.faqs.map((f, idx) => `<details class="article-faq-item"${idx === 0 ? ' open' : ''}><summary>${esc(f.q)}</summary><div class="article-faq-answer"><p>${esc(f.a)}</p></div></details>`).join('')}</div></section>`
