@@ -21,7 +21,7 @@
         "3XL"
       ],
       "stock": {
-        "M": 20,
+        "M": 19,
         "L": 35,
         "XL": 25,
         "XXL": 15,
@@ -1814,6 +1814,41 @@
     }
   ],
   "orders": [
+    {
+      "id": "NT-NB4829",
+      "customerName": "nguen van tu",
+      "customerPhone": "0987653333",
+      "district": "Huyện Yên Khánh (Showroom Khánh Nhạc - Ship 2H), Ninh Bình",
+      "address": "xóm 10",
+      "items": [
+        {
+          "productId": "nt-01",
+          "title": "Áo Khoác Gió Adidas Argentina 2024/25 \"AFA 3 Sao\" Trắng",
+          "size": "M",
+          "color": "#ffffff",
+          "price": 3500000,
+          "quantity": 1,
+          "image": "assets/images/products/ao-khoac-argentina-trang.webp"
+        }
+      ],
+      "subtotal": 3500000,
+      "discountAmount": 0,
+      "couponCode": null,
+      "shippingFee": 0,
+      "totalAmount": 3500000,
+      "paymentMethod": "cod",
+      "paymentStatus": "unpaid",
+      "status": "pending",
+      "shippingNote": "Giao hỏa tốc 2H tại Ninh Bình",
+      "createdAt": "2026-12-30T16:11:19.995Z",
+      "timeline": [
+        {
+          "status": "pending",
+          "time": "2026-12-30T16:11:19.995Z",
+          "note": "Đơn hàng mới tạo - Chờ shop gọi xác nhận"
+        }
+      ]
+    },
     {
       "id": "NT-NB1868",
       "customerName": "nguen van tu",
