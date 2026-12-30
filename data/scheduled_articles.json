@@ -1628,7 +1628,7 @@
       "nt-14",
       "nt-13"
     ],
-    "status": "queued",
+    "status": "published",
     "updatedAt": "2026-12-18",
     "content": [
       {
@@ -1696,7 +1696,8 @@
         "q": "Combo áo thun trắng + áo khoác denim tại Nguyen Tu Fashion giá bao nhiêu?",
         "a": "Áo thun Berluti Trắng giá 320.000₫ và Áo Khoác Denim LV Đen giá 490.000₫; tổng combo đủ điều kiện Freeship Ninh Bình và áp dụng thêm mã giảm giá NINHBINH."
       }
-    ]
+    ],
+    "publishedAt": "2026-12-30T16:03:55+07:00"
   },
   {
     "id": "art-30",
