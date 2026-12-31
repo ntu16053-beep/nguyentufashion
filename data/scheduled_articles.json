@@ -1718,7 +1718,7 @@
       "nt-21",
       "nt-35"
     ],
-    "status": "queued",
+    "status": "published",
     "updatedAt": "2026-12-18",
     "content": [
       {
@@ -1809,7 +1809,8 @@
         "q": "Shop có hỗ trợ thử đồ tại cửa hàng và thanh toán chuyển khoản VietQR không?",
         "a": "Có. Showroom có phòng thử đồ rộng rãi, gương studio và hỗ trợ cả tiền mặt lẫn quét mã VietQR miễn phí giao dịch."
       }
-    ]
+    ],
+    "publishedAt": "2026-12-31T16:02:03+07:00"
   },
   {
     "id": "art-31",
