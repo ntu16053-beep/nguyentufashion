@@ -1831,7 +1831,7 @@
       "nt-13",
       "nt-31"
     ],
-    "status": "queued",
+    "status": "published",
     "updatedAt": "2026-12-18",
     "content": [
       {
@@ -1895,7 +1895,8 @@
         "q": "Có thể thanh toán COD sau khi mở hộp kiểm tra hàng không?",
         "a": "Có. 100% đơn hàng về TP. Tam Điệp đều được mở gói kiểm tra đúng mẫu, chất vải và size trước khi thanh toán COD hoặc quét VietQR."
       }
-    ]
+    ],
+    "publishedAt": "2027-01-01T16:26:41+07:00"
   },
   {
     "id": "art-32",
